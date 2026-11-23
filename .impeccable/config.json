@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-23T21:24:52.575Z",
+        "reason": "Claude: the pulse is a kit rule in assets/layout/layout.css (.ly-live); no element on this page uses it"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-23T21:24:52.582Z",
+        "reason": "Claude: the sand halo is a kit ground variant in assets/layout/layout.css; this page uses the sky ground and never shows it"
+      }
+    ]
+  }
+}
