@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>frank: a study assistant UNC students text</title>
-<meta name="description" content="Text frank about deadlines and grades. It reads your Canvas and calendar and texts you when something changes.">
+<meta name="description" content="Text frank about deadlines, grades and syllabi. It reads your Canvas and texts you before things are due.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="frank: a study assistant UNC students text">
 <meta property="og:description" content="Straight answers about your classes, by text. Made at UNC, for UNC students.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:image" content="share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f6f9fc">
@@ -152,7 +152,7 @@
   @media (max-width: 639px) {
     #what .panel { --p-h: 220px; } #what .card > p { display: none; }
     .panel .thread { font-size: 15px; line-height: 21px; } .panel .msg .t { font-size: 13px; }
-    #how .panel { --p-h: 300px; } #blocks .panel { --p-h: 260px; }
+    #how .panel { --p-h: 300px; } #syllabus .panel { --p-h: 260px; }
     .panel .thread { padding: 16px; font-size: 15px; }
     .brief-frame { padding: 16px; }
   }
@@ -178,11 +178,11 @@
             <div class="menu-col span-3">
               <p class="t-label">Grades and deadlines</p>
               <a href="#grades">Grade math<span>What you need on the final</span></a>
-              <a href="#changes">Deadline texts<span>When Canvas changes</span></a>
+              <a href="#changes">Deadline texts<span>24 hours and 3 hours before</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Your week</p>
-              <a href="#blocks">Study blocks<span>Added to your calendar</span></a>
+              <a href="#syllabus">Syllabus answers<span>Late policy, office hours</span></a>
               <a href="#preview">Sunday preview<span>The week ahead at 6pm</span></a>
             </div>
           </div>
@@ -206,9 +206,9 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="span-3">
         <h1 id="hero-h">Study assistant you text, for UNC</h1>
-        <p class="hero__lead">frank reads your Canvas and calendar, answers questions about deadlines and grades, and texts you when something changes. Sundays at 6pm, the week ahead.</p>
+        <p class="hero__lead">frank reads your Canvas, answers questions about deadlines, grades and syllabi, and texts you before things are due. Your brief at 7am, the week ahead Sundays at 6pm.</p>
       </div>
-      <div class="ly-collage span-6 start-4" role="img" aria-label="Texts with frank: a morning brief, the grade needed on an ECON 210 final, a study block added for Thursday night, and a missing reading response">
+      <div class="ly-collage span-6 start-4" role="img" aria-label="Texts with frank: a morning brief, the grade needed on an ECON 210 final, a late policy from a syllabus, a deadline nudge and a missing reading response">
         <div class="ly-collage__set is-on">
           <div class="ly-piece s1b pc-contact">
             <span class="icon" aria-hidden="true">f<i>.</i></span>
@@ -235,16 +235,13 @@ Due in the next 48h:
             <div class="thread ui">
               <div class="msg msg--me">is the DATA 101 lab worth doing tonight</div>
               <div class="msg msg--frank">honestly? it's <span class="t">4%</span> of your grade. it's due <span class="t due">Thu 11:59pm</span>. take it.</div>
-              <div class="msg msg--frank">want me to block thursday night for it?</div>
             </div>
           </div>
-          <div class="ly-piece s2b pc-cal">
-            <b>Thursday</b>
-            <div class="ev"><strong>Study: DATA 101 Lab 5</strong><span>7:00 – 9:00pm</span></div>
-            <div class="ev"><strong>Study block</strong><span>4:00 – 6:00pm</span></div>
+          <div class="ly-piece s2b pc-thread">
+            <div class="thread ui"><div class="msg msg--frank">due in 3h: DATA 101 Lab 5, <span class="t due">11:59pm</span></div></div>
           </div>
           <div class="ly-piece s2c pc-thread">
-            <div class="thread ui"><div class="msg msg--me">yes</div><div class="msg msg--frank">done. Thu <span class="t">7–9pm</span>.</div></div>
+            <div class="thread ui"><div class="msg msg--me">late policy in DATA 101?</div><div class="msg msg--frank">10% off a day, 3 days max. from the syllabus.</div></div>
           </div>
         </div>
         <div class="ly-collage__set" aria-hidden="true">
@@ -289,32 +286,31 @@ Due in the next 48h:
             </div>
           </article>
           <article class="card card--row card--open span-6" id="changes">
-            <h3>Texts you when Canvas changes</h3>
-            <p>A due date moves or work goes missing, and you hear about it the same day.</p>
-            <div class="panel" role="img" aria-label="frank's text: the CHEM 101 problem set due date moved to Wednesday at 11:59pm">
+            <h3>Texts you before Canvas deadlines</h3>
+            <p>A nudge 24 hours and 3 hours before each deadline, plus new grades and announcements.</p>
+            <div class="panel" role="img" aria-label="frank's text: the CHEM 101 problem set is due in 3 hours, at 11:59pm">
               <div class="thread ui">
-                <div class="msg msg--frank">CHEM 101: Problem Set 6 moved to <span class="t due">Wed 11:59pm</span>. due in 3 days now, not tomorrow.</div>
-                <div class="msg msg--me">nice</div>
+                <div class="msg msg--frank">due in 3h: CHEM 101 Problem Set 6, <span class="t due">11:59pm</span></div>
+                <div class="msg msg--me">on it</div>
               </div>
             </div>
           </article>
         </div>
       </div>
       <div class="grid">
-        <article class="card card--row card--open span-6" id="blocks">
-          <h3>Blocks study time on your calendar</h3>
-          <p>frank asks one question before it adds anything, then puts the block where you said.</p>
-          <div class="panel" role="img" aria-label="frank asks to add a study block on Wednesday from 7 to 9pm for the ECON final, and the student says yes">
+        <article class="card card--row card--open span-6" id="syllabus">
+          <h3>Answers from your syllabus</h3>
+          <p>Late policy, office hours, what's on the midterm. If it isn't in the syllabus, frank says so.</p>
+          <div class="panel" role="img" aria-label="A student asks for ECON 210 office hours and frank answers from the syllabus">
             <div class="thread ui">
-              <div class="msg msg--me">add study block wed 7-9pm</div>
-              <div class="msg msg--frank">add 'Study: ECON final' Wed <span class="t">7–9pm</span>?</div>
-              <div class="msg msg--me">yes</div>
+              <div class="msg msg--me">office hours for ECON 210?</div>
+              <div class="msg msg--frank">Tue and Thu <span class="t">2–3:30pm</span>, Gardner 309. from the syllabus.</div>
             </div>
           </div>
         </article>
         <article class="card card--row card--open span-6" id="preview">
           <h3>Sends the week ahead at 6pm Sunday</h3>
-          <p>At 6pm every Sunday: what's due, what's missing and what's on your calendar.</p>
+          <p>At 6pm every Sunday: what's due this week and how your grades moved.</p>
           <div class="panel" role="img" aria-label="frank's Sunday preview: two items due this week and one quiz">
             <div class="thread ui">
               <div class="msg msg--frank">this week:
@@ -332,13 +328,13 @@ Due in the next 48h:
     <div class="wrap">
       <div class="section-head">
         <h2 id="how-h">Set up frank in 3 steps</h2>
-        <p>Your name and phone number, then your Canvas. After that it's texting.</p>
+        <p>Your name and number, one text, then your Canvas. After that it's texting.</p>
       </div>
       <div class="grid">
         <article class="card card--row card--open span-4">
           <span class="step-num">1</span>
           <h3>Join frank with your phone number</h3>
-          <p>Name, email and the number frank should text.</p>
+          <p>Name, email and a US mobile number.</p>
           <div class="panel" role="img" aria-label="The join form: name, email and phone number, and a Get started button">
             <div class="mini-form">
               <span class="lbl">Name</span><span class="inp">Jordan Lee</span>
@@ -349,24 +345,23 @@ Due in the next 48h:
         </article>
         <article class="card card--row card--open span-4">
           <span class="step-num">2</span>
-          <h3>Connect your Canvas</h3>
-          <p>Paste your Canvas token. frank reads your courses, grades and due dates.</p>
-          <div class="panel" role="img" aria-label="The connect page: a Canvas token field and a Connect button">
-            <div class="mini-form">
-              <span class="lbl">Canvas token</span><span class="inp">•••••••••••••••• 7Kq2</span>
-              <span class="go">Connect</span>
+          <h3>Text frank hi</h3>
+          <p>Open Messages and send hi. frank replies with your private connect link.</p>
+          <div class="panel" role="img" aria-label="A student texts hi and frank replies with a link to connect Canvas">
+            <div class="thread ui">
+              <div class="msg msg--me">hi</div>
+              <div class="msg msg--frank">hi Jordan, I'm frank. connect your Canvas here and I'll take it from there.</div>
             </div>
           </div>
         </article>
         <article class="card card--row card--open span-4">
           <span class="step-num">3</span>
-          <h3>Text frank a question</h3>
-          <p>Ask in your own words. The answer comes first.</p>
-          <div class="panel" role="img" aria-label="A student asks what is due this week and frank lists two items">
-            <div class="thread ui">
-              <div class="msg msg--me">what's due this week</div>
-              <div class="msg msg--frank"><span class="t due">Tue 11:59pm</span> ECON 210: Problem Set 4
-<span class="t due">Thu 11:59pm</span> DATA 101: Lab 5</div>
+          <h3>Connect your Canvas</h3>
+          <p>Paste a Canvas token. frank only reads: courses, grades, due dates and syllabi.</p>
+          <div class="panel" role="img" aria-label="The connect page: a Canvas token field and a Connect button">
+            <div class="mini-form">
+              <span class="lbl">Canvas token</span><span class="inp">•••••••••••••••• 7Kq2</span>
+              <span class="go">Connect</span>
             </div>
           </div>
         </article>
@@ -378,7 +373,7 @@ Due in the next 48h:
     <div class="wrap">
       <div class="section-head">
         <h2 id="join-h">Join frank and get the morning brief</h2>
-        <p>Classes, your calendar, what's due in 48 hours and what's missing, every weekday morning.</p>
+        <p>Your classes, what's due in the next 48 hours and what's missing, at 7am. Text /brief to move it.</p>
       </div>
       <div class="grid grid--top fill">
         <div class="span-6">
@@ -394,15 +389,14 @@ Due in the next 48h:
               <p class="field__error" id="f-phone-err" hidden>Write the mobile number frank should text.</p></div>
             <div class="btn-row"><button class="btn btn--primary" type="submit">Join frank</button></div>
             <p class="form__status" role="status" data-form-status></p>
-            <p class="t-small">frank reads your Canvas and calendar to answer you. You can disconnect it whenever you want.</p>
+            <p class="t-small">frank only reads your Canvas. Text /disconnect any time to delete your token and history.</p>
           </form>
         </div>
-        <div class="span-6 start-7 brief-frame" role="img" aria-label="A morning brief from frank: classes, a study block, one problem set due and one missing reading response">
+        <div class="span-6 start-7 brief-frame" role="img" aria-label="A morning brief from frank: classes, one problem set due and one missing reading response">
           <div class="thread ui">
             <span class="stamp">Mon 7:00 AM</span>
             <div class="msg msg--frank">morning. Monday, Oct 19
 Classes: <span class="t">9:05</span> DATA 101 (Sterling 120)
-Today: <span class="t">4–6pm</span> Study block
 Due in the next 48h:
 - <span class="t due">Tue 11:59pm</span> ECON 210: Problem Set 4
 Missing:
@@ -431,11 +425,11 @@ Missing:
           <div class="faq__item"><h3>Is frank run by UNC?</h3>
             <p>No. frank is an independent student project, made at UNC for UNC students. It is not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</p></div>
           <div class="faq__item"><h3>What does frank read?</h3>
-            <p>Your Canvas (courses, grades and due dates) and your calendar. That's what it needs to answer you.</p></div>
+            <p>Your Canvas: courses, grades, due dates, announcements and syllabi. It only reads; it never changes anything in Canvas.</p></div>
           <div class="faq__item"><h3>When does the brief come?</h3>
-            <p>Every weekday morning. On Saturdays only when something is due before Monday. On Sundays you get the week ahead at 6pm.</p></div>
+            <p>7am by default; text /brief 8:00 to move it. On Saturdays only when something is due before Monday. On Sundays you get the week ahead at 6pm.</p></div>
           <div class="faq__item"><h3>Can I stop the texts for a while?</h3>
-            <p>Yes. Text frank to pause or go quiet, for an exam or a whole weekend.</p></div>
+            <p>Yes. /quiet turns the nudges off and on, /pause stops everything until /resume, and /disconnect deletes your token and history.</p></div>
         </div>
       </div>
     </div>
@@ -447,7 +441,7 @@ Missing:
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Get straight answers about your classes</h2>
-        <p>Join with your phone number, connect your Canvas and text frank.</p>
+        <p>Join with your phone number, text frank hi and connect your Canvas.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="#join">Join frank<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
