@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>frank: a study assistant UNC students text</title>
+<meta name="description" content="Text frank about deadlines and grades. It reads your Canvas and calendar and texts you when something changes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="frank: a study assistant UNC students text">
+<meta property="og:description" content="Straight answers about your classes, by text. Made at UNC, for UNC students.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f9fc">
+<!-- <link rel="canonical" href="https://[frank's domain]/"> : add once the domain is known -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400..600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/moments/iris-opens/moment.css">
+<style>
+/* the client's own colours (frank brand kit, tokens.css) through start.mjs brand; the mono face is the brand's IBM Plex Mono */
+:root {
+  --p-bg: #f6f9fc; --p-surface: #e4eff8; --p-ink: #13294b; --p-muted: #4a5b73;
+  --p-accent: #7bafd4; --p-accent-ink: #13294b; --p-action: #7bafd4; --p-action-ink: #13294b;
+  --p-inv-bg: #13294b; --p-inv-surface: #213657; --p-inv-ink: #f6f9fc; --p-inv-muted: #a9bcd3;
+  --p-inv-accent: #7bafd4; --p-inv-accent-ink: #13294b; --p-inv-action: #7bafd4; --p-inv-action-ink: #13294b;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --display-stretch: 96%;
+  /* brand tokens the visuals use */
+  --raised: #ffffff; --bubble-line: #d5e1ec; --brand-ink: #00749f; --soon: #b45309; --alert: #b42318;
+}
+.ground-inverse { --brand-ink: #7bafd4; }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+<!-- page CSS: the wordmark, the text threads inside the visuals, one --p-h per card group -->
+<style>
+  /* Carolina Blue is a fill only: links and the focus ring take brand-ink on light grounds (brand kit) */
+  :focus-visible { outline-color: var(--brand-ink); }
+  .link { color: var(--brand-ink); }
+
+  /* the wordmark, live type: navy "frank", white period, on its Carolina Blue block (brand kit, Logo) */
+  .wm { display: inline-flex; align-items: center; height: 40px; padding: 0 14px 2px; border-radius: 12px;
+        background: #7bafd4; color: #13294b; font: 800 26px/1 "Bricolage Grotesque", system-ui, sans-serif;
+        letter-spacing: -0.05em; }
+  .wm i { font-style: normal; color: #ffffff; }
+  .ground-inverse .wm--plain { background: none; padding: 0; color: #ffffff; }
+  .ground-inverse .wm--plain i { color: #7bafd4; }
+
+  /* text threads: frank on the left in a neutral bubble, the student on the right in Carolina Blue (Message component) */
+  .thread { display: flex; flex-direction: column; gap: 8px; font: 400 16px/22px var(--font-text); color: #13294b; }
+  .msg { max-width: 86%; padding: 10px 14px; border-radius: 20px; white-space: pre-line; }
+  .msg--frank { align-self: flex-start; background: var(--raised); border: 1px solid var(--bubble-line); }
+  .msg--me { align-self: flex-end; background: #7bafd4; color: #13294b; }
+  .msg .t { font: 500 14px/20px var(--font-mono); }
+  .msg .due { color: var(--soon); }
+  .msg .miss { color: var(--alert); }
+  .stamp { align-self: center; font: 500 13px/16px var(--font-mono); color: #4a5b73; }
+
+  /* the hero's collage: each piece a thread, a contact card or a calendar block, sized in % of the collage */
+  .ly-collage { container-type: inline-size; }
+  .ly-collage .ly-piece { border-radius: 24px; box-shadow: 0 1px 2px rgb(19 41 75 / .08), 0 24px 48px -24px rgb(19 41 75 / .35); }
+  .pc-thread { background: var(--p-surface); padding: 3.2cqw; }
+  .pc-thread .thread { font-size: max(14px, 2.4cqw); line-height: 1.4; }
+  .pc-thread .msg { padding: 1.6cqw 2.2cqw; }
+  .pc-thread .msg .t { font-size: max(13px, 2.1cqw); }
+  .pc-contact { background: var(--raised); padding: 4cqw; display: grid; justify-items: center; gap: 2cqw; text-align: center; }
+  .pc-contact .icon { width: 16cqw; height: 16cqw; border-radius: 50%; background: #7bafd4; display: flex; align-items: center; justify-content: center;
+                      font: 800 8.6cqw/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.05em; color: #13294b; }
+  .pc-contact .icon i { font-style: normal; color: #fff; }
+  .pc-contact strong { font: 600 max(16px, 3.2cqw)/1.2 var(--font-text); }
+  .pc-contact span { font: 400 max(13px, 2cqw)/1.3 var(--font-text); color: #4a5b73; }
+  .pc-cal { background: var(--raised); padding: 3cqw; display: grid; gap: 1.6cqw; font: 400 max(13px, 2cqw)/1.3 var(--font-text); }
+  .pc-cal b { font: 600 max(14px, 2.4cqw)/1.2 var(--font-text); }
+  .pc-cal .ev { background: #e4eff8; border-radius: 8px; padding: 1.6cqw 2cqw; display: grid; gap: .6cqw; }
+  .pc-cal .ev span { font: 500 max(13px, 1.9cqw)/1.2 var(--font-mono); color: #4a5b73; }
+
+  /* feature and step panels: a thread or a small form on the panel, top-aligned */
+  #what .panel { --p-h: 300px; }
+  #how .panel { --p-h: 336px; }
+  #what .panel, #how .panel { display: grid; align-content: center; }
+  .panel .thread { padding: 24px; width: min(100%, 480px); margin-inline: auto; font-size: 18px; line-height: 26px; }
+  .panel .msg .t { font-size: 16px; }
+  .mini-form { margin: 24px auto; width: min(100% - 48px, 360px); background: var(--raised); border: 1px solid var(--bubble-line);
+               border-radius: 16px; padding: 20px; display: grid; gap: 12px; font: 400 15px/1.3 var(--font-text); color: #13294b; }
+  .mini-form .lbl { font: 600 13px/16px var(--font-mono); color: #4a5b73; }
+  .mini-form .inp { height: 40px; border: 1px solid #768aa3; border-radius: 6px; background: #f6f9fc; display: flex; align-items: center; padding: 0 12px; }
+  .mini-form .go { height: 40px; border-radius: 12px; background: #7bafd4; display: grid; place-items: center; font-weight: 600; }
+
+  /* the join section: the form beside the brief frank sends */
+  .brief-frame { background: var(--raised); border: 1px solid var(--bubble-line); border-radius: 24px; padding: 40px; display: grid; align-content: center; height: 100%; }
+  .brief-frame .thread { max-width: 480px; font-size: 19px; line-height: 28px; gap: 16px; }
+  .brief-frame .msg .t { font-size: 17px; }
+  #join .form .field :is(input) { height: 52px; }
+
+  /* the three steps and the join form stack on a phone: two screens there */
+  @media (max-width: 639px) { #how, #faq { --hm: 2; } .faq-more { display: none; } .faq-side .faq-thread { flex: none; } }
+
+  /* collage positions: desktop, then the tablet and phone, where the collage spans the container (pieces over half its width run line to line) */
+  .s1a { left: 4%; top: 4%; width: 54%; } .s1b { left: 62%; top: 4%; width: 34%; } .s1c { left: 18%; bottom: 4%; width: 78%; }
+  .s2a { left: 4%; top: 4%; width: 92%; } .s2b { left: 56%; bottom: 4%; width: 40%; } .s2c { left: 4%; bottom: 4%; width: 46%; }
+  .s3a { left: 4%; top: 6%; width: 56%; } .s3b { left: 44%; top: 38%; width: 52%; } .s3c { left: 22%; bottom: 4%; width: 74%; }
+  @media (max-width: 1023px) {
+    .ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(19 41 75 / .08); }
+    .s1a, .s2a, .s3a { left: 0; top: 0; width: 48%; } .s1b, .s2b, .s3b { left: 52%; top: 0; width: 48%; }
+    .s1c, .s3c { left: 52%; bottom: 0; width: 48%; } .s2c { left: 0; bottom: 0; width: 48%; }
+  }
+  @media (max-width: 639px) {
+    .s1a, .s3b { display: none; } .s1b, .s1c, .s2a, .s3a, .s3c { left: 0; width: 100%; } .s2b { top: auto; bottom: 0; }
+    .s1b { display: flex; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 12px; text-align: left; }
+    .s1b .icon { width: 44px; height: 44px; font-size: 24px; } .s1b span:last-child { display: none; }
+  }
+  /* one button size: the hero's button at the page's height */
+  .hero--triptych .hero__cta .btn { height: var(--btn-h); font-size: var(--t-body); padding-inline: var(--s-6); }
+  /* fields: the brand's field border on a white fill, the focus ring in brand-ink */
+  .field :is(input) { border-color: #768aa3; background: #ffffff; }
+  html:not([data-motion="off"]) .field :is(input):focus { border-color: #00749f; box-shadow: 0 0 0 1px #00749f, 0 0 0 4px rgb(0 116 159 / .2); }
+  /* tablet: the four features' panels taller, the three steps side by side so the section stays one screen */
+  @media (min-width: 640px) and (max-width: 1023px) { #what .panel { --p-h: 520px; } }
+  @media (min-width: 640px) and (max-width: 1279px) {
+    #how .grid > .card { grid-column: span 4; } #how .panel { --p-h: 260px; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #how .panel { --p-h: 400px; } .faq-more { display: none; }
+    #how .mini-form { margin: 16px auto; width: calc(100% - 24px); padding: 12px; }
+    #how .panel .thread { padding: 12px; font-size: 15px; line-height: 21px; }
+    #how .panel .msg .t { font-size: 13px; }
+  }
+  /* the FAQ's own thread under its heading */
+  .faq-side { display: flex; flex-direction: column; }
+  .faq-side .faq-thread { flex: 1; }
+  .faq-thread.brief-frame { margin: var(--s-7) 0 0; height: auto; padding: 24px; }
+  .faq-thread .thread { font-size: 17px; line-height: 24px; gap: 8px; }
+  @media (max-width: 639px) { #join { --hm: 2; } }
+  @media (max-width: 639px) {
+    #what .panel { --p-h: 220px; } #what .card > p { display: none; }
+    .panel .thread { font-size: 15px; line-height: 21px; } .panel .msg .t { font-size: 13px; }
+    #how .panel { --p-h: 300px; } #blocks .panel { --p-h: 260px; }
+    .panel .thread { padding: 16px; font-size: 15px; }
+    .brief-frame { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<!-- type: software (site-kind software, kind software)
+     deal: hero triptych; nav nav-centre (dealt nav-mega, dealt again: it needs a picture card and the brief has no photograph);
+           close close-type; footer footer-dark; rhythm surface-pairs (#how and #join); buttons solid; mark: the client's wordmark;
+           palette: the client's own (start.mjs brand: Carolina Blue #7bafd4, navy #13294b, paper #f6f9fc); type bricolage
+           (the client's Bricolage Grotesque and Figtree; mono IBM Plex Mono from the brand kit); radius round; ground sky
+     moments: iris-opens on #how (ground-surface after the base ground of #what) -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="wm">frank<i>.</i></span></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#what">Features <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Grades and deadlines</p>
+              <a href="#grades">Grade math<span>What you need on the final</span></a>
+              <a href="#changes">Deadline texts<span>When Canvas changes</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Your week</p>
+              <a href="#blocks">Study blocks<span>Added to your calendar</span></a>
+              <a href="#preview">Sunday preview<span>The week ahead at 6pm</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#how">Setup</a></div>
+      <div class="nav__item"><a class="nav__link" href="#join">Brief</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#join">Join frank</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">Study assistant you text, for UNC</h1>
+        <p class="hero__lead">frank reads your Canvas and calendar, answers questions about deadlines and grades, and texts you when something changes. Sundays at 6pm, the week ahead.</p>
+      </div>
+      <div class="ly-collage span-6 start-4" role="img" aria-label="Texts with frank: a morning brief, the grade needed on an ECON 210 final, a study block added for Thursday night, and a missing reading response">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece s1b pc-contact">
+            <span class="icon" aria-hidden="true">f<i>.</i></span>
+            <strong>frank</strong>
+            <span>text me about your classes</span>
+          </div>
+          <div class="ly-piece s1a pc-thread">
+            <div class="thread ui">
+              <div class="msg msg--frank">morning. Monday, Oct 19
+Classes: <span class="t">9:05</span> DATA 101 (Sterling 120)
+Due in the next 48h:
+- <span class="t due">Tue 11:59pm</span> ECON 210: Problem Set 4</div>
+            </div>
+          </div>
+          <div class="ly-piece s1c pc-thread">
+            <div class="thread ui">
+              <div class="msg msg--me">what do i need on the econ final to keep a B+</div>
+              <div class="msg msg--frank">not cooked. you're at <span class="t">87.4%</span> in ECON 210. an <span class="t">81</span> on the final keeps your B+.</div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece s2a pc-thread">
+            <div class="thread ui">
+              <div class="msg msg--me">is the DATA 101 lab worth doing tonight</div>
+              <div class="msg msg--frank">honestly? it's <span class="t">4%</span> of your grade. it's due <span class="t due">Thu 11:59pm</span>. take it.</div>
+              <div class="msg msg--frank">want me to block thursday night for it?</div>
+            </div>
+          </div>
+          <div class="ly-piece s2b pc-cal">
+            <b>Thursday</b>
+            <div class="ev"><strong>Study: DATA 101 Lab 5</strong><span>7:00 – 9:00pm</span></div>
+            <div class="ev"><strong>Study block</strong><span>4:00 – 6:00pm</span></div>
+          </div>
+          <div class="ly-piece s2c pc-thread">
+            <div class="thread ui"><div class="msg msg--me">yes</div><div class="msg msg--frank">done. Thu <span class="t">7–9pm</span>.</div></div>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece s3a pc-thread">
+            <div class="thread ui">
+              <div class="msg msg--frank">Missing:
+- <span class="miss">ENGL 150: Reading response 6</span></div>
+            </div>
+          </div>
+          <div class="ly-piece s3b pc-thread">
+            <div class="thread ui">
+              <div class="msg msg--frank">STOR 155 quiz 3 moved to <span class="t due">Fri 10:10am</span>.</div>
+            </div>
+          </div>
+          <div class="ly-piece s3c pc-thread">
+            <div class="thread ui">
+              <div class="msg msg--me">quiet till 2, i'm in an exam</div>
+              <div class="msg msg--frank">quiet till <span class="t">2pm</span>. good luck.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="#join">Join frank</a></div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="what" aria-labelledby="what-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="what-h">4 kinds of texts from frank. <span class="muted">Course code, assignment, day and time, every time.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6" id="grades">
+            <h3>Works out grades from Canvas</h3>
+            <p>Ask what a final has to be. frank does the math from Canvas and says its one assumption.</p>
+            <div class="panel" role="img" aria-label="A text asking what is needed on the ECON 210 final, and frank's answer: an 80 for an A-minus">
+              <div class="thread ui">
+                <div class="msg msg--me">what do i need on the econ final for an A-</div>
+                <div class="msg msg--frank">you're at <span class="t">91.7%</span> in ECON 210. about an <span class="t">80</span> on the final gets the A-, if it's worth <span class="t">25%</span>.</div>
+              </div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6" id="changes">
+            <h3>Texts you when Canvas changes</h3>
+            <p>A due date moves or work goes missing, and you hear about it the same day.</p>
+            <div class="panel" role="img" aria-label="frank's text: the CHEM 101 problem set due date moved to Wednesday at 11:59pm">
+              <div class="thread ui">
+                <div class="msg msg--frank">CHEM 101: Problem Set 6 moved to <span class="t due">Wed 11:59pm</span>. due in 3 days now, not tomorrow.</div>
+                <div class="msg msg--me">nice</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6" id="blocks">
+          <h3>Blocks study time on your calendar</h3>
+          <p>frank asks one question before it adds anything, then puts the block where you said.</p>
+          <div class="panel" role="img" aria-label="frank asks to add a study block on Wednesday from 7 to 9pm for the ECON final, and the student says yes">
+            <div class="thread ui">
+              <div class="msg msg--me">add study block wed 7-9pm</div>
+              <div class="msg msg--frank">add 'Study: ECON final' Wed <span class="t">7–9pm</span>?</div>
+              <div class="msg msg--me">yes</div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6" id="preview">
+          <h3>Sends the week ahead at 6pm Sunday</h3>
+          <p>At 6pm every Sunday: what's due, what's missing and what's on your calendar.</p>
+          <div class="panel" role="img" aria-label="frank's Sunday preview: two items due this week and one quiz">
+            <div class="thread ui">
+              <div class="msg msg--frank">this week:
+- <span class="t due">Tue 11:59pm</span> ECON 210: Problem Set 4
+- <span class="t due">Thu 11:59pm</span> DATA 101: Lab 5
+- <span class="t">Fri 10:10am</span> STOR 155: Quiz 3</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="how" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h">Set up frank in 3 steps</h2>
+        <p>Your name and phone number, then your Canvas. After that it's texting.</p>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <span class="step-num">1</span>
+          <h3>Join frank with your phone number</h3>
+          <p>Name, email and the number frank should text.</p>
+          <div class="panel" role="img" aria-label="The join form: name, email and phone number, and a Get started button">
+            <div class="mini-form">
+              <span class="lbl">Name</span><span class="inp">Jordan Lee</span>
+              <span class="lbl">Phone</span><span class="inp">••• ••• 4821</span>
+              <span class="go">Get started</span>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">2</span>
+          <h3>Connect your Canvas</h3>
+          <p>Paste your Canvas token. frank reads your courses, grades and due dates.</p>
+          <div class="panel" role="img" aria-label="The connect page: a Canvas token field and a Connect button">
+            <div class="mini-form">
+              <span class="lbl">Canvas token</span><span class="inp">•••••••••••••••• 7Kq2</span>
+              <span class="go">Connect</span>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">3</span>
+          <h3>Text frank a question</h3>
+          <p>Ask in your own words. The answer comes first.</p>
+          <div class="panel" role="img" aria-label="A student asks what is due this week and frank lists two items">
+            <div class="thread ui">
+              <div class="msg msg--me">what's due this week</div>
+              <div class="msg msg--frank"><span class="t due">Tue 11:59pm</span> ECON 210: Problem Set 4
+<span class="t due">Thu 11:59pm</span> DATA 101: Lab 5</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="join" aria-labelledby="join-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="join-h">Join frank and get the morning brief</h2>
+        <p>Classes, your calendar, what's due in 48 hours and what's missing, every weekday morning.</p>
+      </div>
+      <div class="grid grid--top fill">
+        <div class="span-6">
+          <form class="form" action="mailto:hello@frank.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You're in. frank texts you next with a link to connect your Canvas." novalidate>
+            <div class="field field--full"><label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Write the name frank should call you.</p></div>
+            <div class="field"><label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Write an email address with an @.</p></div>
+            <div class="field"><label for="f-phone">Phone</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-phone-err">
+              <p class="field__error" id="f-phone-err" hidden>Write the mobile number frank should text.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Join frank</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+            <p class="t-small">frank reads your Canvas and calendar to answer you. You can disconnect it whenever you want.</p>
+          </form>
+        </div>
+        <div class="span-6 start-7 brief-frame" role="img" aria-label="A morning brief from frank: classes, a study block, one problem set due and one missing reading response">
+          <div class="thread ui">
+            <span class="stamp">Mon 7:00 AM</span>
+            <div class="msg msg--frank">morning. Monday, Oct 19
+Classes: <span class="t">9:05</span> DATA 101 (Sterling 120)
+Today: <span class="t">4–6pm</span> Study block
+Due in the next 48h:
+- <span class="t due">Tue 11:59pm</span> ECON 210: Problem Set 4
+Missing:
+- <span class="miss">ENGL 150: Reading response 6</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-6 faq-side">
+          <div class="section-head"><h2 id="faq-h">Questions about frank</h2></div>
+          <figure class="brief-frame faq-thread" role="img" aria-label="A student asks frank whether it is from UNC, and frank says it is an independent student project">
+            <div class="thread ui">
+              <div class="msg msg--me">wait is this from UNC</div>
+              <div class="msg msg--frank">no. independent student project, made at UNC by a student.</div>
+              <div class="msg msg--me faq-more">so who runs it</div>
+              <div class="msg msg--frank faq-more">a UNC student, for UNC students. no one at the university.</div>
+            </div>
+          </figure>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Is frank run by UNC?</h3>
+            <p>No. frank is an independent student project, made at UNC for UNC students. It is not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</p></div>
+          <div class="faq__item"><h3>What does frank read?</h3>
+            <p>Your Canvas (courses, grades and due dates) and your calendar. That's what it needs to answer you.</p></div>
+          <div class="faq__item"><h3>When does the brief come?</h3>
+            <p>Every weekday morning. On Saturdays only when something is due before Monday. On Sundays you get the week ahead at 6pm.</p></div>
+          <div class="faq__item"><h3>Can I stop the texts for a while?</h3>
+            <p>Yes. Text frank to pause or go quiet, for an exam or a whole weekend.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Get straight answers about your classes</h2>
+        <p>Join with your phone number, connect your Canvas and text frank.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#join">Join frank<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><span class="wm wm--plain">frank<i>.</i></span></a>
+          <p class="footer__lede">A study assistant you text. Made at UNC, for UNC students.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Features</h3><ul><li><a href="#grades">Grade math</a></li><li><a href="#changes">Deadline texts</a></li><li><a href="#preview">Sunday preview</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Start</h3><ul><li><a href="#how">Setup</a></li><li><a href="#join">Morning brief</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 frank. An independent student project, not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
