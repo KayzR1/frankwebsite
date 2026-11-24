@@ -190,12 +190,6 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
 .phone { position: relative; }
 .phone__body { height: 470px; justify-content: flex-end; overflow: hidden; transition: opacity .35s var(--ease); }
 .phone__body.is-clearing { opacity: 0; }
-.phone__pause { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--raised); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
-.phone__pause:hover { color: var(--ink); border-color: var(--field); }
-.phone__pause .i-play { display: none; }
-.phone__pause[aria-pressed="true"] .i-play { display: block; }
-.phone__pause[aria-pressed="true"] .i-pause { display: none; }
 .js .phone__body .msg.is-in { animation: send .5s var(--ease) both; }
 .js .phone .m1, .js .phone .m2, .js .phone .m3 { animation: none; }
 @keyframes send { from { opacity: 0; transform: translateY(12px) scale(.96); } }
@@ -225,15 +219,12 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
 .ask { white-space: nowrap; padding: 10px 16px; border-radius: var(--r-lg); border-bottom-right-radius: 6px; background: var(--carolina);
   color: var(--navy); font: 500 16px/1.2 var(--sans); }
 .asks__row--r .ask { background: var(--raised); border: 1px solid var(--line); border-bottom-right-radius: var(--r-lg); border-bottom-left-radius: 6px; }
-.asks__pause { position: absolute; right: var(--gut); bottom: 0; min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px;
-  background: var(--raised); color: var(--muted); font: 500 13px/1 var(--sans); cursor: pointer; }
-.asks__pause:hover { color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
   .asks__row--l { animation: drift 60s linear infinite; }
   .asks__row--r { animation: drift 70s linear infinite reverse; }
-  .asks:hover .asks__row, .asks:focus-within .asks__row, .asks.is-paused .asks__row { animation-play-state: paused; }
+  .asks:hover .asks__row, .asks:focus-within .asks__row { animation-play-state: paused; }
 }
-@media (prefers-reduced-motion: reduce) { .asks__pause { display: none; } .asks__row { flex-wrap: wrap; width: auto; } .asks__track[aria-hidden] { display: none; } .asks { mask-image: none; padding-inline: var(--gut); } }
+@media (prefers-reduced-motion: reduce) { .asks__row { flex-wrap: wrap; width: auto; } .asks__track[aria-hidden] { display: none; } .asks { mask-image: none; padding-inline: var(--gut); } }
 @keyframes drift { to { transform: translateX(-50%); } }
 
 /* small interactions */

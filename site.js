@@ -64,10 +64,8 @@
           msgs: [...t.content.querySelectorAll('.msg')],
         }))
       );
-      const btn = phone.querySelector('.phone__pause');
       let paused = false, hovered = false, visible = true, run = 0;
       const live = (id) => () => id === run && !paused && !hovered && visible;
-      btn.hidden = false;
 
       async function loop(start) {
         const id = ++run;
@@ -92,12 +90,6 @@
       const resume = () => { if (!paused && !hovered && visible) loop(Number(body.dataset.at || 0)); };
       const halt = () => { run++; body.classList.remove('is-clearing'); };
 
-      btn.addEventListener('click', () => {
-        paused = !paused;
-        btn.setAttribute('aria-pressed', String(paused));
-        btn.setAttribute('aria-label', paused ? 'Play the conversation' : 'Pause the conversation');
-        paused ? halt() : resume();
-      });
       phone.addEventListener('mouseenter', () => { hovered = true; halt(); });
       phone.addEventListener('mouseleave', () => { hovered = false; resume(); });
       new IntersectionObserver(([e]) => {
@@ -119,14 +111,5 @@
       }
     }, { threshold: 0.6 });
     chats.forEach((c) => io.observe(c));
-
-    // 3. the strip of questions: a pause button for anything that keeps moving
-    const asks = document.querySelector('.asks');
-    const ab = asks && asks.querySelector('.asks__pause');
-    if (ab) ab.addEventListener('click', () => {
-      const p = asks.classList.toggle('is-paused');
-      ab.setAttribute('aria-pressed', String(p));
-      ab.textContent = p ? 'Play' : 'Pause';
-    });
   });
 })();
