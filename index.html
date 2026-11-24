@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- security: no scripts at all; styles from this site and Google Fonts only -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action https://formspree.io; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>frank: straight answers about your classes, by text, for UNC students</title>
-<meta name="description" content="Text frank about deadlines and grades. It reads your Canvas and texts you before things are due. Free, for UNC students with an iPhone.">
+<meta name="description" content="Text frank about deadlines and grades. It reads your Canvas and texts you before things are due. For UNC students with an iPhone. Join the waitlist.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="frank: straight answers about your classes">
-<meta property="og:description" content="A study assistant UNC students text. It reads your Canvas and texts you what's due, what's missing and what you need on the final. Free.">
+<meta property="og:description" content="A study assistant UNC students text. It reads your Canvas and texts you what's due, what's missing and what you need on the final. Join the waitlist.">
 <meta property="og:image" content="share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
       <a href="#safe">Your data</a>
       <a href="#faq">Questions</a>
     </nav>
-    <a class="btn btn--sm" href="https://canvas-bot-production-5a6a.up.railway.app/ig">Join frank</a>
+    <a class="btn btn--sm" href="#waitlist">Join the waitlist</a>
   </div>
 </header>
 
@@ -43,14 +43,13 @@
         <h1>Straight answers about your classes, by text.</h1>
         <p class="lead">frank reads your Canvas and texts you what's due, what's missing and what you need on the final. Ask it anything about your classes in plain words.</p>
         <div class="hero__actions">
-          <a class="btn" href="https://canvas-bot-production-5a6a.up.railway.app/ig">Join frank</a>
+          <a class="btn" href="#waitlist">Join the waitlist</a>
           <a class="textlink" href="#setup">How setup works</a>
         </div>
         <ul class="facts" aria-label="Before you join">
-          <li>Free</li>
           <li>For UNC students</li>
           <li>Needs an iPhone (iMessage)</li>
-          <li>Seats are limited</li>
+          <li>Seats open in batches</li>
         </ul>
       </div>
 
@@ -133,12 +132,12 @@ ECON 210 went up to <b class="t">88.1%</b>.</p>
     <div class="wrap">
       <div class="head">
         <h2 id="setup-h">Setup takes three steps</h2>
-        <p>You'll need your iPhone and your Canvas login.</p>
+        <p>When your seat opens, we email you a join link. You'll need your iPhone and your Canvas login.</p>
       </div>
       <ol class="steps">
         <li>
           <h3>Join</h3>
-          <p>The join page asks for your name, your email and your US iPhone number, one at a time.</p>
+          <p>Open the link in your invite email. It asks for your name, your email and your US iPhone number, one at a time.</p>
         </li>
         <li>
           <h3>Text frank hi</h3>
@@ -164,7 +163,7 @@ ECON 210 went up to <b class="t">88.1%</b>.</p>
         <li><strong>The connect link is yours alone.</strong> It works once and expires after 30 minutes.</li>
         <li><strong>You can delete everything.</strong> Text <code>/disconnect</code> and frank deletes your token, your history, your settings, your name and your email. You can also delete the token in Canvas any time.</li>
         <li><strong>Your number stays out of the logs.</strong> Phone numbers are masked in frank's logs, and emails never appear in them.</li>
-        <li><strong>Who runs it.</strong> A UNC student, as an independent project. Not the university. It's free.</li>
+        <li><strong>Who runs it.</strong> A UNC student, as an independent project. Not the university.</li>
       </ul>
     </div>
   </section>
@@ -175,8 +174,8 @@ ECON 210 went up to <b class="t">88.1%</b>.</p>
       <dl class="faq__list">
         <dt>Does it work on Android?</dt>
         <dd>Not yet. frank texts over iMessage, so you need an iPhone.</dd>
-        <dt>What does it cost?</dt>
-        <dd>Nothing. frank is free.</dd>
+        <dt>What will it cost?</dt>
+        <dd>The price isn't set yet. You'll see it before you connect anything, and the waitlist doesn't commit you to paying.</dd>
         <dt>Is frank run by UNC?</dt>
         <dd>No. frank is an independent student project, made at UNC for UNC students. It is not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</dd>
         <dt>How do my class times get into the brief?</dt>
@@ -185,8 +184,8 @@ ECON 210 went up to <b class="t">88.1%</b>.</p>
         <dd><code>/quiet</code> turns the nudges off, and sending it again turns them back on. <code>/pause</code> stops frank completely until <code>/resume</code>.</dd>
         <dt>I sent hi and nothing came back.</dt>
         <dd>Check you sent it to the number on the join page, from the same phone number you joined with. frank can only reply to someone who texts it first.</dd>
-        <dt>The join page says frank is full.</dt>
-        <dd>Seats are limited and free up as people leave. Check back in a few days.</dd>
+        <dt>When do I get in?</dt>
+        <dd>Seats open in batches, in the order people joined the waitlist. You'll get an email with your join link.</dd>
       </dl>
     </div>
   </section>
@@ -194,10 +193,27 @@ ECON 210 went up to <b class="t">88.1%</b>.</p>
 
 <footer class="end">
   <div class="wrap">
-    <div class="end__close">
-      <h2>Your next 7am brief could be from frank.</h2>
-      <a class="btn btn--light" href="https://canvas-bot-production-5a6a.up.railway.app/ig">Join frank</a>
-      <p class="end__note">Free · iPhone · seats are limited</p>
+    <div class="end__close" id="waitlist">
+      <h2>Get on the waitlist for frank.</h2>
+      <p class="end__lead">Seats open in batches. Leave your email and we'll send your join link when it's your turn.</p>
+      <form class="wl" action="https://formspree.io/f/FORMSPREE_ID" method="post">
+        <div class="wl__field">
+          <label for="wl-name">First name</label>
+          <input id="wl-name" name="name" type="text" autocomplete="given-name" required maxlength="80">
+        </div>
+        <div class="wl__field">
+          <label for="wl-email">Email</label>
+          <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
+        </div>
+        <fieldset class="wl__field wl__radios">
+          <legend>Do you use an iPhone?</legend>
+          <label><input type="radio" name="iphone" value="yes" required> Yes</label>
+          <label><input type="radio" name="iphone" value="no"> No</label>
+        </fieldset>
+        <input type="text" name="_gotcha" class="wl__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn--light" type="submit">Join the waitlist</button>
+        <p class="end__note">iPhone only for now · we only email you about frank</p>
+      </form>
     </div>
     <div class="end__legal">
       <a class="wm wm--dark" href="#main">frank<span>.</span></a>
