@@ -1,4 +1,4 @@
-// frank: the page's motion. Loaded in <head>; everything waits for the DOM.
+// frank: the page's motion and small helpers. Loaded in <head>; everything waits for the DOM.
 // Without this file (or with reduced motion) the page shows its messages at rest.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,66 +53,58 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    // hero: one continuing thread, like Messages. It starts full (the first exchange is in the HTML),
+    // then each next conversation is sent below it and older texts scroll up out of view.
     const phone = document.querySelector('.phone');
     const body = phone && phone.querySelector('.phone__body');
-    if (body) {
+    if (body && !reduce) {
       const convos = [...phone.querySelectorAll('template.convo')].map((t) => ({
         stamp: t.dataset.stamp, msgs: [...t.content.querySelectorAll('.msg')],
       }));
-
-      // size the phone to its longest conversation, so it never sits half empty
-      function fit() {
-        const probe = body.cloneNode(false);
-        probe.style.cssText = 'position:absolute;visibility:hidden;height:auto;left:-9999px;width:' + body.clientWidth + 'px';
-        phone.appendChild(probe);
-        let max = 0;
-        for (const c of convos) {
-          probe.innerHTML = '<p class="stamp">' + c.stamp + '</p>';
-          c.msgs.forEach((m) => probe.appendChild(m.cloneNode(true)));
-          const t = typingBubble(); probe.appendChild(t);
-          max = Math.max(max, probe.scrollHeight);
+      let run = 0, next = 1 % convos.length, hovered = false, visible = false;
+      // keep the newest text in view by scrolling the thread (scrolling never shifts the page's layout)
+      const follow = () => body.scrollTo({ top: body.scrollHeight, behavior: 'smooth' });
+      new MutationObserver(follow).observe(body, { childList: true });
+      // drop old texts off the top, keeping the view where it is
+      const trim = () => {
+        while (body.children.length > 12) {
+          const h = body.firstElementChild.offsetHeight + 10;
+          body.firstElementChild.remove();
+          body.scrollTop -= h;
         }
-        probe.remove();
-        body.style.height = max + 'px';
-      }
-      fit();
-      if (document.fonts) document.fonts.ready.then(fit);
-      addEventListener('resize', fit);
-
-
-      let run = 0, current = 0, hovered = false, visible = true;
-
-      async function show(i) {
+      };
+      async function loop() {
         const id = ++run;
-        current = i;
-        if (reduce) {
-          body.innerHTML = '<p class="stamp">' + convos[i].stamp + '</p>';
-          convos[i].msgs.forEach((m) => body.appendChild(m.cloneNode(true)));
-          return;
-        }
-        body.classList.add('is-clearing');
-        await wait(300);
-        if (id !== run) return;
-        body.innerHTML = '<p class="stamp">' + convos[i].stamp + '</p>';
-        body.classList.remove('is-clearing');
         const live = () => id === run && visible && !hovered;
-        const done = await play(body, convos[i].msgs.map((m) => m.cloneNode(true)), live);
-        if (!done) return;
-        await wait(4200);
-        if (id === run && visible && !hovered) show((i + 1) % convos.length);
+        for (;;) {
+          await wait(3200);
+          if (!live()) return;
+          const c = convos[next];
+          const stamp = document.createElement('p');
+          stamp.className = 'stamp is-in';
+          stamp.textContent = c.stamp;
+          body.appendChild(stamp);
+          if (!(await play(body, c.msgs.map((m) => m.cloneNode(true)), live))) return;
+          next = (next + 1) % convos.length;
+          trim();
+        }
       }
-
-      if (!reduce) {
-        phone.addEventListener('mouseenter', () => { hovered = true; });
-        phone.addEventListener('mouseleave', () => { hovered = false; show(current); });
-        let started = false;
-        new IntersectionObserver(([e]) => {
-          visible = e.isIntersecting;
-          if (visible) { show(started ? current : 0); started = true; }
-          else if (!visible) run++;
-        }, { threshold: 0.15 }).observe(phone);
-      }
+      phone.addEventListener('mouseenter', () => { hovered = true; run++; });
+      phone.addEventListener('mouseleave', () => { hovered = false; if (visible) loop(); });
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        visible && !hovered ? loop() : run++;
+      }, { threshold: 0.15 }).observe(phone);
     }
+
+    // Join buttons: land on the form with the cursor in the first field
+    const first = document.getElementById('wl-name');
+    document.querySelectorAll('a[href="#waitlist"]').forEach((a) => a.addEventListener('click', () => {
+      setTimeout(() => first && first.focus({ preventScroll: true }), 450);
+    }));
+    // hide the header's Join button while the form itself is on screen
+    const wl = document.getElementById('waitlist');
+    if (wl) new IntersectionObserver(([e]) => document.documentElement.classList.toggle('at-waitlist', e.isIntersecting), { threshold: 0.2 }).observe(wl);
 
     // feature chats: each one sends its messages once, when it scrolls into view
     if (!reduce) {
@@ -122,7 +114,7 @@
           io.unobserve(e.target);
           reveal([...e.target.querySelectorAll('.msg')]);
         }
-      }, { threshold: 0.6 });
+      }, { threshold: 0.35 });
       document.querySelectorAll('[data-play]').forEach((c) => io.observe(c));
     }
   });

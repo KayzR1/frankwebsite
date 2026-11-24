@@ -174,8 +174,8 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
 /* ---------- motion (site.js adds html.js unless reduced motion is on) ---------- */
 /* hero phone: a fixed-height chat that fills from the bottom, like Messages */
 .phone { position: relative; }
-.phone__body { height: 300px; justify-content: flex-start; overflow: hidden; transition: opacity .35s var(--ease); }
-.phone__body.is-clearing { opacity: 0; }
+.phone__body { height: 380px; justify-content: flex-start; overflow: hidden; }
+.phone__body > * { flex: none; }
 .js .phone__body .msg.is-in { animation: send .5s var(--ease) both; }
 @keyframes send { from { opacity: 0; transform: translateY(12px) scale(.96); } }
 
@@ -253,4 +253,25 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
 @media (max-width: 900px) {
   .safe .safe__list, .faq__list { grid-template-columns: minmax(0, 1fr); }
   .steps { gap: 28px; }
+}
+
+/* forms and anchors land below the sticky header */
+section[id], #waitlist, input { scroll-margin-top: 96px; }
+.top .btn--sm { transition: opacity .2s var(--ease), visibility .2s; }
+.at-waitlist .top .btn--sm { opacity: 0; visibility: hidden; }
+
+@media (max-width: 760px) {
+  .phone__body { height: 236px; padding-top: 8px; gap: 8px; }
+  .phone__head { flex-direction: row; justify-content: center; gap: 10px; padding: 8px 16px; }
+  .avatar { width: 32px; height: 32px; font-size: 18px; }
+  .stamp { margin-bottom: 0; }
+  .hero { padding-top: 20px; }
+  .hero__grid { gap: 22px; }
+  .hero__actions { margin-top: 18px; }
+  h1 { font-size: 34px; }
+  .lead { font-size: 16px; margin-top: 12px; }
+  .phone__body { padding-top: 4px; }
+  .top__bar { height: 60px; }
+  .wm { font-size: 22px; padding: 0 10px 3px; }
+  .btn--sm { padding: 0 14px; font-size: 15px; }
 }
