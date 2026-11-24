@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- security: no scripts at all; styles from this site and Google Fonts only -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action https://formspree.io; upgrade-insecure-requests">
+<!-- security: scripts only from this site (site.js); styles from this site and Google Fonts only -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action https://formspree.io; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>frank: straight answers about your classes, by text, for UNC students</title>
 <meta name="description" content="Text frank about deadlines and grades. It reads your Canvas and texts you before things are due. For UNC students with an iPhone. Join the waitlist.">
@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..600&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script src="site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +59,10 @@
           <span class="avatar">f<i>.</i></span>
           <span class="phone__name">frank</span>
         </div>
-        <div class="phone__body">
+        <button class="phone__pause" type="button" aria-pressed="false" aria-label="Pause the conversation" hidden>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
+        </button>
+        <div class="phone__body" data-stamp="Mon 7:00 AM">
           <p class="stamp">Mon 7:00 AM</p>
           <p class="msg msg--frank m1">morning. Monday, Oct 19
 Classes: <b class="t">9:05</b> DATA 101 (Sterling 120)
@@ -69,9 +73,45 @@ Missing:
           <p class="msg msg--me m2">what do i need on the econ final to keep a B+</p>
           <p class="msg msg--frank m3">not cooked. you're at <b class="t">87.4%</b> in ECON 210. an <b class="t">81</b> on the final keeps your B+, if it's worth <b class="t">25%</b>.</p>
         </div>
+        <template class="convo" data-stamp="Tue 9:41 PM">
+          <p class="msg msg--me">what's due this week</p>
+          <p class="msg msg--frank">Due through Sunday:
+- <b class="t due">Wed 11:59pm</b> CHEM 101: Problem Set 6
+- <b class="t due">Thu 11:59pm</b> DATA 101: Lab 5
+- <b class="t">Fri 10:10am</b> STOR 155: Quiz 3</p>
+          <p class="msg msg--me">ok thursday is the problem</p>
+        </template>
+        <template class="convo" data-stamp="Thu 8:59 PM">
+          <p class="msg msg--frank">due in 3h: DATA 101 Lab 5, <b class="t due">11:59pm</b></p>
+          <p class="msg msg--me">on it. also what do i need on the econ final for an A</p>
+          <p class="msg msg--frank">about <b class="t">93.1%</b>, if nothing else gets graded. a perfect final only reaches <b class="t">95.4%</b>, so it's possible but tight.</p>
+        </template>
+        <template class="convo" data-stamp="Sun 4:12 PM">
+          <p class="msg msg--me">my classes
+DATA 101 MWF 9:05 Sterling 120
+ECON 210 TTh 11:00 Gardner 105</p>
+          <p class="msg msg--frank">got it:
+- DATA 101, Mon Wed Fri <b class="t">9:05am</b>, Sterling 120
+- ECON 210, Tue Thu <b class="t">11:00am</b>, Gardner 105
+save these?</p>
+          <p class="msg msg--me">yes</p>
+          <p class="msg msg--frank">saved. they'll lead your morning brief.</p>
+        </template>
       </figure>
     </div>
   </section>
+
+  <div class="asks" role="region" aria-label="Things students text frank">
+      <div class="asks__row asks__row--l">
+        <ul class="asks__track"><li class="ask">what's due this week</li><li class="ask">what do i need on the final for an A</li><li class="ask">am i cooked in ECON 210</li><li class="ask">/brief 8:00</li><li class="ask">what's missing</li><li class="ask">what's my grade in DATA 101</li><li class="ask">when is the STOR 155 quiz</li></ul>
+        <ul class="asks__track" aria-hidden="true"><li class="ask">what's due this week</li><li class="ask">what do i need on the final for an A</li><li class="ask">am i cooked in ECON 210</li><li class="ask">/brief 8:00</li><li class="ask">what's missing</li><li class="ask">what's my grade in DATA 101</li><li class="ask">when is the STOR 155 quiz</li></ul>
+      </div>
+      <div class="asks__row asks__row--r">
+        <ul class="asks__track"><li class="ask">is the lab worth doing tonight</li><li class="ask">my classes</li><li class="ask">/quiet</li><li class="ask">what's due today</li><li class="ask">did my CHEM grade post</li><li class="ask">what's my gpa looking like</li><li class="ask">/pause</li></ul>
+        <ul class="asks__track" aria-hidden="true"><li class="ask">is the lab worth doing tonight</li><li class="ask">my classes</li><li class="ask">/quiet</li><li class="ask">what's due today</li><li class="ask">did my CHEM grade post</li><li class="ask">what's my gpa looking like</li><li class="ask">/pause</li></ul>
+      </div>
+    <button class="asks__pause" type="button" aria-pressed="false">Pause</button>
+  </div>
 
   <section class="texts" id="texts" aria-labelledby="texts-h">
     <div class="wrap">
@@ -85,7 +125,7 @@ Missing:
             <h3>The grade you need on the final</h3>
             <p>Ask what a final has to be. frank works it out from your Canvas grades and weights, and says its assumption.</p>
           </div>
-          <div class="log__chat" aria-hidden="true">
+          <div class="log__chat" aria-hidden="true" data-play>
             <p class="msg msg--me">what do i need on the econ final for an A-</p>
             <p class="msg msg--frank">you're at <b class="t">91.7%</b> in ECON 210. about an <b class="t">80</b> on the final gets the A-, if it's worth <b class="t">25%</b>.</p>
           </div>
@@ -95,7 +135,7 @@ Missing:
             <h3>A nudge before each deadline</h3>
             <p>24 hours and 3 hours before anything is due, plus new grades and announcements as they post.</p>
           </div>
-          <div class="log__chat" aria-hidden="true">
+          <div class="log__chat" aria-hidden="true" data-play>
             <p class="msg msg--frank">due in 3h: CHEM 101 Problem Set 6, <b class="t due">11:59pm</b></p>
             <p class="msg msg--me">on it</p>
           </div>
@@ -105,7 +145,7 @@ Missing:
             <h3>A morning brief at 7am</h3>
             <p>Your classes, what's due in the next 48 hours and what's missing. Text <code>/brief 8:00</code> to move it.</p>
           </div>
-          <div class="log__chat" aria-hidden="true">
+          <div class="log__chat" aria-hidden="true" data-play>
             <p class="msg msg--frank">morning. Tuesday, Oct 20
 Due in the next 48h:
 - <b class="t due">Tue 11:59pm</b> ECON 210: Problem Set 4
@@ -117,7 +157,7 @@ Due in the next 48h:
             <h3>Missing work in the evening, the week ahead on Sunday</h3>
             <p>An evening text when something's missing, and a 6pm Sunday preview with how your grades moved.</p>
           </div>
-          <div class="log__chat" aria-hidden="true">
+          <div class="log__chat" aria-hidden="true" data-play>
             <p class="msg msg--frank">this week:
 - <b class="t due">Tue 11:59pm</b> ECON 210: Problem Set 4
 - <b class="t">Fri 10:10am</b> STOR 155: Quiz 3
