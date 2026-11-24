@@ -208,16 +208,9 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
 .chip span { transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .12s var(--ease); }
 @media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
 
-/* the hero demo: tap a question and frank answers it in the phone */
-.demo { justify-self: end; width: min(100%, 400px); display: grid; gap: 16px; }
+/* the hero: one phone with frank's conversations */
+.demo { justify-self: end; width: min(100%, 400px); }
 .demo .phone { width: 100%; }
-.try { display: flex; flex-wrap: wrap; gap: 8px; }
-.try[hidden] { display: none; }
-.try__q { min-height: 44px; padding: 0 14px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--raised); color: var(--ink);
-  font: 500 15px/1 var(--sans); cursor: pointer; transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .12s var(--ease); }
-.try__q:hover { border-color: var(--carolina); }
-.try__q:active { transform: scale(.97); }
-.try__q[aria-pressed="true"] { background: var(--carolina); border-color: var(--carolina); color: var(--navy); }
 
 /* the close: the waitlist beside frank's answer to "when do i get in" */
 .end__close { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; justify-items: stretch; }
