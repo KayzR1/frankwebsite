@@ -36,10 +36,8 @@ a { color: inherit; }
 
 /* buttons: Carolina Blue fill, navy label */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: var(--r-md);
-       background: var(--carolina); color: var(--navy); font: 600 17px/1 var(--sans); text-decoration: none;
-       transition: background-color .2s var(--ease), transform .2s var(--ease); }
+       background: var(--carolina); color: var(--navy); font: 600 17px/1 var(--sans); text-decoration: none; }
 .btn:hover { background: #6aa2cb; }
-.btn:active { transform: translateY(1px); }
 .btn--sm { min-height: 44px; padding: 0 20px; font-size: 16px; }
 .textlink { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand-ink); font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 .textlink:hover { text-decoration-thickness: 2.5px; }
@@ -48,7 +46,7 @@ a { color: inherit; }
 .top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
 .top__bar { display: flex; align-items: center; gap: 32px; height: 68px; }
 .top__nav { display: flex; gap: 28px; margin-left: auto; }
-.top__nav a { font-weight: 500; font-size: 16px; text-decoration: none; padding: 10px 0; }
+.top__nav a { font-weight: 500; font-size: 16px; text-decoration: none; padding: 12px 0; }
 .top__nav a:hover { color: var(--brand-ink); }
 
 /* section scaffold */
@@ -60,8 +58,9 @@ h3 { font: 600 21px/1.3 var(--sans); text-wrap: balance; }
 
 /* hero */
 .hero { padding-block: clamp(40px, 7vw, 96px) clamp(40px, 5vw, 72px); }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
-h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.04em; text-wrap: balance; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.hero__copy { padding-top: clamp(0px, 4vw, 56px); }
+h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
 .lead { margin-top: 24px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: var(--muted); max-width: 46ch; }
 .hero__actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 36px; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
@@ -70,9 +69,9 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
 /* the phone: one conversation, the product itself */
 .phone { justify-self: end; width: min(100%, 400px); background: var(--raised); border: 1px solid var(--line); border-radius: 36px;
          box-shadow: 0 2px 4px rgb(19 41 75 / .06), 0 40px 80px -32px rgb(19 41 75 / .35); overflow: hidden; }
-.phone__head { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 24px 14px; border-bottom: 1px solid var(--line); background: var(--raised); }
-.avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--carolina); display: flex; align-items: center; justify-content: center;
-          font: 800 28px/1 var(--display); letter-spacing: -0.05em; color: var(--navy); padding-bottom: 3px; }
+.phone__head { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 24px 10px; border-bottom: 1px solid var(--line); background: var(--raised); }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--carolina); display: flex; align-items: center; justify-content: center;
+          font: 800 22px/1 var(--display); letter-spacing: -0.05em; color: var(--navy); padding-bottom: 3px; }
 .avatar i { font-style: normal; color: #fff; }
 .phone__name { font: 600 14px/1 var(--sans); }
 .phone__body { background: #f1f6fb; display: flex; flex-direction: column; gap: 10px; padding: 20px 18px 26px; }
@@ -86,14 +85,6 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
 .t { font-family: var(--mono); font-size: .9em; }
 .due { color: var(--soon); }
 .miss { color: var(--alert); }
-
-/* the one authored moment: the hero conversation arrives in order, once */
-@media (prefers-reduced-motion: no-preference) {
-  .phone .m1, .phone .m2, .phone .m3 { animation: arrive .9s var(--ease) both; }
-  .phone .m2 { animation-delay: .5s; }
-  .phone .m3 { animation-delay: 1.1s; }
-  @keyframes arrive { from { opacity: .35; transform: translateY(8px) scale(.985); filter: blur(3px); } }
-}
 
 /* what frank texts you: a transcript, one row per text */
 .log { border-top: 1px solid var(--line); }
@@ -117,6 +108,7 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
 .safe .head p { color: var(--ink); }
 .safe__list li { padding-block: 20px; border-bottom: 1px solid rgb(19 41 75 / .14); }
 .safe__list li:first-child { padding-top: 0; }
+.safe code { background: var(--raised); }
 .safe__list strong { display: block; font: 600 19px/1.3 var(--sans); margin-bottom: 4px; }
 
 /* questions */
@@ -165,10 +157,6 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
   background: #fff; color: var(--ink); font: 400 17px/1 var(--sans); width: 100%; }
 .wl input:focus-visible { outline: 2px solid var(--carolina); outline-offset: 2px; }
 .wl input:user-invalid { border: 2px solid #ff8a7a; }
-.wl__radios { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
-.wl__radios legend { width: 100%; }
-.wl__radios label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-weight: 400; font-size: 17px; }
-.wl__radios input { width: 20px; height: 20px; accent-color: var(--carolina); margin: 0; }
 .wl .btn { grid-column: 1 / -1; justify-self: start; border: 0; cursor: pointer; }
 .wl .end__note { grid-column: 1 / -1; }
 .wl__chips { grid-column: 1 / -1; }
@@ -188,10 +176,9 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
 /* ---------- motion (site.js adds html.js unless reduced motion is on) ---------- */
 /* hero phone: a fixed-height chat that fills from the bottom, like Messages */
 .phone { position: relative; }
-.phone__body { height: 470px; justify-content: flex-end; overflow: hidden; transition: opacity .35s var(--ease); }
+.phone__body { height: 300px; justify-content: flex-start; overflow: hidden; transition: opacity .35s var(--ease); }
 .phone__body.is-clearing { opacity: 0; }
 .js .phone__body .msg.is-in { animation: send .5s var(--ease) both; }
-.js .phone .m1, .js .phone .m2, .js .phone .m3 { animation: none; }
 @keyframes send { from { opacity: 0; transform: translateY(12px) scale(.96); } }
 
 /* typing dots: their own bubble in the hero, inside the waiting bubble in the features */
@@ -211,22 +198,6 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
 @keyframes pulse { 50% { opacity: .35; } }
 .js .log__chat[data-play] .msg.is-in { visibility: visible; animation: send .5s var(--ease) both; }
 
-/* the strip of questions students text frank */
-.asks { position: relative; display: grid; gap: 12px; padding-block: 8px 24px; overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.asks__row { display: flex; width: max-content; }
-.asks__track { display: flex; gap: 12px; padding-right: 12px; }
-.ask { white-space: nowrap; padding: 10px 16px; border-radius: var(--r-lg); border-bottom-right-radius: 6px; background: var(--carolina);
-  color: var(--navy); font: 500 16px/1.2 var(--sans); }
-.asks__row--r .ask { background: var(--raised); border: 1px solid var(--line); border-bottom-right-radius: var(--r-lg); border-bottom-left-radius: 6px; }
-@media (prefers-reduced-motion: no-preference) {
-  .asks__row--l { animation: drift 60s linear infinite; }
-  .asks__row--r { animation: drift 70s linear infinite reverse; }
-  .asks:hover .asks__row, .asks:focus-within .asks__row { animation-play-state: paused; }
-}
-@media (prefers-reduced-motion: reduce) { .asks__row { flex-wrap: wrap; width: auto; } .asks__track[aria-hidden] { display: none; } .asks { mask-image: none; padding-inline: var(--gut); } }
-@keyframes drift { to { transform: translateX(-50%); } }
-
 /* small interactions */
 .btn { transition: background-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease); }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgb(19 41 75 / .45); }
@@ -235,5 +206,35 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
 .top__nav a:hover { background-size: 100% 2px; }
 .chip:active span { transform: scale(.96); }
 .chip span { transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .12s var(--ease); }
-@media (max-width: 760px) { .phone__body { height: 440px; } }
 @media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+
+/* the hero demo: tap a question and frank answers it in the phone */
+.demo { justify-self: end; width: min(100%, 400px); display: grid; gap: 16px; }
+.demo .phone { width: 100%; }
+.try { display: flex; flex-wrap: wrap; gap: 8px; }
+.try[hidden] { display: none; }
+.try__q { min-height: 44px; padding: 0 14px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--raised); color: var(--ink);
+  font: 500 15px/1 var(--sans); cursor: pointer; transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .12s var(--ease); }
+.try__q:hover { border-color: var(--carolina); }
+.try__q:active { transform: scale(.97); }
+.try__q[aria-pressed="true"] { background: var(--carolina); border-color: var(--carolina); color: var(--navy); }
+
+/* the close: the waitlist beside frank's answer to "when do i get in" */
+.end__close { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; justify-items: stretch; }
+.end__form { display: grid; gap: 28px; justify-items: start; }
+.end__chat { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 28px; background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .12); }
+.end__chat .msg { max-width: 90%; }
+
+@media (max-width: 900px) {
+  .demo { justify-self: stretch; margin-inline: auto; }
+  .end__close { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .hero { padding-top: 32px; }
+  .hero__grid { gap: 32px; }
+  .lead { margin-top: 16px; }
+  .hero__actions { margin-top: 24px; gap: 16px; }
+  .facts { margin-top: 20px; gap: 6px; }
+  .facts li { font-size: 13px; padding: 8px 10px; }
+  .end__chat { display: none; }
+}

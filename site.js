@@ -1,13 +1,38 @@
-// frank: the page's motion. Loaded in <head>; everything waits for the DOM.
-// Without this file (or with reduced motion) the page shows every message at rest.
+// frank: the page's motion and the hero demo. Loaded in <head>; everything waits for the DOM.
+// Without this file (or with reduced motion) the page shows its messages at rest.
 (() => {
-  const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduce.matches) return;
-  root.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) document.documentElement.classList.add('js');
 
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const typingFor = (el) => Math.min(1400, 450 + el.textContent.length * 9);
+
+  // Sounds: an original send swoosh and receive ding, made with Web Audio (no audio files).
+  // Browsers only allow sound after the visitor interacts, so these play only when someone taps a question.
+  let ctx = null;
+  function audio() {
+    if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (A) ctx = new A(); }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tone(freqs, { type = 'sine', dur = 0.18, gain = 0.07, slide = 0 } = {}) {
+    const c = ctx; if (!c) return;
+    const t0 = c.currentTime;
+    freqs.forEach((f, i) => {
+      const o = c.createOscillator(), g = c.createGain();
+      const t = t0 + i * 0.09;
+      o.type = type;
+      o.frequency.setValueAtTime(f, t);
+      if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gain, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    });
+  }
+  const sendSound = () => tone([520], { type: 'triangle', dur: 0.16, gain: 0.05, slide: 2.2 });
+  const receiveSound = () => tone([880, 1320], { dur: 0.22, gain: 0.06 });
 
   function typingBubble() {
     const t = document.createElement('p');
@@ -17,11 +42,12 @@
     return t;
   }
 
-  // Send messages into a container one by one: the student's appear, frank's are typed first.
-  async function play(box, msgs, isLive) {
+  // Send messages into the phone one by one: the student's appear, frank's are typed first.
+  async function play(box, msgs, isLive, sound) {
     for (const m of msgs) {
       if (!isLive()) return false;
-      if (m.classList.contains('msg--frank')) {
+      const fromFrank = m.classList.contains('msg--frank');
+      if (fromFrank) {
         const t = typingBubble();
         box.appendChild(t);
         await wait(typingFor(m));
@@ -32,6 +58,7 @@
       if (!isLive()) return false;
       m.classList.add('is-in');
       box.appendChild(m);
+      if (sound) fromFrank ? receiveSound() : sendSound();
       await wait(650);
     }
     return true;
@@ -53,63 +80,90 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    // 1. hero: four real conversations, one after another
     const phone = document.querySelector('.phone');
     const body = phone && phone.querySelector('.phone__body');
-    if (body) {
-      const first = [...body.querySelectorAll('.msg')].map((m) => m.cloneNode(true));
-      const convos = [{ stamp: body.dataset.stamp, msgs: first }].concat(
-        [...phone.querySelectorAll('template.convo')].map((t) => ({
-          stamp: t.dataset.stamp,
-          msgs: [...t.content.querySelectorAll('.msg')],
-        }))
-      );
-      let paused = false, hovered = false, visible = true, run = 0;
-      const live = (id) => () => id === run && !paused && !hovered && visible;
+    const tray = document.querySelector('.try');
+    if (body && tray) {
+      const convos = [...phone.querySelectorAll('template.convo')].map((t) => ({
+        stamp: t.dataset.stamp, q: t.dataset.q, msgs: [...t.content.querySelectorAll('.msg')],
+      }));
 
-      async function loop(start) {
-        const id = ++run;
-        for (let i = start; ; i = (i + 1) % convos.length) {
-          const c = convos[i];
-          body.classList.add('is-clearing');
-          await wait(350);
-          if (id !== run) return;
-          body.innerHTML = '';
-          const stamp = document.createElement('p');
-          stamp.className = 'stamp';
-          stamp.textContent = c.stamp;
-          body.appendChild(stamp);
-          body.classList.remove('is-clearing');
-          body.dataset.at = i;
-          const done = await play(body, c.msgs.map((m) => m.cloneNode(true)), live(id));
-          if (!done) return;
-          await wait(3800);
-          if (!live(id)()) return;
+      // size the phone to its longest conversation, so it never sits half empty
+      function fit() {
+        const probe = body.cloneNode(false);
+        probe.style.cssText = 'position:absolute;visibility:hidden;height:auto;left:-9999px;width:' + body.clientWidth + 'px';
+        phone.appendChild(probe);
+        let max = 0;
+        for (const c of convos) {
+          probe.innerHTML = '<p class="stamp">' + c.stamp + '</p>';
+          c.msgs.forEach((m) => probe.appendChild(m.cloneNode(true)));
+          const t = typingBubble(); probe.appendChild(t);
+          max = Math.max(max, probe.scrollHeight);
         }
+        probe.remove();
+        body.style.height = max + 'px';
       }
-      const resume = () => { if (!paused && !hovered && visible) loop(Number(body.dataset.at || 0)); };
-      const halt = () => { run++; body.classList.remove('is-clearing'); };
+      fit();
+      if (document.fonts) document.fonts.ready.then(fit);
+      addEventListener('resize', fit);
 
-      phone.addEventListener('mouseenter', () => { hovered = true; halt(); });
-      phone.addEventListener('mouseleave', () => { hovered = false; resume(); });
-      new IntersectionObserver(([e]) => {
-        visible = e.isIntersecting;
-        visible ? resume() : halt();
-      }, { threshold: 0.3 }).observe(phone);
-      // replay the first conversation as if it were being sent now, then the rest in turn
-      body.dataset.at = 0;
-      loop(0);
+      // the questions you can tap
+      const chips = convos.map((c, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'try__q'; b.textContent = c.q;
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => { audio(); chosen = true; show(i, true); });
+        tray.appendChild(b);
+        return b;
+      });
+      tray.hidden = false;
+
+      let run = 0, current = 0, chosen = false, hovered = false, visible = true;
+      const mark = (i) => chips.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+
+      async function show(i, sound) {
+        const id = ++run;
+        current = i; mark(i);
+        if (reduce) {
+          body.innerHTML = '<p class="stamp">' + convos[i].stamp + '</p>';
+          convos[i].msgs.forEach((m) => body.appendChild(m.cloneNode(true)));
+          return;
+        }
+        body.classList.add('is-clearing');
+        await wait(300);
+        if (id !== run) return;
+        body.innerHTML = '<p class="stamp">' + convos[i].stamp + '</p>';
+        body.classList.remove('is-clearing');
+        const live = () => id === run && visible && (sound || !hovered);
+        const done = await play(body, convos[i].msgs.map((m) => m.cloneNode(true)), live, sound);
+        if (!done || chosen) return; // once someone picks a question, they're driving
+        await wait(4200);
+        if (id === run && visible && !hovered) show((i + 1) % convos.length, false);
+      }
+
+      mark(0);
+      if (!reduce) {
+        phone.addEventListener('mouseenter', () => { hovered = true; });
+        phone.addEventListener('mouseleave', () => { hovered = false; if (!chosen) show(current, false); });
+        let started = false;
+        new IntersectionObserver(([e]) => {
+          visible = e.isIntersecting;
+          if (visible && !chosen) { show(started ? current : 0, false); started = true; }
+          else if (!visible) run++;
+        }, { threshold: 0.15 }).observe(phone);
+      }
     }
 
-    // 2. feature chats: each one sends its messages once, when it scrolls into view
-    const chats = document.querySelectorAll('.log__chat[data-play]');
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        io.unobserve(e.target);
-        reveal([...e.target.querySelectorAll('.msg')]);
-      }
-    }, { threshold: 0.6 });
-    chats.forEach((c) => io.observe(c));
+    // feature chats: each one sends its messages once, when it scrolls into view
+    if (!reduce) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          io.unobserve(e.target);
+          reveal([...e.target.querySelectorAll('.msg')]);
+        }
+      }, { threshold: 0.6 });
+      document.querySelectorAll('[data-play]').forEach((c) => io.observe(c));
+    }
   });
 })();
