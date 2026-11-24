@@ -43,16 +43,12 @@
     <div class="wrap hero__grid">
       <div class="hero__copy">
         <h1>Straight answers about your classes, by text.</h1>
-        <p class="lead">frank reads your Canvas, so you can ask about deadlines and grades in plain words and get the answer first.</p>
+        <p class="lead">No surprise grades, no missed deadlines. frank reads your Canvas and texts you the answer first, in plain words.</p>
         <div class="hero__actions">
           <a class="btn" href="#waitlist">Join the waitlist</a>
           <a class="textlink" href="#setup">How setup works</a>
         </div>
-        <ul class="facts" aria-label="Before you join">
-          <li>For UNC students</li>
-          <li>iPhone (iMessage) only</li>
-          <li>Seats open in batches</li>
-        </ul>
+        <p class="fine"><span>For UNC students</span> · <span>iPhone (iMessage) only</span> · <span>Seats open in batches</span></p>
       </div>
 
       <div class="demo">
@@ -102,7 +98,7 @@ ECON 210 TTh 11:00 Gardner 105</p>
   <section class="texts" id="texts" aria-labelledby="texts-h">
     <div class="wrap">
       <div class="head">
-        <h2 id="texts-h">What frank texts you without being asked</h2>
+        <h2 id="texts-h">What frank texts you before you ask</h2>
         <p>Course code, assignment, day and time, every time. Plain text, no emoji.</p>
       </div>
       <ol class="log">
@@ -112,6 +108,7 @@ ECON 210 TTh 11:00 Gardner 105</p>
             <p>Your classes and what's due in the next 48 hours. Text <code>/brief 8:00</code> to move it.</p>
           </div>
           <div class="log__chat" aria-hidden="true" data-play>
+            <p class="log__time">Monday, 7:00am</p>
             <p class="msg msg--frank">morning. Monday, Oct 19
 Classes: <b class="t">9:05am</b> DATA 101 (Sterling 120)
 Due in the next 48h:
@@ -121,9 +118,10 @@ Due in the next 48h:
         <li class="log__row">
           <div class="log__say">
             <h3>A nudge before each deadline</h3>
-            <p>24 hours and 3 hours before anything is due. New grades and announcements too, checked every 30 minutes.</p>
+            <p>24 hours and 3 hours before anything is due. New grades and announcements too, within half an hour.</p>
           </div>
           <div class="log__chat" aria-hidden="true" data-play>
+            <p class="log__time">Thursday, 8:59pm</p>
             <p class="msg msg--frank">due in 3h: HIST 128 Response paper 2, <b class="t due">11:59pm</b></p>
             <p class="msg msg--me">on it</p>
           </div>
@@ -131,9 +129,10 @@ Due in the next 48h:
         <li class="log__row">
           <div class="log__say">
             <h3>Missing work, the same evening</h3>
-            <p>If something slipped past its deadline, you hear about it that night, not at the end of the semester.</p>
+            <p>If something slips past its deadline, you hear about it that night, not at the end of the semester.</p>
           </div>
           <div class="log__chat" aria-hidden="true" data-play>
+            <p class="log__time">Monday evening</p>
             <p class="msg msg--frank">Missing:
 - <b class="miss">ENGL 150: Reading response 6</b> (was due <b class="t">5:00pm</b>)</p>
           </div>
@@ -144,6 +143,7 @@ Due in the next 48h:
             <p>Everything due in the coming week, and how your grades moved.</p>
           </div>
           <div class="log__chat" aria-hidden="true" data-play>
+            <p class="log__time">Sunday, 6:00pm</p>
             <p class="msg msg--frank">this week:
 - <b class="t due">Tue 11:59pm</b> ECON 210: Problem Set 5
 - <b class="t due">Thu 11:59pm</b> DATA 101: Lab 6
@@ -159,20 +159,23 @@ ECON 210 is up to <b class="t">87.4%</b>.</p>
     <div class="wrap">
       <div class="head">
         <h2 id="setup-h">Setup takes three steps</h2>
-        <p>Once your seat opens. Have your phone and your Canvas login ready.</p>
+        <p>Once your seat opens. Have your phone and your Canvas login.</p>
       </div>
       <ol class="steps">
         <li>
           <h3>Join</h3>
-          <p>Open the link in your invite email. It asks for your name, your email and your phone number, one at a time.</p>
+          <p>Open the link in your invite email and enter your name, email and phone number.</p>
+          <p class="step__end">You get frank's number and an Open Messages button.</p>
         </li>
         <li>
           <h3>Text frank hi</h3>
-          <p>The join page shows frank's number and an Open Messages button. Send hi and frank replies with your private connect link.</p>
+          <p>Send hi from the phone you joined with.</p>
+          <p class="step__end">frank replies with a private link to connect Canvas.</p>
         </li>
         <li>
           <h3>Connect your Canvas</h3>
-          <p>In Canvas, go to Account, then Settings, then New Access Token. Paste it on the connect page. The link works once and expires after 30 minutes.</p>
+          <p>In Canvas, go to Account, then Settings, then New Access Token. Paste it on the connect page. The link works once, for 30 minutes.</p>
+          <p class="step__end">Your first brief comes the next morning at 7.</p>
         </li>
       </ol>
     </div>
@@ -182,15 +185,32 @@ ECON 210 is up to <b class="t">87.4%</b>.</p>
     <div class="wrap safe__grid">
       <div class="head">
         <h2 id="safe-h">What frank can and can't do with your data</h2>
-        <p>Handing a stranger your Canvas token should feel like a big deal. Here's what happens to it.</p>
+        <p>Handing a stranger your Canvas token should feel like a big deal. Here's exactly what it allows.</p>
       </div>
-      <ul class="safe__list">
-        <li><strong>It only reads.</strong> frank reads your courses, grades, due dates and announcements. It never submits, edits or deletes anything in Canvas.</li>
-        <li><strong>Your token is encrypted.</strong> It's stored encrypted and never shown on a web page.</li>
-        <li><strong>You can delete everything.</strong> Text <code>/disconnect</code> and frank deletes your token, your history, your settings, your name and your email. You can also delete the token in Canvas any time.</li>
-        <li><strong>Your number stays out of the logs.</strong> Phone numbers are masked in frank's logs, and emails never appear in them.</li>
-        <li><strong>Who runs it.</strong> A UNC student, as an independent project. Not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</li>
-      </ul>
+      <div class="safe__body">
+        <div class="can">
+          <div class="can__col">
+            <h3>frank can</h3>
+            <ul>
+              <li>Read your courses, grades, due dates and announcements</li>
+              <li>Text you about them</li>
+            </ul>
+          </div>
+          <div class="can__col can__col--no">
+            <h3>frank can't</h3>
+            <ul>
+              <li>Submit, edit or delete anything in Canvas</li>
+              <li>See your Canvas password. You give it a token, not your login</li>
+              <li>Show your token on any web page. It's stored encrypted</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="safe__list">
+          <li><strong>Delete everything any time.</strong> Text <code>/disconnect</code> and frank deletes your token, history, settings, name and email. You can also delete the token in Canvas.</li>
+          <li><strong>Your number stays out of the logs.</strong> Phone numbers are masked in frank's logs, and emails never appear in them.</li>
+          <li><strong>Who runs it.</strong> A UNC student, as an independent project. Not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -199,13 +219,13 @@ ECON 210 is up to <b class="t">87.4%</b>.</p>
       <h2 id="faq-h">Questions</h2>
       <dl class="faq__list">
         <dt>Does it work on Android?</dt>
-        <dd>No. frank texts over iMessage, so it needs an iPhone.</dd>
+        <dd>No. frank runs on iMessage, so you need an iPhone.</dd>
         <dt>How do my class times get into the brief?</dt>
-        <dd>Canvas doesn't have them, so text frank <code>my classes</code> followed by one class per line. It reads them back and saves them when you say yes.</dd>
+        <dd>Text frank <code>my classes</code>, then one class per line. It reads them back and saves them when you say yes. Canvas doesn't have class times.</dd>
         <dt>Can I turn the texts off?</dt>
-        <dd><code>/quiet</code> turns the nudges off, and sending it again turns them back on. <code>/pause</code> stops frank completely until <code>/resume</code>.</dd>
+        <dd><code>/quiet</code> turns the nudges off and back on. <code>/pause</code> stops frank completely until <code>/resume</code>.</dd>
         <dt>I sent hi and nothing came back.</dt>
-        <dd>Check you sent it to the number on the join page, from the same phone number you joined with. frank can only reply to someone who texts it first.</dd>
+        <dd>Send it from the phone number you joined with, to the number on the join page. frank can only reply after you text it first.</dd>
       </dl>
     </div>
   </section>
@@ -216,7 +236,7 @@ ECON 210 is up to <b class="t">87.4%</b>.</p>
     <div class="end__close" id="waitlist">
       <div class="end__form">
         <h2>Get on the waitlist for frank.</h2>
-        <p class="end__lead">Seats open in batches. Leave your email and we'll send your join link when it's your turn.</p>
+        <p class="end__lead">We'll email your join link when it's your turn.</p>
       <form class="wl" action="https://formspree.io/f/FORMSPREE_ID" method="post">
         <div class="wl__field">
           <label for="wl-name">Full name</label>
