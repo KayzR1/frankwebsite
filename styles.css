@@ -63,8 +63,6 @@ h3 { font: 600 21px/1.3 var(--sans); text-wrap: balance; }
 h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
 .lead { margin-top: 24px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: var(--muted); max-width: 46ch; }
 .hero__actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 36px; }
-.fine span { white-space: nowrap; }
-.fine { margin-top: 24px; font: 500 14px/1.5 var(--sans); color: var(--muted); }
 
 /* the phone: one conversation, the product itself */
 .phone { justify-self: end; width: min(100%, 400px); background: var(--raised); border: 1px solid var(--line); border-radius: 36px;
@@ -227,7 +225,6 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
   .hero__grid { gap: 32px; }
   .lead { margin-top: 16px; }
   .hero__actions { margin-top: 24px; gap: 16px; }
-  .fine { margin-top: 16px; font-size: 13px; }
   .hero__actions .textlink { display: none; }
   .end__chat { display: none; }
 }
