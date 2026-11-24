@@ -198,17 +198,47 @@ ECON 210 went up to <b class="t">88.1%</b>.</p>
       <p class="end__lead">Seats open in batches. Leave your email and we'll send your join link when it's your turn.</p>
       <form class="wl" action="https://formspree.io/f/FORMSPREE_ID" method="post">
         <div class="wl__field">
-          <label for="wl-name">First name</label>
-          <input id="wl-name" name="name" type="text" autocomplete="given-name" required maxlength="80">
+          <label for="wl-name">Full name</label>
+          <input id="wl-name" name="name" type="text" autocomplete="name" required maxlength="120">
         </div>
         <div class="wl__field">
           <label for="wl-email">Email</label>
           <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
         </div>
-        <fieldset class="wl__field wl__radios">
+        <fieldset class="wl__field wl__chips">
           <legend>Do you use an iPhone?</legend>
-          <label><input type="radio" name="iphone" value="yes" required> Yes</label>
-          <label><input type="radio" name="iphone" value="no"> No</label>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="iphone" value="Yes" required><span>Yes</span></label>
+            <label class="chip"><input type="radio" name="iphone" value="No"><span>No</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wl__field wl__chips">
+          <legend>Class year <span class="opt">optional</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="year" value="First-year"><span>First-year</span></label>
+            <label class="chip"><input type="radio" name="year" value="Sophomore"><span>Sophomore</span></label>
+            <label class="chip"><input type="radio" name="year" value="Junior"><span>Junior</span></label>
+            <label class="chip"><input type="radio" name="year" value="Senior"><span>Senior</span></label>
+            <label class="chip"><input type="radio" name="year" value="Grad"><span>Grad</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wl__field wl__chips">
+          <legend>What would you use frank for most? <span class="opt">optional</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="use" value="Grade math"><span>Grade math</span></label>
+            <label class="chip"><input type="radio" name="use" value="Deadline reminders"><span>Deadline reminders</span></label>
+            <label class="chip"><input type="radio" name="use" value="Morning brief"><span>Morning brief</span></label>
+            <label class="chip"><input type="radio" name="use" value="Something else"><span>Something else</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wl__field wl__chips">
+          <legend>How did you hear about frank? <span class="opt">optional</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="heard" value="Instagram"><span>Instagram</span></label>
+            <label class="chip"><input type="radio" name="heard" value="A friend"><span>A friend</span></label>
+            <label class="chip"><input type="radio" name="heard" value="Flyer"><span>Flyer</span></label>
+            <label class="chip"><input type="radio" name="heard" value="Other"><span>Other</span></label>
+          </div>
         </fieldset>
         <input type="text" name="_gotcha" class="wl__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn--light" type="submit">Join the waitlist</button>

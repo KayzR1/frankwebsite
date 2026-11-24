@@ -171,5 +171,16 @@ h1 { font: 700 clamp(40px, 5.6vw, 72px)/1.02 var(--display); letter-spacing: -0.
 .wl__radios input { width: 20px; height: 20px; accent-color: var(--carolina); margin: 0; }
 .wl .btn { grid-column: 1 / -1; justify-self: start; border: 0; cursor: pointer; }
 .wl .end__note { grid-column: 1 / -1; }
+.wl__chips { grid-column: 1 / -1; }
+.wl__chips legend { margin-bottom: 10px; }
+.opt { font-weight: 400; color: #a9bcd3; margin-left: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #5e7fa8; border-radius: 999px;
+  font: 500 15px/1 var(--sans); color: #fff; transition: background-color .15s var(--ease), border-color .15s var(--ease); }
+.chip:hover span { border-color: var(--carolina); }
+.chip input:checked + span { background: var(--carolina); border-color: var(--carolina); color: var(--navy); }
+.chip input:focus-visible + span { outline: 2px solid var(--carolina); outline-offset: 2px; }
 .wl__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 @media (max-width: 560px) { .wl { grid-template-columns: minmax(0, 1fr); } .wl .btn { width: 100%; } }
