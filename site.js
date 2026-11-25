@@ -106,6 +106,25 @@
     const wl = document.getElementById('waitlist');
     if (wl) new IntersectionObserver(([e]) => document.documentElement.classList.toggle('at-waitlist', e.isIntersecting), { threshold: 0.2 }).observe(wl);
 
+    // the hero video: plays only while on screen, never under reduced motion (the poster stays)
+    const video = document.querySelector('.hero__video');
+    if (video && !reduce) {
+      video.preload = 'auto';
+      new IntersectionObserver(([e]) => { e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }, { threshold: 0.1 }).observe(video);
+    }
+
+    // the header turns solid once the hero starts to scroll away
+    const setScrolled = () => document.documentElement.classList.toggle('is-scrolled', scrollY > 40);
+    setScrolled();
+    addEventListener('scroll', setScrolled, { passive: true });
+
+    // one gentle reveal per section
+    if (!reduce) {
+      const els = document.querySelectorAll('.texts .head, .cards, .how__setup, .how__data, .join__grid');
+      const ro = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-seen'); ro.unobserve(e.target); } }), { threshold: 0.12 });
+      els.forEach((el) => { el.classList.add('reveal'); ro.observe(el); });
+    }
+
     // feature chats: each one sends its messages once, when it scrolls into view
     if (!reduce) {
       const io = new IntersectionObserver((entries) => {
