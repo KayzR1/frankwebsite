@@ -55,7 +55,8 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 
 /* ---------- the day: one phone carries you through frank's week while the sky changes ---------- */
 .day { position: relative; padding: 0; isolation: isolate; }
-.day__sky { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; z-index: -1; overflow: hidden; }
+.day__sky { position: absolute; inset: 0; z-index: -1; -webkit-mask-image: linear-gradient(#000 calc(100% - 50svh), transparent); mask-image: linear-gradient(#000 calc(100% - 50svh), transparent); }
+.day__sky__in { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .sky { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s var(--ease); }
 .sky--0 { background: radial-gradient(120% 70% at 70% 110%, #f2b48a 0%, #b98aa0 22%, #45628f 48%, #0f2341 78%); }        /* Monday dawn */
 .sky--1 { background: radial-gradient(120% 70% at 70% 110%, #e0794b 0%, #8a4f6b 26%, #2a3a66 52%, #0c1c36 80%); }        /* Monday dusk */
@@ -64,7 +65,7 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 .sky--4 { background: radial-gradient(120% 70% at 70% 110%, #f3c27a 0%, #c9876f 24%, #4a5d8c 52%, #102443 82%); }        /* Sunday golden hour */
 .day[data-c="0"] .sky--0, .day[data-c="1"] .sky--1, .day[data-c="2"] .sky--2, .day[data-c="3"] .sky--3, .day[data-c="4"] .sky--4 { opacity: 1; }
 .day:not([data-c]) .sky--0 { opacity: 1; }
-.day__sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 18 36 / .72) 0%, rgb(8 18 36 / .35) 50%, transparent 75%); }
+.day__sky__in::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 18 36 / .72) 0%, rgb(8 18 36 / .35) 50%, transparent 75%); }
 
 .day__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(40px, 7vw, 140px); }
 .chapter { min-height: 100svh; display: grid; align-content: center; gap: 20px; padding-block: 120px 80px; max-width: 620px; }
@@ -76,59 +77,45 @@ h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.
 .chapter h2 { font-size: clamp(36px, 4.4vw, 64px); }
 .chapter p:not(.chapter__when):not(.chapter__lead) { font-size: clamp(17px, 1.4vw, 20px); color: #dbe6f2; max-width: 44ch; }
 
-/* the lock screen */
-.day__stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; }
-.lock { width: clamp(290px, 23vw, 340px); aspect-ratio: 9 / 19.5; border-radius: 48px; padding: 10px; background: linear-gradient(160deg, #3a4558, #11161f);
-        box-shadow: 0 0 0 1px rgb(255 255 255 / .1) inset, 0 50px 100px -40px rgb(0 0 0 / .9), 0 30px 60px -40px rgb(0 0 0 / .6); }
-.lock__screen { position: relative; height: 100%; border-radius: 38px; overflow: hidden; padding: 56px 14px 18px; display: flex; flex-direction: column; align-items: center;
-  background: radial-gradient(120% 80% at 50% 0%, #2d5a8c 0%, #142d52 45%, #0b1a30 100%); }
-.lock__screen::before { content: ""; position: absolute; top: 12px; left: 50%; width: 92px; height: 26px; margin-left: -46px; border-radius: 20px; background: #000; }
-.lock__date { font: 600 15px/1 var(--sans); color: rgb(255 255 255 / .85); }
-.lock__time { font: 600 76px/1 var(--display); letter-spacing: -0.03em; color: rgb(255 255 255 / .95); margin: 6px 0 22px; font-variant-numeric: tabular-nums; }
-.lock__stack { width: 100%; display: flex; flex-direction: column; gap: 8px; }
-.note { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 11px 12px; border-radius: 20px; background: rgb(255 255 255 / .16);
-        backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); color: #fff;
-        transition: opacity .6s var(--ease), transform .6s var(--ease), max-height .6s var(--ease); max-height: 220px; overflow: hidden; }
-.note__icon { width: 30px; height: 30px; border-radius: 8px; background: var(--carolina); display: flex; align-items: center; justify-content: center;
-              font: 800 17px/1 var(--display); letter-spacing: -0.05em; color: var(--navy); padding-bottom: 2px; }
-.note__icon i { font-style: normal; color: #fff; }
-.note__head { display: flex; justify-content: space-between; font: 600 13px/1.2 var(--sans); margin-bottom: 2px; }
-.note__head span { font-weight: 400; color: rgb(255 255 255 / .75); }
-.note__text { font: 400 13px/1.35 var(--sans); white-space: pre-line; }
-.note .t { font-size: .92em; }
-.note .due { color: #ffd2a1; }
-.note .miss { color: #ffb4a8; }
-/* with the script, a notification shows once its chapter is reached; the newest sits on top */
-.js .note { opacity: 0; transform: translateY(-14px) scale(.96); max-height: 0; padding-block: 0; margin-top: -8px; }
-.js .note.is-on { opacity: 1; transform: none; max-height: 220px; padding-block: 11px; margin-top: 0; }
-.js .note.is-old { opacity: .72; }
-/* older notifications shrink to two lines so the whole week fits on the lock screen */
-.note.is-old .note__text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
-/* the inline copies are for phones only; on wide screens the lock screen carries them */
-.chapter .note { display: none; }
-/* Monday night you open the thread and ask: the lock screen gives way to the conversation */
-.thread { position: absolute; inset: 0; padding: 50px 12px 16px; display: flex; flex-direction: column; background: #0d1a2e; opacity: 0; visibility: hidden;
-          transition: opacity .45s cubic-bezier(.16,1,.3,1), visibility 0s .45s; }
-.day[data-c="2"] .thread { opacity: 1; visibility: visible; transition: opacity .45s cubic-bezier(.16,1,.3,1); }
-html:not(.js) .thread { display: none; }
-.thread__top { display: flex; flex-direction: column; align-items: center; gap: 4px; font: 600 12px/1 var(--sans); color: rgb(255 255 255 / .85);
-               padding-bottom: 12px; border-bottom: 1px solid rgb(255 255 255 / .08); }
-.thread__top .note__icon { width: 34px; height: 34px; border-radius: 50%; }
-.thread__msgs { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; margin-top: auto; }
-.msg { max-width: 82%; padding: 8px 12px; border-radius: 18px; font: 400 13.5px/1.35 var(--sans); }
+/* the phone stays pinned in the middle of the screen while the chapters scroll past */
+.day__stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; padding-top: 40px; }
+/* the phone: your iMessage thread with frank, filling up over the week */
+.phone { width: min(clamp(300px, 24vw, 350px), calc((100svh - 110px) * 9 / 19.5)); aspect-ratio: 9 / 19.5; border-radius: 50px; padding: 10px; background: linear-gradient(160deg, #3a4558, #11161f);
+         box-shadow: 0 40px 80px -20px rgb(0 0 0 / .65), inset 0 0 0 1px rgb(255 255 255 / .08); }
+.phone__screen { position: relative; height: 100%; border-radius: 40px; overflow: hidden; display: flex; flex-direction: column; background: #0a1628; }
+.phone__screen::before { content: ""; position: absolute; top: 11px; left: 50%; width: 92px; height: 26px; margin-left: -46px; border-radius: 20px; background: #000; z-index: 2; }
+.phone__status { display: flex; justify-content: space-between; align-items: center; padding: 16px 28px 0 30px; height: 44px; font: 600 14px/1 var(--sans); color: #fff; font-variant-numeric: tabular-nums; }
+.phone__bars { display: flex; align-items: flex-end; gap: 2px; height: 11px; }
+.phone__bars i { width: 3px; background: #fff; border-radius: 1px; }
+.phone__bars i:nth-child(1) { height: 4px; } .phone__bars i:nth-child(2) { height: 6px; } .phone__bars i:nth-child(3) { height: 8px; } .phone__bars i:nth-child(4) { height: 11px; }
+.phone__who { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 0 10px; font: 500 12px/1 var(--sans); color: rgb(255 255 255 / .85);
+              background: rgb(20 34 56 / .9); border-bottom: 1px solid rgb(255 255 255 / .07); }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--carolina); color: var(--navy); display: flex; align-items: center; justify-content: center; font: 700 18px/1 var(--display); }
+.avatar i { font-style: normal; color: #fff; }
+/* the thread starts at the top like a real one; once it fills, earlier days slide up out of view */
+.phone__msgs { position: relative; flex: 1; min-height: 0; overflow: hidden; padding: 0 10px; }
+.phone__track { transition: transform .8s var(--ease); }
+.phone__input { margin: 0 10px 14px; padding: 7px 14px; border: 1px solid rgb(255 255 255 / .16); border-radius: 18px; font: 400 13px/1.2 var(--sans); color: rgb(255 255 255 / .62); }
+.grp { display: flex; flex-direction: column; gap: 4px; }
+.stamp { align-self: center; margin: 14px 0 6px; font: 500 11px/1 var(--sans); color: rgb(255 255 255 / .55); }
+.stamp b { font-weight: 600; }
+.msg { max-width: 80%; padding: 7px 12px; border-radius: 18px; font: 400 13px/1.36 var(--sans); white-space: pre-line; overflow-wrap: break-word; }
 .msg b { font-weight: 600; }
+.msg .due { color: #ffd2a1; }
+.msg .miss { color: #ffb4a8; }
 .msg--me { align-self: flex-end; background: var(--carolina); color: var(--navy); border-bottom-right-radius: 6px; }
-.msg--frank { align-self: flex-start; background: #24344d; color: #fff; border-bottom-left-radius: 6px; }
+.msg--frank { align-self: flex-start; background: #233651; color: #fff; border-bottom-left-radius: 6px; }
 .msg--me + .msg--frank, .msg--frank + .msg--me { margin-top: 4px; }
-/* the messages arrive one after another once the thread opens */
-.js .thread .msg { opacity: 0; transform: translateY(8px) scale(.97); transition: opacity .35s, transform .45s cubic-bezier(.16,1,.3,1); }
-.day[data-c="2"] .thread .msg { opacity: 1; transform: none; }
-.day[data-c="2"] .thread .msg:nth-child(2) { transition-delay: .7s; }
-.day[data-c="2"] .thread .msg:nth-child(3) { transition-delay: 1.6s; }
-.day[data-c="2"] .thread .msg:nth-child(4) { transition-delay: 2.3s; }
-.day[data-c="2"] .thread .msg:nth-child(5) { transition-delay: 3.1s; }
-.chapter .thread__msgs { display: none; margin-top: 8px; max-width: 360px; padding: 14px 12px; border-radius: 22px; background: #0d1a2e; }
-.chapter .thread__msgs .msg { opacity: 1; transform: none; }
+/* with the script, a day's messages arrive once its chapter is reached, one after another */
+.js .day__stage .grp:not(.is-on) { visibility: hidden; }
+.js .day__stage .grp.is-new > * { animation: arrive .5s var(--ease) both; }
+.js .day__stage .grp.is-new > :nth-child(3) { animation-delay: .9s; }
+.js .day__stage .grp.is-new > :nth-child(4) { animation-delay: 1.8s; }
+.js .day__stage .grp.is-new > :nth-child(5) { animation-delay: 2.6s; }
+.js .day__stage .grp.is-new > :nth-child(6) { animation-delay: 3.4s; }
+@keyframes arrive { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+/* on phones each chapter carries its own day of the thread; on wide screens the phone does */
+.chapter .grp { display: none; margin-top: 8px; max-width: 380px; padding: 4px 12px 14px; border-radius: 22px; background: rgb(10 22 40 / .82); }
 
 /* ---------- section scaffold ---------- */
 section { padding-block: clamp(80px, 10vw, 140px); }
@@ -202,16 +189,15 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 /* ---------- tablet and phone ---------- */
 @media (max-width: 860px) {
   .how__grid, .join__grid { grid-template-columns: minmax(0, 1fr); }
-  /* phone: hero, then the lock screen once, then each chapter with its own notification inline */
+  /* phone: hero, then the thread once, then each chapter with its own day of the thread inline */
   .day__grid { grid-template-columns: minmax(0, 1fr); }
   .day__chapters { display: contents; }
   .chapter--hero { order: 0; min-height: 0; padding-block: 92px 8px; }
   .day__stage { order: 1; position: static; height: auto; padding-block: 28px 8px; }
   .chapter:not(.chapter--hero) { order: 2; min-height: 0; padding-block: 56px; align-content: start; }
-  .lock { width: min(300px, 78vw); }
-  .chapter .thread__msgs { display: flex; }
-  .chapter .note { display: grid; opacity: 1; transform: none; max-height: none; padding-block: 11px; margin-top: 8px; max-width: 360px; background: rgb(255 255 255 / .14); }
-  .day__sky::after { background: rgb(8 18 36 / .45); }
+  .phone { width: min(310px, 80vw); }
+  .chapter .grp { display: flex; }
+  .day__sky__in::after { background: rgb(8 18 36 / .45); }
 }
 @media (max-width: 700px) {
   .top__bar { height: 60px; }
@@ -222,5 +208,6 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn:hover { transform: none; }
-  .sky, .note, .thread, .thread .msg { transition: none !important; }
+  .sky, .phone__track { transition: none; }
+  .js .day__stage .grp.is-new > * { animation: none; }
 }

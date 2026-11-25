@@ -1,46 +1,59 @@
 // frank: the week-with-frank scroll, plus small helpers. Loaded in <head>; everything waits for the DOM.
-// Without this file the page still reads top to bottom: every notification shows on the lock screen.
+// Without this file the page still reads top to bottom: the whole week's thread shows on the phone.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
 
   document.addEventListener('DOMContentLoaded', () => {
-    // ---- the week: whichever chapter is in the middle of the screen sets the sky, the lock screen's time and its notifications ----
+    // ---- the week: whichever chapter is in the middle of the screen sets the sky, the phone's clock and how far the thread has got ----
     const day = document.querySelector('.day');
     if (day) {
       const chapters = [...day.querySelectorAll('.chapter[data-c]')];
-      const notes = [...day.querySelectorAll('.lock .note[data-n]')];
-      const time = day.querySelector('.lock__time');
-      const date = day.querySelector('.lock__date');
+      const groups = [...day.querySelectorAll('.day__stage .grp[data-g]')];
+      const clock = day.querySelector('.phone__clock');
+      const msgs = day.querySelector('.phone__msgs');
+      const track = day.querySelector('.phone__track');
+      // keep the newest message in view: slide the thread up (a transform, so nothing around it moves)
+      const follow = () => {
+        const g = groups.find((x) => Number(x.dataset.g) === current);
+        if (!g || !msgs || !track) return;
+        const shift = Math.max(0, g.offsetTop + g.offsetHeight + 10 - msgs.clientHeight);
+        track.style.transform = `translateY(${-shift}px)`;
+      };
+      addEventListener('resize', follow, { passive: true });
+      // on narrow screens the phone sits under the hero and stays on Monday morning; each chapter shows its own day instead
+      const wide = matchMedia('(min-width: 861px)');
       let current = -1;
-      const show = (c) => {
+      const show = (sky) => {
+        day.dataset.c = String(sky);
+        const c = wide.matches ? sky : 0;
         if (c === current) return;
+        const forward = c > current;
         current = c;
-        day.dataset.c = String(c);
         const ch = chapters.find((x) => Number(x.dataset.c) === c);
-        if (ch && time) time.textContent = ch.dataset.time;
-        if (ch && date) date.textContent = ch.dataset.date;
-        for (const n of notes) {
-          const k = Number(n.dataset.n);
-          n.classList.toggle('is-on', k <= c);
-          n.classList.toggle('is-old', k < c);
+        if (ch && clock) clock.textContent = ch.dataset.time;
+        for (const g of groups) {
+          const k = Number(g.dataset.g);
+          g.classList.toggle('is-on', k <= c);
+          // only the day you just scrolled into types itself out; going back up just shows what was there
+          g.classList.toggle('is-new', forward && k === c);
         }
+        follow();
       };
       show(0);
+      wide.addEventListener('change', () => show(Number(day.dataset.c) || 0));
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) if (e.isIntersecting) show(Number(e.target.dataset.c));
       }, { rootMargin: '-45% 0px -45% 0px' });
       chapters.forEach((ch) => io.observe(ch));
 
-      // phones: each chapter carries its own notification under its words
+      // phones: each chapter after the first carries its own day of the thread under its words
       for (const ch of chapters) {
         const c = Number(ch.dataset.c);
-        if (c === 0) continue;
-        // Monday night is a conversation, so that chapter carries the thread instead of a notification
-        const src = c === 2 ? day.querySelector('.thread__msgs') : notes.find((n) => Number(n.dataset.n) === c);
-        if (!src) continue;
+        const src = groups.find((g) => Number(g.dataset.g) === c);
+        if (!src || c === 0) continue;
         const copy = src.cloneNode(true);
-        copy.classList.add('is-on');
+        copy.classList.remove('is-on', 'is-new');
         copy.setAttribute('aria-hidden', 'true');
         ch.appendChild(copy);
       }
@@ -63,7 +76,7 @@
     // ---- one gentle reveal for the sections after the week ----
     if (!reduce) {
       const els = document.querySelectorAll('.how__setup, .how__data, .join__grid');
-      const ro = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-seen'); ro.unobserve(e.target); } }), { threshold: 0.12 });
+      const ro = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-seen'); ro.unobserve(e.target); } }), { threshold: 0.05 });
       els.forEach((el) => { el.classList.add('reveal'); ro.observe(el); });
     }
   });
