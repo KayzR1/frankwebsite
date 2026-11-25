@@ -94,8 +94,8 @@ h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.
 .phone__bars i:nth-child(1) { height: 4px; } .phone__bars i:nth-child(2) { height: 6px; } .phone__bars i:nth-child(3) { height: 8px; } .phone__bars i:nth-child(4) { height: 11px; }
 .phone__who { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 0 10px; font: 500 12px/1 var(--sans); color: rgb(255 255 255 / .85);
               background: rgb(20 34 56 / .9); border-bottom: 1px solid rgb(255 255 255 / .07); }
-.avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--carolina); color: var(--navy); display: flex; align-items: center; justify-content: center; font: 700 18px/1 var(--display); }
-.avatar i { font-style: normal; color: #fff; }
+/* frank's real contact photo: the same f. mark as the favicon */
+.avatar { width: 38px; height: 38px; border-radius: 50%; display: block; }
 /* the thread starts at the top like a real one; once it fills, earlier days slide up out of view */
 .phone__msgs { position: relative; flex: 1; min-height: 0; overflow: hidden; padding: 0 10px; }
 .phone__track { transition: transform .8s var(--ease); }
