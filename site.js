@@ -36,7 +36,8 @@
       for (const ch of chapters) {
         const c = Number(ch.dataset.c);
         if (c === 0) continue;
-        const src = notes.find((n) => Number(n.dataset.n) === c);
+        // Monday night is a conversation, so that chapter carries the thread instead of a notification
+        const src = c === 2 ? day.querySelector('.thread__msgs') : notes.find((n) => Number(n.dataset.n) === c);
         if (!src) continue;
         const copy = src.cloneNode(true);
         copy.classList.add('is-on');
