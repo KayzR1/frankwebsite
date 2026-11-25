@@ -197,12 +197,11 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
   .day__grid { grid-template-columns: minmax(0, 1fr); }
   .day__chapters { display: contents; }
   .chapter--hero { order: 0; min-height: 0; padding-block: 92px 8px; }
-  .day__stage { order: 1; position: static; height: auto; padding-block: 28px 8px; }
+  /* on phones: a real-proportioned phone, cropped below Monday morning's messages and faded out, so there's no empty screen to scroll past */
+  .day__stage { order: 1; position: static; height: 500px; overflow: hidden; place-items: start center; padding: 28px 0 0; margin-bottom: -40px;
+                -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
   .chapter:not(.chapter--hero) { order: 2; min-height: 0; padding-block: 56px; align-content: start; }
-  /* on phones the mock is only as tall as Monday morning's messages, so there's no empty screen to scroll past */
-  .phone { width: min(330px, 86vw); aspect-ratio: auto; }
-  .phone__screen { height: auto; }
-  .phone__msgs { flex: none; padding-bottom: 10px; }
+  .phone { width: min(300px, 80vw); }
   .js .day__stage .grp:not(.is-on) { display: none; }
   .chapter .grp { display: flex; }
   .day__sky__in::after { background: rgb(8 18 36 / .45); }
