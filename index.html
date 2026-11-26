@@ -6,14 +6,14 @@
 <!-- security: scripts only from this site (site.js); styles from this site and Google Fonts; images from this site -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formspree.io; object-src 'none'; base-uri 'none'; form-action https://formspree.io; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>frank: know where you stand in every class, by text, for UNC students</title>
+<title>Frank: know where you stand in every class, by text, for UNC students</title>
 <meta name="description" content="Text frank about deadlines and grades. It reads your Canvas and texts you before things are due. For UNC students with an iPhone. Join the waitlist.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="frank: know where you stand in every class">
+<meta property="og:title" content="Frank: know where you stand in every class">
 <meta property="og:description" content="A study assistant UNC students text. It reads your Canvas and texts you what's due, what's missing and what you need on the final.">
 <link rel="canonical" href="https://justtextfrank.com/">
 <meta property="og:url" content="https://justtextfrank.com/">
-<meta property="og:site_name" content="frank">
+<meta property="og:site_name" content="Frank">
 <!-- link previews (iMessage, Instagram) need the image's full address -->
 <meta property="og:image" content="https://justtextfrank.com/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -44,33 +44,40 @@
     <div class="day__sky" aria-hidden="true"><div class="day__sky__in"><div class="sky sky--0"></div><div class="sky sky--1"></div><div class="sky sky--2"></div><div class="sky sky--3"></div><div class="sky sky--4"></div></div></div>
     <div class="wrap day__grid">
       <div class="day__chapters">
-        <div class="chapter chapter--hero" data-c="0" data-time="7:00">
+        <div class="chapter chapter--hero" id="ch-0" data-c="0" data-time="7:00">
           <h1>Know where you stand in every class.</h1>
           <p class="chapter__lead">Your Canvas, in iMessage. frank texts you what's due, what's missing and what you need on the final, before you think to ask. Made at UNC for UNC students.</p>
           <a class="btn btn--light" href="#waitlist"><svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3c4.4 0 8 2.8 8 6.3s-3.6 6.3-8 6.3c-.8 0-1.6-.1-2.3-.3L4 17l.9-3.1C3.1 12.8 2 11.1 2 9.3 2 5.8 5.6 3 10 3z" fill="currentColor"/></svg>Join the waitlist</a>
         </div>
-        <div class="chapter" data-c="1" data-time="2:00">
+        <div class="chapter" id="ch-1" data-c="1" data-time="2:00">
           <p class="chapter__when"><span>Monday</span>2:00<small>pm</small></p>
           <h2>A nudge before every deadline.</h2>
           <p>24 hours and 3 hours before anything is due. New grades and announcements too, within half an hour.</p>
         </div>
-        <div class="chapter" data-c="2" data-time="6:45">
+        <div class="chapter" id="ch-2" data-c="2" data-time="6:45">
           <p class="chapter__when"><span>Monday</span>6:45<small>pm</small></p>
           <h2>Missing work, the same evening.</h2>
           <p>If something still slips past its deadline, you hear about it that night, not at the end of the semester.</p>
         </div>
-        <div class="chapter" data-c="3" data-time="9:12">
+        <div class="chapter" id="ch-3" data-c="3" data-time="9:12">
           <p class="chapter__when"><span>Monday</span>9:12<small>pm</small></p>
           <h2>Ask anything. The answer comes first.</h2>
           <p>What's due, your grade, what you need on the final, your GPA.</p>
         </div>
-        <div class="chapter" data-c="4" data-time="6:00">
+        <div class="chapter" id="ch-4" data-c="4" data-time="6:00">
           <p class="chapter__when"><span>Sunday</span>6:00<small>pm</small></p>
           <h2>The week ahead, every Sunday.</h2>
           <p>Everything due in the coming week, and how your grades moved.</p>
         </div>
       </div>
       <div class="day__stage">
+        <nav class="day__index" aria-label="Frank's week">
+          <a href="#ch-0"><span>7:00 am</span>Brief</a>
+          <a href="#ch-1"><span>2:00 pm</span>Nudge</a>
+          <a href="#ch-2"><span>6:45 pm</span>Missing</a>
+          <a href="#ch-3"><span>9:12 pm</span>Ask</a>
+          <a href="#ch-4"><span>Sunday</span>Week ahead</a>
+        </nav>
         <figure class="phone" aria-label="Your iMessage thread with frank over one week">
           <div class="phone__screen">
             <div class="phone__status" aria-hidden="true"><span class="phone__clock">7:00</span><span class="phone__icons"><svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .2 10.6 10.6 0 0 0 .7 3.2L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.9c1.3 0 2.5.5 3.4 1.3l1.4-1.4A6.8 6.8 0 0 0 8 4.1a6.8 6.8 0 0 0-4.8 1.9l1.4 1.4c.9-.8 2.1-1.3 3.4-1.3zM8 10.6l2-2a2.9 2.9 0 0 0-4 0z"/></svg><svg viewBox="0 0 27 13" width="25" height="12"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" opacity=".45"/></svg></span></div>
@@ -125,6 +132,15 @@ Grade changes this week:
           </div>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <section class="ask" aria-labelledby="ask-h">
+    <h2 id="ask-h" class="wrap">Just ask.</h2>
+    <div class="ask__rows">
+      <ul class="ask__row ask__row--0"><li>am i cooked in econ</li><li>what's due tmrw</li><li>what do i need on the final for a B</li><li>did my lab get graded</li><li>what's my gpa</li><li>any new announcements</li><li aria-hidden="true">am i cooked in econ</li><li aria-hidden="true">what's due tmrw</li><li aria-hidden="true">what do i need on the final for a B</li><li aria-hidden="true">did my lab get graded</li><li aria-hidden="true">what's my gpa</li><li aria-hidden="true">any new announcements</li></ul>
+      <ul class="ask__row ask__row--1"><li>where's DATA 101</li><li>what am i missing</li><li>can i still get an A in HIST 128</li><li>what if i get an 80 on the midterm</li><li>when's my next class</li><li>what's due this week</li><li aria-hidden="true">where's DATA 101</li><li aria-hidden="true">what am i missing</li><li aria-hidden="true">can i still get an A in HIST 128</li><li aria-hidden="true">what if i get an 80 on the midterm</li><li aria-hidden="true">when's my next class</li><li aria-hidden="true">what's due this week</li></ul>
+      <ul class="ask__row ask__row--2"><li>remind me at 9 to start the essay</li><li>what's my grade in STOR 155</li><li>how much is the final worth</li><li>/brief 6:30</li><li>/quiet</li><li>any new grades</li><li aria-hidden="true">remind me at 9 to start the essay</li><li aria-hidden="true">what's my grade in STOR 155</li><li aria-hidden="true">how much is the final worth</li><li aria-hidden="true">/brief 6:30</li><li aria-hidden="true">/quiet</li><li aria-hidden="true">any new grades</li></ul>
     </div>
   </section>
 
