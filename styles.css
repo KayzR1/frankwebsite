@@ -45,7 +45,7 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 .btn--sm { min-height: 44px; padding: 0 18px; font-size: 15px; }
 .btn--light { background: #fff; color: var(--navy); }
 .btn--light:hover { box-shadow: 0 14px 34px -14px rgb(255 255 255 / .55); }
-.btn__icon { width: 20px; height: 20px; color: var(--carolina); flex: none; }
+.btn__icon { width: 22px; height: 22px; flex: none; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .15)); }
 
 /* header: floats over the hero, turns solid once you scroll */
 .top { position: fixed; inset: 0 0 auto; z-index: 20; transition: background-color .3s, border-color .3s; border-bottom: 1px solid transparent; }
