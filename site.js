@@ -55,7 +55,7 @@
         const copy = src.cloneNode(true);
         copy.classList.remove('is-on', 'is-new');
         copy.setAttribute('aria-hidden', 'true');
-        ch.appendChild(copy);
+        ch.insertBefore(copy, ch.querySelector('.btn')); // the thread sits above a chapter's button
       }
     }
 

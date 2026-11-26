@@ -78,7 +78,8 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 .chapter:last-child { min-height: 80svh; padding-bottom: 24px; }
 h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.045em; text-wrap: balance; color: #fff; text-shadow: 0 2px 30px rgb(8 18 36 / .35); }
 .chapter__lead { font: 500 clamp(18px, 1.5vw, 21px)/1.5 var(--sans); color: #e6eef7; max-width: 40ch; }
-.chapter--hero .btn { justify-self: start; }
+.chapter .btn { justify-self: start; }
+.chapter:last-child .btn { margin-top: 12px; }
 .chapter__when { font: 700 clamp(72px, 9vw, 140px)/.85 var(--display); letter-spacing: -0.05em; color: rgb(123 175 212 / .6); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
 .chapter__when span { display: block; margin-bottom: 14px; font: 500 14px/1 var(--mono); letter-spacing: .02em; color: #dbe6f2; }
 .chapter__when small { font-size: .38em; letter-spacing: -0.02em; margin-left: .12em; }
