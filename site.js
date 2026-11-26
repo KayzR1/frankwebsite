@@ -73,6 +73,46 @@
     const wl = document.getElementById('waitlist');
     if (wl) new IntersectionObserver(([e]) => document.documentElement.classList.toggle('at-waitlist', e.isIntersecting), { threshold: 0.2 }).observe(wl);
 
+    // ---- waitlist: send to Formspree in the background; without this script the form posts normally and comes back to ?joined=1 ----
+    const form = document.getElementById('wl');
+    const done = document.getElementById('wl-done');
+    const errorBox = document.getElementById('wl-error');
+    if (form && done) {
+      const showDone = () => { form.hidden = true; done.hidden = false; };
+      const params = new URLSearchParams(location.search);
+      if (params.get('joined') === '1') showDone();
+      const src = (params.get('src') || 'web').slice(0, 40);
+      form.elements.source.value = src;
+
+      const button = form.querySelector('button[type="submit"]');
+      const label = button.textContent;
+      const fail = (html) => { errorBox.innerHTML = html; errorBox.hidden = false; };
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        errorBox.hidden = true;
+        form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+        button.disabled = true;
+        button.textContent = 'Joining…';
+        try {
+          const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          if (res.ok) { showDone(); done.focus?.(); return; }
+          const data = await res.json().catch(() => ({}));
+          const errs = Array.isArray(data.errors) ? data.errors : [];
+          if (errs.length) {
+            for (const e of errs) { const el = e.field && form.elements[e.field]; if (el && el.setAttribute) el.setAttribute('aria-invalid', 'true'); }
+            errorBox.textContent = errs.map((e) => e.message).filter(Boolean).join(' ');
+            errorBox.hidden = false;
+          } else throw new Error('send failed');
+        } catch {
+          fail('Something went wrong. Try again, or email <a href="mailto:hello@justtextfrank.com">hello@justtextfrank.com</a>.');
+        } finally {
+          // what they typed stays in the form; only the button resets
+          button.disabled = false;
+          button.textContent = label;
+        }
+      });
+    }
+
     // ---- one gentle reveal for the sections after the week ----
     if (!reduce) {
       const els = document.querySelectorAll('.how__setup, .how__data, .join__grid');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- security: scripts only from this site (site.js); styles from this site and Google Fonts; images from this site -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action https://formspree.io; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formspree.io; object-src 'none'; base-uri 'none'; form-action https://formspree.io; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>frank: know where you stand in every class, by text, for UNC students</title>
 <meta name="description" content="Text frank about deadlines and grades. It reads your Canvas and texts you before things are due. For UNC students with an iPhone. Join the waitlist.">
@@ -157,7 +157,7 @@ ECON 210 is up to <b>87.4%</b>.</p>
           </div>
         </div>
         <ul class="facts">
-          <li><strong>Delete everything any time.</strong> Text <code>/disconnect</code> and frank deletes your token, history, settings, name and email.</li>
+          <li><strong>Leave any time.</strong> <code>/disconnect</code> removes Canvas access and grade data; <code>/delete</code> erases your account.</li>
           <li><strong>Your number stays private.</strong> frank's records hide phone numbers and never include your email.</li>
           <li><strong>Who runs it.</strong> A UNC student, as an independent project. Not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</li>
         </ul>
@@ -171,7 +171,11 @@ ECON 210 is up to <b>87.4%</b>.</p>
         <h2 id="join-h">Get on the waitlist.</h2>
         <p>We'll email your join link when it's your turn.</p>
       </div>
-      <form class="wl" action="https://formspree.io/f/FORMSPREE_ID" method="post">
+      <p class="wl__done" id="wl-done" role="status" tabindex="-1" hidden>You're on the list. We'll email you when Frank launches.</p>
+      <form class="wl" id="wl" action="https://formspree.io/f/mkjrekrn" method="POST">
+        <input type="hidden" name="source" value="web">
+        <input type="hidden" name="_subject" value="New Frank waitlist signup">
+        <input type="hidden" name="_next" value="https://justtextfrank.com/?joined=1#waitlist">
         <div class="wl__field">
           <label for="wl-name">Full name</label>
           <input id="wl-name" name="name" type="text" autocomplete="name" required maxlength="120">
@@ -217,6 +221,7 @@ ECON 210 is up to <b>87.4%</b>.</p>
         </fieldset>
         <input type="text" name="_gotcha" class="wl__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn--light" type="submit">Join the waitlist</button>
+        <p class="wl__error" id="wl-error" role="alert" hidden></p>
         <p class="end__note">iPhone only for now · we only email you about frank</p>
       </form>
     </div>

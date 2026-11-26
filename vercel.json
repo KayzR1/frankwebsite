@@ -1,3 +1,16 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "joined",
+          "value": "1"
+        }
+      ],
+      "destination": "/joined"
+    }
+  ]
 }
