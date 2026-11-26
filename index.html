@@ -55,12 +55,12 @@
         <div class="chapter" data-c="3" data-time="9:12">
           <p class="chapter__when">Monday, 9:12pm</p>
           <h2>Ask anything. The answer comes first.</h2>
-          <p>What's due, your grade, what you need on the final, your GPA. frank does the math with your course's real weights and tells you straight.</p>
+          <p>What's due, your grade, what you need on the final, your GPA.</p>
         </div>
         <div class="chapter" data-c="4" data-time="6:00">
           <p class="chapter__when">Sunday, 6:00pm</p>
           <h2>The week ahead, every Sunday.</h2>
-          <p>Everything due in the coming week, and how your grades moved. The morning brief comes at 7am, or whenever you pick with <code>/brief</code>.</p>
+          <p>Everything due in the coming week, and how your grades moved.</p>
         </div>
       </div>
       <div class="day__stage">
@@ -121,19 +121,18 @@ ECON 210 is up to <b>87.4%</b>.</p>
         <ol class="steps">
           <li>
             <h3>Join</h3>
-            <p>When you're off the waitlist, open the link in your invite email and enter your name, email and phone number.</p>
+            <p>When frank launches in January, open your invite link and add your phone number.</p>
           </li>
           <li>
             <h3>Text frank hi</h3>
-            <p>Send hi from the phone you joined with. frank replies with a private link to connect Canvas.</p>
+            <p>From the phone you joined with. frank replies with a private link to connect Canvas.</p>
           </li>
           <li>
             <h3>Connect your Canvas</h3>
-            <p>In Canvas, go to Account, then Settings, then New Access Token, and paste it on the connect page. frank only uses the token to read; you can delete it in Canvas any time, and frank never sees your password. The link works once, for 30 minutes.</p>
+            <p>In Canvas, go to Account, then Settings, then New Access Token, and paste it on the connect page. The link works once, for 30 minutes. You can delete the token in Canvas any time.</p>
           </li>
         </ol>
         <ul class="notes">
-          <li><strong>iPhone only.</strong> frank runs on iMessage, so Android won't work.</li>
           <li><strong>Real grade math.</strong> Your course's own weights and grading scale from Canvas, including dropped scores and excused work. It tells you when a goal is out of reach.</li>
           <li><strong>Off when you want.</strong> Text <code>/quiet</code> to turn the nudges off or back on, or <code>/pause</code> to stop everything until <code>/resume</code>.</li>
         </ul>
@@ -159,7 +158,6 @@ ECON 210 is up to <b>87.4%</b>.</p>
         <ul class="facts">
           <li><strong>Leave any time.</strong> <code>/disconnect</code> removes Canvas access and grade data; <code>/delete</code> erases your account.</li>
           <li><strong>Your number stays private.</strong> frank's records hide phone numbers and never include your email.</li>
-          <li><strong>Who runs it.</strong> A UNC student, as an independent project. Not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</li>
         </ul>
       </div>
     </div>
@@ -169,9 +167,9 @@ ECON 210 is up to <b>87.4%</b>.</p>
     <div class="wrap join__grid">
       <div class="join__head">
         <h2 id="join-h">Get on the waitlist.</h2>
-        <p>We'll email your join link when it's your turn.</p>
+        <p>We'll email you when frank launches in January.</p>
       </div>
-      <p class="wl__done" id="wl-done" role="status" tabindex="-1" hidden>You're on the list. We'll email you when Frank launches.</p>
+      <p class="wl__done" id="wl-done" role="status" tabindex="-1" hidden>You're on the list.</p>
       <form class="wl" id="wl" action="https://formspree.io/f/mkjrekrn" method="POST">
         <input type="hidden" name="source" value="web">
         <input type="hidden" name="_subject" value="New Frank waitlist signup">
@@ -185,44 +183,43 @@ ECON 210 is up to <b>87.4%</b>.</p>
           <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
         </div>
         <fieldset class="wl__field wl__chips">
-          <legend>Do you use an iPhone?</legend>
+          <legend>Do you use an iPhone? <span class="opt">frank is iPhone-only for now.</span></legend>
           <div class="chips">
-            <label class="chip"><input type="radio" name="iphone" value="Yes" required><span>Yes</span></label>
-            <label class="chip"><input type="radio" name="iphone" value="No"><span>No</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="iphone" value="Yes" required><span>Yes</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="iphone" value="No"><span>No</span></label>
           </div>
         </fieldset>
         <fieldset class="wl__field wl__chips">
           <legend>Class year <span class="opt">optional</span></legend>
           <div class="chips">
-            <label class="chip"><input type="radio" name="year" value="First-year"><span>First-year</span></label>
-            <label class="chip"><input type="radio" name="year" value="Sophomore"><span>Sophomore</span></label>
-            <label class="chip"><input type="radio" name="year" value="Junior"><span>Junior</span></label>
-            <label class="chip"><input type="radio" name="year" value="Senior"><span>Senior</span></label>
-            <label class="chip"><input type="radio" name="year" value="Grad"><span>Grad</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="year" value="First-year"><span>First-year</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="year" value="Sophomore"><span>Sophomore</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="year" value="Junior"><span>Junior</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="year" value="Senior"><span>Senior</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="year" value="Grad"><span>Grad</span></label>
           </div>
         </fieldset>
         <fieldset class="wl__field wl__chips">
           <legend>What would you use frank for most? <span class="opt">optional</span></legend>
           <div class="chips">
-            <label class="chip"><input type="radio" name="use" value="Grade math"><span>Grade math</span></label>
-            <label class="chip"><input type="radio" name="use" value="Deadline reminders"><span>Deadline reminders</span></label>
-            <label class="chip"><input type="radio" name="use" value="Morning brief"><span>Morning brief</span></label>
-            <label class="chip"><input type="radio" name="use" value="Something else"><span>Something else</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="use" value="Grade math"><span>Grade math</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="use" value="Deadline reminders"><span>Deadline reminders</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="use" value="Morning brief"><span>Morning brief</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="use" value="Something else"><span>Something else</span></label>
           </div>
         </fieldset>
         <fieldset class="wl__field wl__chips">
           <legend>How did you hear about frank? <span class="opt">optional</span></legend>
           <div class="chips">
-            <label class="chip"><input type="radio" name="heard" value="Instagram"><span>Instagram</span></label>
-            <label class="chip"><input type="radio" name="heard" value="A friend"><span>A friend</span></label>
-            <label class="chip"><input type="radio" name="heard" value="Flyer"><span>Flyer</span></label>
-            <label class="chip"><input type="radio" name="heard" value="Other"><span>Other</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="heard" value="Instagram"><span>Instagram</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="heard" value="A friend"><span>A friend</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="heard" value="Flyer"><span>Flyer</span></label>
+            <label class="chip"><input type="radio" autocomplete="off" name="heard" value="Other"><span>Other</span></label>
           </div>
         </fieldset>
         <input type="text" name="_gotcha" class="wl__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn--light" type="submit">Join the waitlist</button>
         <p class="wl__error" id="wl-error" role="alert" hidden></p>
-        <p class="end__note">iPhone only for now · we only email you about frank</p>
       </form>
     </div>
   </section>
@@ -231,7 +228,7 @@ ECON 210 is up to <b>87.4%</b>.</p>
 <footer class="end">
   <div class="wrap end__grid">
     <a class="wm wm--dark" href="#main">frank<span>.</span></a>
-    <p>A study assistant you text, made at UNC for UNC students. An independent student project, not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</p>
+    <p>An independent student project, not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</p>
     <p class="end__links"><a href="privacy">Privacy</a><a href="terms">Terms</a><span>Contact: <a href="mailto:hello@justtextfrank.com">hello@justtextfrank.com</a></span></p>
     <p>&copy; 2026 frank</p>
   </div>

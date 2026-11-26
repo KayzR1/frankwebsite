@@ -183,7 +183,6 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .chip input:focus-visible + span { outline: 2px solid var(--navy); outline-offset: 2px; }
 .wl .btn { grid-column: 1 / -1; justify-self: start; background: var(--navy); color: #fff; }
 .wl .btn:hover { box-shadow: 0 14px 30px -14px rgb(19 41 75 / .8); }
-.wl .end__note { grid-column: 1 / -1; font: 500 14px/1.4 var(--sans); color: var(--navy); }
 .wl__done { align-self: center; font: 600 clamp(20px, 2.2vw, 26px)/1.35 var(--sans); color: var(--navy); max-width: 30ch; }
 .wl__error { grid-column: 1 / -1; font: 500 15px/1.45 var(--sans); color: #7a1414; background: rgb(255 255 255 / .55); padding: 10px 14px; border-radius: var(--r-md); }
 .wl__error a { color: inherit; }
