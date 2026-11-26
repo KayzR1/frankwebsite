@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- security: scripts only from this site (site.js); styles from this site and Google Fonts; images from this site -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action https://formspree.io; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Privacy Policy · frank</title>
+<meta name="description" content="How frank collects, uses and protects your data.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1a30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__bar">
+    <a class="wm" href="./">frank<span>.</span></a>
+    <a class="btn btn--sm" href="./#waitlist">Join the waitlist</a>
+  </div>
+</header>
+
+<main id="main" class="legal">
+  <article class="wrap legal__doc">
+    <h1>Privacy Policy</h1>
+    <p class="legal__dates">Effective November 26, 2026 · Last updated November 26, 2026</p>
+<p><strong>Effective November 26, 2026.</strong> Frank is an iMessage study assistant run by Team Frank, a student team at UNC Chapel Hill. Frank is an independent project and is not affiliated with, endorsed by or operated by UNC Chapel Hill, Instructure (Canvas) or Apple. This policy explains what Frank collects, why, and what control you have.</p>
+<h2 id="what-frank-collects">What Frank collects</h2>
+<ul>
+<li><p><strong>Contact details:</strong> your phone number, name and email.</p></li>
+<li><p><strong>Canvas access:</strong> an access token that lets Frank read your Canvas account. Frank never sees your Canvas or Onyen password and never changes anything in Canvas.</p></li>
+<li><p><strong>Canvas data:</strong> your courses, assignments, submissions, grades, announcements and syllabi. Frank reads these from Canvas when it needs them.</p></li>
+<li><p><strong>What you tell Frank:</strong> your messages, class times, GPA or credits you enter, syllabus corrections, and settings like /quiet and /pause.</p></li>
+<li><p><strong>Usage data:</strong> which features you use and how often (for example, the type of question you asked, the commands you used and whether you acted on a reminder). Usage data never includes your messages, grades or phone number.</p></li>
+</ul>
+<h2 id="how-frank-uses-it">How Frank uses it</h2>
+<ul>
+<li><p>To answer your questions, like what's due or what you need on a final.</p></li>
+<li><p>To send texts you've signed up for: morning briefs, deadline reminders, missing-work alerts, weekly summaries, and new grades and announcements.</p></li>
+<li><p>To understand how Frank is used, fix bugs and improve it.</p></li>
+</ul>
+<p>Frank does not sell your data, does not use it for advertising, and does not share it except as described below. Frank is built so that your grades aren't stored in readable form, and the developer doesn't look at them.</p>
+<h2 id="how-frank-stores-your-data">How Frank stores your data</h2>
+<ul>
+<li><p><strong>Messages:</strong> Frank keeps your most recent messages (the last 20, for at most 14 days) so it remembers the conversation. Grades in stored messages are hidden. Older messages are deleted automatically.</p></li>
+<li><p><strong>Grades:</strong> current grades are read from Canvas when needed and not stored. Weekly grade snapshots (used to show how your grades change), your GPA and your credits are encrypted with a key unique to you.</p></li>
+<li><p><strong>Logs:</strong> Frank's logs never contain your messages, Frank's replies or your email address, and phone numbers are hidden.</p></li>
+<li><p><strong>Usage analytics:</strong> usage events are stored under a random ID and sent to PostHog with your first name and last initial. Only the developer can see per-person usage counts. They never include your messages, grades or phone number.</p></li>
+</ul>
+<h2 id="how-frank-uses-ai">How Frank uses AI</h2>
+<p>Frank uses AI models to understand your messages and write replies. When you ask a question, Frank sends your message and the Canvas data needed to answer it, which can include your grades, to an AI provider.</p>
+<ul>
+<li><p><strong>Training:</strong> Frank only uses AI providers whose terms say they don't train their models on your data.</p></li>
+<li><p><strong>Math:</strong> grade calculations are done by Frank's own code, not by AI. AI only reads your question.</p></li>
+<li><p><strong>Limits:</strong> AI can still misread a question, and Canvas or a syllabus can be out of date. Always check important numbers in Canvas.</p></li>
+</ul>
+<h2 id="services-frank-uses">Services Frank uses</h2>
+<div class="legal__table"><table>
+<thead>
+<tr>
+<th><strong>Service</strong></th>
+<th><strong>What it does</strong></th>
+<th><strong>What it receives</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Service">AI providers (currently Groq and Cerebras)</td><td data-label="What it does">Understand your messages and write replies</td><td data-label="What it receives">Your message and the Canvas data needed to answer it</td></tr>
+<tr><td data-label="Service">Photon</td><td data-label="What it does">Delivers iMessages</td><td data-label="What it receives">Your phone number and messages</td></tr>
+<tr><td data-label="Service">Railway</td><td data-label="What it does">Runs Frank and stores its data</td><td data-label="What it receives">All data Frank stores</td></tr>
+<tr><td data-label="Service">PostHog</td><td data-label="What it does">Usage analytics</td><td data-label="What it receives">Usage events, a random ID, and your first name and last initial</td></tr>
+<tr><td data-label="Service">Vercel</td><td data-label="What it does">Hosts the justtextfrank.com website</td><td data-label="What it receives">Standard website visit data</td></tr>
+<tr><td data-label="Service">Zoho Mail</td><td data-label="What it does">Handles email to <a href="mailto:hello@justtextfrank.com">hello@justtextfrank.com</a></td><td data-label="What it receives">Emails you send us</td></tr>
+</tbody>
+</table></div>
+<p>The list of AI providers may change. This page will always show the current list. Frank may also disclose data if the law requires it.</p>
+<h2 id="leaving-and-deleting-your-data">Leaving and deleting your data</h2>
+<ul>
+<li><p><strong>/disconnect</strong> deletes your Canvas token, grades, GPA, credits and other Canvas data right away, and stops all texts. Frank keeps your name, email, phone number and usage history.</p></li>
+<li><p><strong>/delete</strong> erases your whole account: your Canvas token, contact details, messages, settings and personal usage data. Only totals that can't identify you (like the number of active users on a given day) are kept. You can also email <a href="mailto:hello@justtextfrank.com">hello@justtextfrank.com</a> from the address you signed up with.</p></li>
+<li><p><strong>Backups:</strong> Frank keeps backups for up to 30 days. Deleted data disappears from backups within 30 days.</p></li>
+</ul>
+<h2 id="security">Security</h2>
+<p>Your Canvas token is encrypted when stored, and grade data is encrypted with a key unique to you that is destroyed when you disconnect. No system is perfectly secure. If a breach affects your data, Frank will tell you as required by law.</p>
+<h2 id="your-choices">Your choices</h2>
+<p>Text <strong>/quiet</strong> to stop reminders, <strong>/pause</strong> to pause all texts, <strong>STOP</strong> to stop all texts, <strong>/disconnect</strong> to remove Canvas access, or <strong>/delete</strong> to erase your account. To ask what data Frank holds about you, email <a href="mailto:hello@justtextfrank.com">hello@justtextfrank.com</a>.</p>
+<h2 id="age">Age</h2>
+<p>Frank is for college students. You must be 18 or older, or between 13 and 17 with a parent or guardian's permission. Frank is not for anyone under 13.</p>
+<h2 id="california-residents">California residents</h2>
+<p>This policy is posted under the California Online Privacy Protection Act. You can review or change your information by texting Frank or emailing <a href="mailto:hello@justtextfrank.com">hello@justtextfrank.com</a>. Frank does not respond to browser "Do Not Track" signals, because it doesn't track you across other websites.</p>
+<h2 id="changes">Changes</h2>
+<p>If this policy changes in a way that matters, Frank will text you before the change takes effect. The effective date at the top shows the latest version.</p>
+<h2 id="contact">Contact</h2>
+<p><a href="mailto:hello@justtextfrank.com">hello@justtextfrank.com</a></p>
+
+  </article>
+</main>
+
+<footer class="end">
+  <div class="wrap end__grid">
+    <a class="wm wm--dark" href="./">frank<span>.</span></a>
+    <p>A study assistant you text, made at UNC for UNC students. An independent student project, not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</p>
+    <p class="end__links"><a href="privacy">Privacy</a><a href="terms">Terms</a><span>Contact: <a href="mailto:hello@justtextfrank.com">hello@justtextfrank.com</a></span></p>
+    <p>&copy; 2026 frank</p>
+  </div>
+</footer>
+</body>
+</html>
