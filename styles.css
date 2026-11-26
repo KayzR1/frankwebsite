@@ -229,8 +229,8 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .facts strong { color: #fff; font-weight: 600; }
 
 /* ---------- waitlist: the brand's big Carolina Blue block, navy text ---------- */
-.join { position: relative; isolation: isolate; color: #fff; background: radial-gradient(110% 100% at 22% 105%, #f2b48a 0%, #b98aa0 20%, #45628f 44%, #0f2341 74%); }
-.join::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #0d1f3a 0%, rgb(13 31 58 / 0) 30%); }
+.join { position: relative; isolation: isolate; color: #fff; background: radial-gradient(100% 85% at 24% 88%, #f2b48a 0%, #b98aa0 20%, #45628f 44%, #0f2341 74%); }
+.join::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #0d1f3a 0%, rgb(13 31 58 / 0) 30%, rgb(11 26 48 / 0) 62%, var(--bg) 100%); }
 .join__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .join h2 { color: #fff; font-size: clamp(40px, 5.4vw, 76px); }
 .join__head > p { margin-top: 16px; font-size: 19px; color: #e6eef7; max-width: 34ch; }
@@ -265,7 +265,7 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .wl__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* ---------- footer ---------- */
-.end { padding-block: 56px 40px; border-top: 1px solid var(--line); }
+.end { padding-block: 56px 40px; }
 .end__grid { display: grid; gap: 14px; font-size: 15px; color: var(--muted); }
 .end__grid p { max-width: 64ch; }
 .end__links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
