@@ -262,6 +262,10 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .wl__error a { color: inherit; }
 .wl input[aria-invalid="true"] { outline: 2px solid #a01d1d; outline-offset: 1px; }
 .wl button[disabled] { opacity: .7; cursor: progress; }
+.wl__other { display: none; margin-top: 12px; }
+.wl__chips:has(input[value="Other"]:checked) .wl__other { display: block; }
+.wl .wl__other input { height: 50px; max-width: 420px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .wl__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* ---------- footer ---------- */

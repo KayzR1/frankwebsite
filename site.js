@@ -84,6 +84,13 @@
       const src = (params.get('src') || 'web').slice(0, 40);
       form.elements.source.value = src;
 
+      // "Other" opens a short "Where?" box; picking anything else clears it
+      const where = document.getElementById('wl-heard-other');
+      form.querySelectorAll('input[name="heard"]').forEach((r) => r.addEventListener('change', () => {
+        if (!where) return;
+        if (r.value === 'Other') where.focus({ preventScroll: true });
+        else where.value = '';
+      }));
       const button = form.querySelector('button[type="submit"]');
       const label = button.textContent;
       const fail = (html) => { errorBox.innerHTML = html; errorBox.hidden = false; };
