@@ -113,6 +113,18 @@
       });
     }
 
+    // ---- privacy and terms: mark the section you're reading in the side list ----
+    const toc = [...document.querySelectorAll('.legal__toc a[href^="#"]')];
+    if (toc.length) {
+      const byId = new Map(toc.map((a) => [a.getAttribute('href').slice(1), a]));
+      const mark = (id) => toc.forEach((a) => a.classList.toggle('is-here', a === byId.get(id)));
+      const so = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) mark(e.target.id);
+      }, { rootMargin: '-90px 0px -70% 0px' });
+      byId.forEach((_, id) => { const h = document.getElementById(id); if (h) so.observe(h); });
+      mark(toc[0].getAttribute('href').slice(1));
+    }
+
     // ---- one gentle reveal for the sections after the week ----
     if (!reduce) {
       const els = document.querySelectorAll('.how__setup, .how__data, .join__grid');
