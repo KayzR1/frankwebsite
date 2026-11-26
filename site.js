@@ -85,7 +85,7 @@
       form.elements.source.value = src;
 
       const button = form.querySelector('button[type="submit"]');
-      const label = button.innerHTML;
+      const label = button.textContent;
       const fail = (html) => { errorBox.innerHTML = html; errorBox.hidden = false; };
       form.addEventListener('submit', async (ev) => {
         ev.preventDefault();
@@ -108,7 +108,7 @@
         } finally {
           // what they typed stays in the form; only the button resets
           button.disabled = false;
-          button.innerHTML = label;
+          button.textContent = label;
         }
       });
     }
