@@ -1,0 +1,11 @@
+# Publish only the website itself. Everything else in the repo (design tools, skills, notes) stays off justtextfrank.com.
+/*
+!/index.html
+!/privacy.html
+!/terms.html
+!/joined.html
+!/styles.css
+!/site.js
+!/favicon.svg
+!/share.jpg
+!/vercel.json
