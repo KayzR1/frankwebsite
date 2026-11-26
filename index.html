@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- security: scripts only from this site (site.js); styles from this site and Google Fonts only -->
+<!-- security: scripts only from this site (site.js); styles from this site and Google Fonts; images from this site -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action https://formspree.io; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>frank: straight answers about your classes, by text, for UNC students</title>
+<title>frank: know where you stand in every class, by text, for UNC students</title>
 <meta name="description" content="Text frank about deadlines and grades. It reads your Canvas and texts you before things are due. For UNC students with an iPhone. Join the waitlist.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="frank: straight answers about your classes">
+<meta property="og:title" content="frank: know where you stand in every class">
 <meta property="og:description" content="A study assistant UNC students text. It reads your Canvas and texts you what's due, what's missing and what you need on the final.">
 <!-- og:image needs the site's full https address once it has a domain, for link previews in iMessage -->
 <meta property="og:image" content="share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f6f9fc">
+<meta name="theme-color" content="#0b1a30">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..600&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -28,157 +28,118 @@
 <header class="top">
   <div class="wrap top__bar">
     <a class="wm" href="#main">frank<span>.</span></a>
-    <nav class="top__nav" aria-label="Main">
-      <a href="#texts">What it texts</a>
-      <a href="#setup">Setup</a>
-      <a href="#safe">Your data</a>
-      <a href="#faq">Questions</a>
-    </nav>
     <a class="btn btn--sm" href="#waitlist">Join the waitlist</a>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <h1>Straight answers about your classes, by text.</h1>
-        <p class="lead">No surprise grades, no missed deadlines. Made at UNC for UNC students: frank reads your Canvas and texts you the answer first, right in iMessage.</p>
-        <div class="hero__actions">
-          <a class="btn" href="#waitlist">Join the waitlist</a>
-          <a class="textlink" href="#setup">How setup works</a>
+  <section class="day" id="texts" aria-label="A week with frank">
+    <div class="day__sky" aria-hidden="true"><div class="day__sky__in"><div class="sky sky--0"></div><div class="sky sky--1"></div><div class="sky sky--2"></div><div class="sky sky--3"></div><div class="sky sky--4"></div></div></div>
+    <div class="wrap day__grid">
+      <div class="day__chapters">
+        <div class="chapter chapter--hero" data-c="0" data-time="7:00">
+          <h1>Know where you stand in every class.</h1>
+          <p class="chapter__lead">Your Canvas, in iMessage. frank texts you what's due, what's missing and what you need on the final, before you think to ask. Made at UNC for UNC students.</p>
+          <a class="btn btn--light" href="#waitlist"><svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3c4.4 0 8 2.8 8 6.3s-3.6 6.3-8 6.3c-.8 0-1.6-.1-2.3-.3L4 17l.9-3.1C3.1 12.8 2 11.1 2 9.3 2 5.8 5.6 3 10 3z" fill="currentColor"/></svg>Join the waitlist</a>
+        </div>
+        <div class="chapter" data-c="1" data-time="6:45">
+          <p class="chapter__when">Monday, 6:45pm</p>
+          <h2>Missing work, the same evening.</h2>
+          <p>If something slips past its deadline, you hear about it that night, not at the end of the semester.</p>
+        </div>
+        <div class="chapter" data-c="2" data-time="9:12">
+          <p class="chapter__when">Monday, 9:12pm</p>
+          <h2>Ask anything. The answer comes first.</h2>
+          <p>What's due, your grade, what you need on the final, your GPA. frank does the math with your course's real weights and tells you straight.</p>
+        </div>
+        <div class="chapter" data-c="3" data-time="8:59">
+          <p class="chapter__when">Thursday, 8:59pm</p>
+          <h2>A nudge before every deadline.</h2>
+          <p>24 hours and 3 hours before anything is due. New grades and announcements too, within half an hour.</p>
+        </div>
+        <div class="chapter" data-c="4" data-time="6:00">
+          <p class="chapter__when">Sunday, 6:00pm</p>
+          <h2>The week ahead, every Sunday.</h2>
+          <p>Everything due in the coming week, and how your grades moved. The morning brief comes at 7am, or whenever you pick with <code>/brief</code>.</p>
         </div>
       </div>
-
-      <div class="demo">
-        <figure class="phone" aria-label="A text conversation with frank">
-          <div class="phone__head" aria-hidden="true">
-            <span class="avatar">f<i>.</i></span>
-            <span class="phone__name">frank</span>
+      <div class="day__stage">
+        <figure class="phone" aria-label="Your iMessage thread with frank over one week">
+          <div class="phone__screen">
+            <div class="phone__status" aria-hidden="true"><span class="phone__clock">7:00</span><span class="phone__bars"><i></i><i></i><i></i><i></i></span></div>
+            <p class="phone__who" aria-hidden="true"><img class="avatar" src="favicon.svg" alt="" width="38" height="38">Frank</p>
+            <div class="phone__msgs">
+              <div class="phone__track">
+              <div class="grp" data-g="0">
+                <p class="stamp">Mon, Oct 19 at 7:00 AM</p>
+                <p class="msg msg--frank">morning. Monday, Oct 19
+Classes: <b>9:05am</b> DATA 101 (Phillips 215)
+Due in the next 48h:
+- <b class="due">Tue 11:59pm</b> ECON 210: Problem Set 4</p>
+                <p class="msg msg--me">/brief 8:00</p>
+                <p class="msg msg--frank">done. your brief comes at <b>8:00am</b> from tomorrow.</p>
+              </div>
+              <div class="grp" data-g="1">
+                <p class="stamp">Mon, Oct 19 at 6:45 PM</p>
+                <p class="msg msg--frank">Missing:
+- <b class="miss">ENGL 150: Reading response 6</b> (was due <b>5:00pm</b>)</p>
+                <p class="msg msg--me">omg submitting rn</p>
+              </div>
+              <div class="grp" data-g="2">
+                <p class="stamp">Mon, Oct 19 at 9:12 PM</p>
+                <p class="msg msg--me">am i cooked in econ</p>
+                <p class="msg msg--frank">not cooked. you're at <b>87.4%</b> in ECON 210 and the final's <b>25%</b> of your grade, so an <b>86</b> keeps your B+.</p>
+                <p class="msg msg--me">what about an A-</p>
+                <p class="msg msg--frank">you'd need a <b>98</b> on the final.</p>
+                <p class="msg msg--me">86 it is</p>
+              </div>
+              <div class="grp" data-g="3">
+                <p class="stamp">Thu, Oct 22 at 8:59 PM</p>
+                <p class="msg msg--frank">due in 3h: HIST 128 Response paper 2, <b class="due">11:59pm</b></p>
+                <p class="msg msg--me">on it</p>
+              </div>
+              <div class="grp" data-g="4">
+                <p class="stamp">Sun, Oct 25 at 6:00 PM</p>
+                <p class="msg msg--frank">this week:
+- <b class="due">Tue 11:59pm</b> ECON 210: Problem Set 5
+- <b class="due">Thu 11:59pm</b> DATA 101: Lab 6
+- <b>Fri 10:10am</b> STOR 155: Quiz 4
+ECON 210 is up to <b>87.4%</b>.</p>
+              </div>
+              </div>
+            </div>
+            <p class="phone__input" aria-hidden="true">iMessage</p>
           </div>
-          <div class="phone__body">
-            <p class="stamp">Mon 9:12pm</p>
-            <p class="msg msg--me">what do i need on the econ final to keep a B+</p>
-            <p class="msg msg--frank">not cooked. you're at <b class="t">87.4%</b> in ECON 210. an <b class="t">86</b> on the final keeps your B+, if it's worth <b class="t">25%</b>.</p>
-          </div>
-          <template class="convo" data-stamp="Mon 9:12pm">
-            <p class="msg msg--me">what do i need on the econ final to keep a B+</p>
-            <p class="msg msg--frank">not cooked. you're at <b class="t">87.4%</b> in ECON 210. an <b class="t">86</b> on the final keeps your B+, if it's worth <b class="t">25%</b>.</p>
-          </template>
-          <template class="convo" data-stamp="Mon 9:14pm">
-            <p class="msg msg--me">can i still get an A in econ</p>
-            <p class="msg msg--frank">honestly, no. a perfect final gets you <b class="t">90.6%</b>. a <b class="t">98</b> gets the A-.</p>
-          </template>
-          <template class="convo" data-stamp="Tue 10:41pm">
-            <p class="msg msg--me">what's due this week</p>
-            <p class="msg msg--frank">Due through Sunday:
-- <b class="t due">Wed 11:59pm</b> ENGL 150: Essay 1 draft
-- <b class="t due">Thu 11:59pm</b> HIST 128: Response paper 2
-- <b class="t">Fri 10:10am</b> STOR 155: Quiz 3</p>
-          </template>
-          <template class="convo" data-stamp="Wed 4:05pm">
-            <p class="msg msg--me">what's my gpa looking like</p>
-            <p class="msg msg--frank">projected term GPA: <b class="t">3.54</b>, if your grades hold.
-ECON 210 B+ · DATA 101 A · STOR 155 B- · ENGL 150 A- · HIST 128 A</p>
-          </template>
         </figure>
       </div>
     </div>
   </section>
 
-  <section class="texts" id="texts" aria-labelledby="texts-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="texts-h">What frank texts you before you ask</h2>
-        <p>Course code, assignment, day and time, every time.</p>
+  <section class="how" id="how" aria-labelledby="how-h">
+    <div class="wrap how__grid">
+      <div class="how__setup">
+        <h2 id="how-h">Three steps.</h2>
+        <ol class="steps">
+          <li>
+            <h3>Join</h3>
+            <p>When you're off the waitlist, open the link in your invite email and enter your name, email and phone number.</p>
+          </li>
+          <li>
+            <h3>Text frank hi</h3>
+            <p>Send hi from the phone you joined with. frank replies with a private link to connect Canvas.</p>
+          </li>
+          <li>
+            <h3>Connect your Canvas</h3>
+            <p>In Canvas, go to Account, then Settings, then New Access Token, and paste it on the connect page. frank only uses the token to read; you can delete it in Canvas any time, and frank never sees your password. The link works once, for 30 minutes.</p>
+          </li>
+        </ol>
+        <ul class="notes">
+          <li><strong>iPhone only.</strong> frank runs on iMessage, so Android won't work.</li>
+          <li><strong>Real grade math.</strong> Your course's own weights and grading scale from Canvas, including dropped scores and excused work. It tells you when a goal is out of reach.</li>
+          <li><strong>Off when you want.</strong> Text <code>/quiet</code> to turn the nudges off or back on, or <code>/pause</code> to stop everything until <code>/resume</code>.</li>
+        </ul>
       </div>
-      <ol class="log">
-        <li class="log__row">
-          <div class="log__say">
-            <h3>A morning brief at 7am</h3>
-            <p>Your classes and what's due in the next 48 hours, at 7am or whatever time you pick.</p>
-          </div>
-          <div class="log__chat" aria-hidden="true" data-play>
-            <p class="log__time">Monday, 7:00am</p>
-            <p class="msg msg--frank">morning. Monday, Oct 19
-Classes: <b class="t">9:05am</b> DATA 101 (Phillips 215)
-Due in the next 48h:
-- <b class="t due">Tue 11:59pm</b> ECON 210: Problem Set 4</p>
-          </div>
-        </li>
-        <li class="log__row">
-          <div class="log__say">
-            <h3>A nudge before each deadline</h3>
-            <p>24 hours and 3 hours before anything is due. New grades and announcements too, within half an hour.</p>
-          </div>
-          <div class="log__chat" aria-hidden="true" data-play>
-            <p class="log__time">Thursday, 8:59pm</p>
-            <p class="msg msg--frank">due in 3h: HIST 128 Response paper 2, <b class="t due">11:59pm</b></p>
-            <p class="msg msg--me">on it</p>
-          </div>
-        </li>
-        <li class="log__row">
-          <div class="log__say">
-            <h3>Missing work, the same evening</h3>
-            <p>If something slips past its deadline, you hear about it that night, not at the end of the semester.</p>
-          </div>
-          <div class="log__chat" aria-hidden="true" data-play>
-            <p class="log__time">Monday evening</p>
-            <p class="msg msg--frank">Missing:
-- <b class="miss">ENGL 150: Reading response 6</b> (was due <b class="t">5:00pm</b>)</p>
-          </div>
-        </li>
-        <li class="log__row">
-          <div class="log__say">
-            <h3>The week ahead, Sundays at 6pm</h3>
-            <p>Everything due in the coming week, and how your grades moved.</p>
-          </div>
-          <div class="log__chat" aria-hidden="true" data-play>
-            <p class="log__time">Sunday, 6:00pm</p>
-            <p class="msg msg--frank">this week:
-- <b class="t due">Tue 11:59pm</b> ECON 210: Problem Set 5
-- <b class="t due">Thu 11:59pm</b> DATA 101: Lab 6
-- <b class="t">Fri 10:10am</b> STOR 155: Quiz 4
-ECON 210 is up to <b class="t">87.4%</b>.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="setup" id="setup" aria-labelledby="setup-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="setup-h">Setup takes three steps</h2>
-        <p>Once you're off the waitlist. Have your phone and your Canvas login.</p>
-      </div>
-      <ol class="steps">
-        <li>
-          <h3>Join</h3>
-          <p>Open the link in your invite email and enter your name, email and phone number.</p>
-          <p class="step__end">You get frank's number and an Open Messages button.</p>
-        </li>
-        <li>
-          <h3>Text frank hi</h3>
-          <p>Send hi from the phone you joined with.</p>
-          <p class="step__end">frank replies with a private link to connect Canvas.</p>
-        </li>
-        <li>
-          <h3>Connect your Canvas</h3>
-          <p>In Canvas, go to Account, then Settings, then New Access Token, and paste it on the connect page. The token is a key frank only uses to read; you can delete it in Canvas any time, and frank never sees your password. The link works once, for 30 minutes.</p>
-          <p class="step__end">Your first brief comes the next morning at 7.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="safe" id="safe" aria-labelledby="safe-h">
-    <div class="wrap safe__grid">
-      <div class="head">
-        <h2 id="safe-h">What frank can and can't do with your data</h2>
-        <p>Handing a stranger your Canvas token should feel like a big deal. Here's exactly what it allows.</p>
-      </div>
-      <div class="safe__body">
+      <div class="how__data" id="safe">
         <div class="can">
           <div class="can__col">
             <h3>frank can</h3>
@@ -196,8 +157,8 @@ ECON 210 is up to <b class="t">87.4%</b>.</p>
             </ul>
           </div>
         </div>
-        <ul class="safe__list">
-          <li><strong>Delete everything any time.</strong> Text <code>/disconnect</code> and frank deletes your token, history, settings, name and email. You can also delete the token in Canvas.</li>
+        <ul class="facts">
+          <li><strong>Delete everything any time.</strong> Text <code>/disconnect</code> and frank deletes your token, history, settings, name and email.</li>
           <li><strong>Your number stays private.</strong> frank's records hide phone numbers and never include your email.</li>
           <li><strong>Who runs it.</strong> A UNC student, as an independent project. Not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</li>
         </ul>
@@ -205,26 +166,12 @@ ECON 210 is up to <b class="t">87.4%</b>.</p>
     </div>
   </section>
 
-  <section class="faq" id="faq" aria-labelledby="faq-h">
-    <div class="wrap faq__grid">
-      <h2 id="faq-h">Questions</h2>
-      <dl class="faq__list">
-        <div class="faq__item"><dt>Does it work on Android?</dt><dd>No. frank runs on iMessage, so you need an iPhone.</dd></div>
-        <div class="faq__item"><dt>How do my class times get into the brief?</dt><dd>Text frank <code>my classes</code>, then one class per line. It reads them back and saves them when you say yes. Canvas doesn't have class times.</dd></div>
-        <div class="faq__item"><dt>How does frank do the grade math?</dt><dd>With your course's own weights and grading scale from Canvas, including dropped scores and excused work. It tells you when a goal is out of reach, and what it assumed.</dd></div>
-        <div class="faq__item"><dt>Can I turn the texts off?</dt><dd>Yes. Text frank <code>/quiet</code> to turn the nudges off or back on, or <code>/pause</code> to stop everything until you send <code>/resume</code>.</dd></div>
-        <div class="faq__item"><dt>I sent hi and nothing came back.</dt><dd>Send it from the phone number you joined with, to the number on the join page. frank can only reply after you text it first.</dd></div>
-      </dl>
-    </div>
-  </section>
-</main>
-
-<footer class="end">
-  <div class="wrap">
-    <div class="end__close" id="waitlist">
-      <div class="end__form">
-        <h2>Get on the waitlist for frank.</h2>
-        <p class="end__lead">We'll email your join link when it's your turn.</p>
+  <section class="join" id="waitlist" aria-labelledby="join-h">
+    <div class="wrap join__grid">
+      <div class="join__head">
+        <h2 id="join-h">Get on the waitlist.</h2>
+        <p>We'll email your join link when it's your turn.</p>
+      </div>
       <form class="wl" action="https://formspree.io/f/FORMSPREE_ID" method="post">
         <div class="wl__field">
           <label for="wl-name">Full name</label>
@@ -273,17 +220,15 @@ ECON 210 is up to <b class="t">87.4%</b>.</p>
         <button class="btn btn--light" type="submit">Join the waitlist</button>
         <p class="end__note">iPhone only for now · we only email you about frank</p>
       </form>
-      </div>
-      <div class="end__chat" aria-hidden="true">
-        <p class="msg msg--me">so when do i get in</p>
-        <p class="msg msg--frank">when your seat opens, your join link lands in your email. then text me hi and connect your Canvas. your first brief comes the next morning at 7.</p>
-      </div>
     </div>
-    <div class="end__legal">
-      <a class="wm wm--dark" href="#main">frank<span>.</span></a>
-      <p>A study assistant you text, made at UNC for UNC students. An independent student project, not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</p>
-      <p>&copy; 2026 frank</p>
-    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap end__grid">
+    <a class="wm wm--dark" href="#main">frank<span>.</span></a>
+    <p>A study assistant you text, made at UNC for UNC students. An independent student project, not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</p>
+    <p>&copy; 2026 frank</p>
   </div>
 </footer>
 </body>

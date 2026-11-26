@@ -1,103 +1,70 @@
-// frank: the page's motion and small helpers. Loaded in <head>; everything waits for the DOM.
-// Without this file (or with reduced motion) the page shows its messages at rest.
+// frank: the week-with-frank scroll, plus small helpers. Loaded in <head>; everything waits for the DOM.
+// Without this file the page still reads top to bottom: the whole week's thread shows on the phone.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) document.documentElement.classList.add('js');
-
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const typingFor = (el) => Math.min(1400, 450 + el.textContent.length * 9);
-
-
-  function typingBubble() {
-    const t = document.createElement('p');
-    t.className = 'msg msg--frank typing';
-    t.setAttribute('aria-hidden', 'true');
-    t.innerHTML = '<i></i><i></i><i></i>';
-    return t;
-  }
-
-  // Send messages into the phone one by one: the student's appear, frank's are typed first.
-  async function play(box, msgs, isLive) {
-    for (const m of msgs) {
-      if (!isLive()) return false;
-      const fromFrank = m.classList.contains('msg--frank');
-      if (fromFrank) {
-        const t = typingBubble();
-        box.appendChild(t);
-        await wait(typingFor(m));
-        t.remove();
-      } else {
-        await wait(500);
-      }
-      if (!isLive()) return false;
-      m.classList.add('is-in');
-      box.appendChild(m);
-      await wait(650);
-    }
-    return true;
-  }
-
-  // Reveal messages that are already in place (no layout shift): frank's bubble shows typing dots first.
-  async function reveal(msgs) {
-    for (const m of msgs) {
-      if (m.classList.contains('msg--frank')) {
-        m.classList.add('is-typing');
-        await wait(typingFor(m));
-        m.classList.remove('is-typing');
-      } else {
-        await wait(450);
-      }
-      m.classList.add('is-in');
-      await wait(550);
-    }
-  }
+  document.documentElement.classList.add('js');
 
   document.addEventListener('DOMContentLoaded', () => {
-    // hero: one continuing thread, like Messages. It starts full (the first exchange is in the HTML),
-    // then each next conversation is sent below it and older texts scroll up out of view.
-    const phone = document.querySelector('.phone');
-    const body = phone && phone.querySelector('.phone__body');
-    if (body && !reduce) {
-      const convos = [...phone.querySelectorAll('template.convo')].map((t) => ({
-        stamp: t.dataset.stamp, msgs: [...t.content.querySelectorAll('.msg')],
-      }));
-      let run = 0, next = 1 % convos.length, hovered = false, visible = false;
-      // keep the newest text in view by scrolling the thread (scrolling never shifts the page's layout)
-      const follow = () => body.scrollTo({ top: body.scrollHeight, behavior: 'smooth' });
-      new MutationObserver(follow).observe(body, { childList: true });
-      // drop old texts off the top, keeping the view where it is
-      const trim = () => {
-        while (body.children.length > 12) {
-          const h = body.firstElementChild.offsetHeight + 10;
-          body.firstElementChild.remove();
-          body.scrollTop -= h;
-        }
+    // ---- the week: whichever chapter is in the middle of the screen sets the sky, the phone's clock and how far the thread has got ----
+    const day = document.querySelector('.day');
+    if (day) {
+      const chapters = [...day.querySelectorAll('.chapter[data-c]')];
+      const groups = [...day.querySelectorAll('.day__stage .grp[data-g]')];
+      const clock = day.querySelector('.phone__clock');
+      const msgs = day.querySelector('.phone__msgs');
+      const track = day.querySelector('.phone__track');
+      // keep the newest message in view: slide the thread up (a transform, so nothing around it moves)
+      const follow = () => {
+        const g = groups.find((x) => Number(x.dataset.g) === current);
+        if (!g || !msgs || !track) return;
+        const shift = Math.max(0, g.offsetTop + g.offsetHeight + 10 - msgs.clientHeight);
+        track.style.transform = `translateY(${-shift}px)`;
       };
-      async function loop() {
-        const id = ++run;
-        const live = () => id === run && visible && !hovered;
-        for (;;) {
-          await wait(3200);
-          if (!live()) return;
-          const c = convos[next];
-          const stamp = document.createElement('p');
-          stamp.className = 'stamp is-in';
-          stamp.textContent = c.stamp;
-          body.appendChild(stamp);
-          if (!(await play(body, c.msgs.map((m) => m.cloneNode(true)), live))) return;
-          next = (next + 1) % convos.length;
-          trim();
+      addEventListener('resize', follow, { passive: true });
+      // on narrow screens the phone sits under the hero and stays on Monday morning; each chapter shows its own day instead
+      const wide = matchMedia('(min-width: 861px)');
+      let current = -1;
+      const show = (sky) => {
+        day.dataset.c = String(sky);
+        const c = wide.matches ? sky : 0;
+        if (c === current) return;
+        const forward = c > current;
+        current = c;
+        const ch = chapters.find((x) => Number(x.dataset.c) === c);
+        if (ch && clock) clock.textContent = ch.dataset.time;
+        for (const g of groups) {
+          const k = Number(g.dataset.g);
+          g.classList.toggle('is-on', k <= c);
+          // only the day you just scrolled into types itself out; going back up just shows what was there
+          g.classList.toggle('is-new', forward && k === c);
         }
+        follow();
+      };
+      show(0);
+      wide.addEventListener('change', () => show(Number(day.dataset.c) || 0));
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) show(Number(e.target.dataset.c));
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      chapters.forEach((ch) => io.observe(ch));
+
+      // phones: each chapter after the first carries its own day of the thread under its words
+      for (const ch of chapters) {
+        const c = Number(ch.dataset.c);
+        const src = groups.find((g) => Number(g.dataset.g) === c);
+        if (!src || c === 0) continue;
+        const copy = src.cloneNode(true);
+        copy.classList.remove('is-on', 'is-new');
+        copy.setAttribute('aria-hidden', 'true');
+        ch.appendChild(copy);
       }
-      phone.addEventListener('mouseenter', () => { hovered = true; run++; });
-      phone.addEventListener('mouseleave', () => { hovered = false; if (visible) loop(); });
-      new IntersectionObserver(([e]) => {
-        visible = e.isIntersecting;
-        visible && !hovered ? loop() : run++;
-      }, { threshold: 0.15 }).observe(phone);
     }
 
-    // Join buttons: land on the form with the cursor in the first field
+    // ---- the header turns solid once you scroll ----
+    const setScrolled = () => document.documentElement.classList.toggle('is-scrolled', scrollY > 40);
+    setScrolled();
+    addEventListener('scroll', setScrolled, { passive: true });
+
+    // ---- Join buttons: land on the form with the cursor in the first field ----
     const first = document.getElementById('wl-name');
     document.querySelectorAll('a[href="#waitlist"]').forEach((a) => a.addEventListener('click', () => {
       setTimeout(() => first && first.focus({ preventScroll: true }), 450);
@@ -106,16 +73,11 @@
     const wl = document.getElementById('waitlist');
     if (wl) new IntersectionObserver(([e]) => document.documentElement.classList.toggle('at-waitlist', e.isIntersecting), { threshold: 0.2 }).observe(wl);
 
-    // feature chats: each one sends its messages once, when it scrolls into view
+    // ---- one gentle reveal for the sections after the week ----
     if (!reduce) {
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          io.unobserve(e.target);
-          reveal([...e.target.querySelectorAll('.msg')]);
-        }
-      }, { threshold: 0.35 });
-      document.querySelectorAll('[data-play]').forEach((c) => io.observe(c));
+      const els = document.querySelectorAll('.how__setup, .how__data, .join__grid');
+      const ro = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-seen'); ro.unobserve(e.target); } }), { threshold: 0.05 });
+      els.forEach((el) => { el.classList.add('reveal'); ro.observe(el); });
     }
   });
 })();
