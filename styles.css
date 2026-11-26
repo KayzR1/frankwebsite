@@ -75,6 +75,7 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 .day__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(40px, 7vw, 140px); }
 .chapter { min-height: 100svh; display: grid; align-content: center; gap: 20px; padding-block: 120px 80px; max-width: 620px; }
 .chapter--hero { gap: 26px; }
+.chapter:last-child { min-height: 80svh; padding-bottom: 24px; }
 h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.045em; text-wrap: balance; color: #fff; text-shadow: 0 2px 30px rgb(8 18 36 / .35); }
 .chapter__lead { font: 500 clamp(18px, 1.5vw, 21px)/1.5 var(--sans); color: #e6eef7; max-width: 40ch; }
 .chapter--hero .btn { justify-self: start; }
@@ -162,8 +163,9 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .js .reveal.is-seen { opacity: 1; transform: none; }
 
 /* ---------- just ask: rows of real questions drifting past ---------- */
-.ask { padding-block: clamp(80px, 10vw, 140px); overflow: hidden; }
-.ask h2 { text-align: center; margin-bottom: 40px; }
+.ask { padding-block: clamp(32px, 4vw, 56px) clamp(16px, 2vw, 24px); overflow: hidden; }
+.ask + .how { padding-top: clamp(64px, 7vw, 96px); }
+.ask h2 { text-align: center; margin-bottom: 32px; }
 .ask__rows { display: grid; gap: 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .ask__row { display: flex; gap: 12px; width: max-content; list-style: none; margin: 0; padding: 0 12px 0 0; animation: drift 70s linear infinite; }
 .ask__row--1 { animation-direction: reverse; animation-duration: 80s; }
