@@ -50,22 +50,22 @@
           <a class="btn btn--light" href="#waitlist"><svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3c4.4 0 8 2.8 8 6.3s-3.6 6.3-8 6.3c-.8 0-1.6-.1-2.3-.3L4 17l.9-3.1C3.1 12.8 2 11.1 2 9.3 2 5.8 5.6 3 10 3z" fill="currentColor"/></svg>Join the waitlist</a>
         </div>
         <div class="chapter" data-c="1" data-time="2:00">
-          <p class="chapter__when">Monday, 2:00pm</p>
+          <p class="chapter__when"><span>Monday</span>2:00<small>pm</small></p>
           <h2>A nudge before every deadline.</h2>
           <p>24 hours and 3 hours before anything is due. New grades and announcements too, within half an hour.</p>
         </div>
         <div class="chapter" data-c="2" data-time="6:45">
-          <p class="chapter__when">Monday, 6:45pm</p>
+          <p class="chapter__when"><span>Monday</span>6:45<small>pm</small></p>
           <h2>Missing work, the same evening.</h2>
           <p>If something still slips past its deadline, you hear about it that night, not at the end of the semester.</p>
         </div>
         <div class="chapter" data-c="3" data-time="9:12">
-          <p class="chapter__when">Monday, 9:12pm</p>
+          <p class="chapter__when"><span>Monday</span>9:12<small>pm</small></p>
           <h2>Ask anything. The answer comes first.</h2>
           <p>What's due, your grade, what you need on the final, your GPA.</p>
         </div>
         <div class="chapter" data-c="4" data-time="6:00">
-          <p class="chapter__when">Sunday, 6:00pm</p>
+          <p class="chapter__when"><span>Sunday</span>6:00<small>pm</small></p>
           <h2>The week ahead, every Sunday.</h2>
           <p>Everything due in the coming week, and how your grades moved.</p>
         </div>
@@ -129,47 +129,65 @@ Grade changes this week:
   </section>
 
   <section class="how" id="how" aria-labelledby="how-h">
-    <div class="wrap how__grid">
-      <div class="how__setup">
-        <h2 id="how-h">Three steps.</h2>
-        <ol class="steps">
-          <li>
-            <h3>Join</h3>
-            <p>When frank launches in January, open your invite link and add your phone number.</p>
-          </li>
-          <li>
-            <h3>Text frank hi</h3>
-            <p>From the phone you joined with. frank replies with a private link to connect Canvas.</p>
-          </li>
-          <li>
-            <h3>Connect your Canvas</h3>
-            <p>In Canvas, go to Account, then Settings, then New Access Token, and paste it on the connect page. The link works once, for 30 minutes. You can delete the token in Canvas any time.</p>
-          </li>
-        </ol>
-        <ul class="notes">
-          <li><strong>Real grade math.</strong> Your course's own weights and grading scale from Canvas, including dropped scores and excused work. It tells you when a goal is out of reach.</li>
-          <li><strong>Off when you want.</strong> Text <code>/quiet</code> to turn the nudges off or back on, or <code>/pause</code> to stop everything until <code>/resume</code>.</li>
-        </ul>
-      </div>
-      <div class="how__data" id="safe">
-        <div class="can">
+    <div class="wrap">
+      <h2 id="how-h">Three steps.</h2>
+      <ol class="steps">
+        <li class="step">
+          <h3>Sign up</h3>
+          <p>In January, open the link we send you. Three quick screens: your name, email and phone number.</p>
+          <div class="mini pg" aria-hidden="true">
+            <i class="pg__bar pg__bar--3"></i><p class="pg__wm">frank<i>.</i></p>
+            <p class="pg__q">And your phone number?</p>
+            <p class="pg__sub">Frank texts from a US number. Use the one on your iPhone.</p>
+            <p class="pg__pill">(919) 555-0123</p>
+            <p class="pg__btn">Get started</p>
+          </div>
+        </li>
+        <li class="step">
+          <h3>Text Frank hi</h3>
+          <p>Tap Open Messages and send "hi". Frank replies with a private link to connect your Canvas.</p>
+          <div class="mini pg pg--done" aria-hidden="true">
+            <i class="pg__bar pg__bar--4"></i><p class="pg__wm">frank<i>.</i></p>
+            <img class="pg__icon" src="favicon.svg" alt="" width="64" height="64">
+            <p class="pg__q">One last step: text Frank 'hi'</p>
+            <p class="pg__sub">Send 'hi' to (919) 555-0199. Frank will reply with your private link to connect Canvas.</p>
+            <p class="pg__btn">Open Messages</p>
+          </div>
+        </li>
+        <li class="step">
+          <h3>Connect your Canvas</h3>
+          <p>Make a Canvas token in about 30 seconds and paste it in. Frank texts you as soon as you're connected.</p>
+          <div class="mini pg" aria-hidden="true">
+            <i class="pg__bar pg__bar--c"></i><p class="pg__wm">frank<i>.</i></p>
+            <p class="pg__q">Create your Canvas token</p>
+            <p class="pg__sub">Takes about 30 seconds, once. Frank only reads your courses, grades and due dates.</p>
+            <ol class="pg__hints"><li><b>1</b>Scroll to Approved Integrations</li><li><b>2</b>Tap + New access token</li><li><b>3</b>Name it Frank, then Generate</li></ol>
+            <p class="pg__btn">Open Canvas settings</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="how__more">
+        <div class="can" id="safe">
           <div class="can__col">
             <h3>frank can</h3>
             <ul>
-              <li>Read your courses, grades, due dates and announcements</li>
-              <li>Text you about them</li>
+              <li><span>Read your courses, grades, due dates and announcements</span><i class="sw sw--on"></i></li>
+              <li><span>Text you about them</span><i class="sw sw--on"></i></li>
             </ul>
           </div>
           <div class="can__col can__col--no">
             <h3>frank can't</h3>
             <ul>
-              <li>Submit, edit or delete anything in Canvas</li>
-              <li>See your Canvas password. You give it a token, not your login</li>
-              <li>Show your token on any web page. It's stored encrypted</li>
+              <li><span>Submit, edit or delete anything in Canvas</span><i class="sw"></i></li>
+              <li><span>See your Canvas password. You give it a token, not your login</span><i class="sw"></i></li>
+              <li><span>Show your token on any web page. It's stored encrypted</span><i class="sw"></i></li>
             </ul>
           </div>
         </div>
         <ul class="facts">
+          <li><strong>Real grade math.</strong> Your course's own weights and grading scale from Canvas, including dropped scores and excused work. It tells you when a goal is out of reach.</li>
+          <li><strong>Off when you want.</strong> Text <code>/quiet</code> to turn the nudges off or back on, or <code>/pause</code> to stop everything until <code>/resume</code>.</li>
           <li><strong>Leave any time.</strong> <code>/disconnect</code> removes Canvas access and grade data; <code>/delete</code> erases your account.</li>
           <li><strong>Your number stays private.</strong> frank's records hide phone numbers and never include your email.</li>
         </ul>

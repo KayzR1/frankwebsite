@@ -127,7 +127,7 @@
 
     // ---- one gentle reveal for the sections after the week ----
     if (!reduce) {
-      const els = document.querySelectorAll('.how__setup, .how__data, .join__grid');
+      const els = document.querySelectorAll('.steps, .how__more, .join__grid');
       const ro = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-seen'); ro.unobserve(e.target); } }), { threshold: 0.05 });
       els.forEach((el) => { el.classList.add('reveal'); ro.observe(el); });
     }

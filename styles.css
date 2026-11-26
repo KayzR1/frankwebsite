@@ -78,14 +78,16 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.045em; text-wrap: balance; color: #fff; text-shadow: 0 2px 30px rgb(8 18 36 / .35); }
 .chapter__lead { font: 500 clamp(18px, 1.5vw, 21px)/1.5 var(--sans); color: #e6eef7; max-width: 40ch; }
 .chapter--hero .btn { justify-self: start; }
-.chapter__when { font: 500 14px/1 var(--mono); color: #dbe6f2; letter-spacing: .02em; }
+.chapter__when { font: 700 clamp(72px, 9vw, 140px)/.85 var(--display); letter-spacing: -0.05em; color: rgb(123 175 212 / .6); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+.chapter__when span { display: block; margin-bottom: 14px; font: 500 14px/1 var(--mono); letter-spacing: .02em; color: #dbe6f2; }
+.chapter__when small { font-size: .38em; letter-spacing: -0.02em; margin-left: .12em; }
 .chapter h2 { font-size: clamp(36px, 4.4vw, 64px); }
 .chapter > p:not(.chapter__when):not(.chapter__lead) { font-size: clamp(17px, 1.4vw, 20px); color: #dbe6f2; max-width: 44ch; }
 
 /* the phone stays pinned in the middle of the screen while the chapters scroll past */
 .day__stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; padding-top: 40px; }
 /* the phone: your iMessage thread with frank, drawn like the real Messages app */
-.phone { --screen: #000; --me: #0a84ff; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
+.phone { --screen: #000; --me: #0870e0; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
          width: min(clamp(300px, 24vw, 350px), calc((100svh - 110px) * 9 / 19.5)); aspect-ratio: 9 / 19.5; border-radius: 52px; padding: 9px;
          background: linear-gradient(150deg, #3b4352, #161a21 45%, #2a303b); box-shadow: 0 40px 90px -20px rgb(0 0 0 / .7), inset 0 0 0 1.5px rgb(255 255 255 / .1); }
 .phone__screen { position: relative; height: 100%; border-radius: 44px; overflow: hidden; display: flex; flex-direction: column; background: var(--screen); font-family: var(--sys); color: #fff; }
@@ -137,7 +139,7 @@ h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.
 .js .day__stage .grp.is-new > :nth-child(7) { animation-delay: 3.8s; }
 @keyframes arrive { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 /* on phones each chapter carries its own day of the thread; on wide screens the phone does */
-.chapter .grp { --screen: #000; --me: #0a84ff; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
+.chapter .grp { --screen: #000; --me: #0870e0; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
                 display: none; margin-top: 8px; max-width: 380px; padding: 4px 16px 14px; border-radius: 24px; background: var(--screen); border: 1px solid rgb(255 255 255 / .08); overflow: hidden; }
 
 /* ---------- section scaffold ---------- */
@@ -153,32 +155,65 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 
 /* ---------- how it works + your data ---------- */
 .how { background: linear-gradient(180deg, var(--bg), #0d1f3a); }
-.how__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
-.how__setup h2 { margin-bottom: 36px; }
-.steps { display: grid; gap: 26px; counter-reset: step; }
-.steps li { counter-increment: step; display: grid; grid-template-columns: 52px 1fr; column-gap: 18px; }
-.steps li::before { content: counter(step); grid-row: span 2; font: 700 44px/1 var(--display); letter-spacing: -0.04em; color: var(--carolina); }
-.steps p { margin-top: 6px; color: var(--muted); }
-.notes { display: grid; gap: 12px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
-.notes li, .facts li { color: var(--muted); max-width: 62ch; }
-.steps p { max-width: 62ch; }
-.notes strong, .facts strong { color: #fff; font-weight: 600; }
-.how__data { display: grid; gap: 26px; }
+.how h2 { margin-bottom: 40px; }
+/* small, real-looking previews of what each step looks like on your phone */
+.mini { --screen: #000; --me: #0870e0; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
+        font-family: var(--sys); color: #fff; background: var(--screen); border: 1px solid rgb(255 255 255 / .09); border-radius: 22px; padding: 16px; overflow: hidden; }
+.mini .msg { max-width: 88%; }
+.mini.mini--thread { display: flex; flex-direction: column; gap: 3px; padding: 14px 18px 16px; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: step; }
+.step { counter-increment: step; display: flex; flex-direction: column; gap: 8px; padding: 26px 24px 24px; border-radius: var(--r-xl);
+        background: rgb(255 255 255 / .04); border: 1px solid var(--line); }
+.step::before { content: counter(step); font: 700 44px/1 var(--display); letter-spacing: -0.04em; color: var(--carolina); margin-bottom: 6px; }
+.step h3 { font: 700 24px/1.15 var(--display); letter-spacing: -0.02em; }
+.step > p { color: var(--muted); font-size: 16px; line-height: 1.5; }
+.step > p { margin-bottom: 18px; }
+.step .mini { margin-top: 0; }
+/* each step shows the real frank page for it: light paper, the wordmark, one question, a pill field, the Carolina button */
+.pg { --paper: #f6f9fc; --card: #fff; --field: #fff; --edge: #d5e1ec; --ink: #13294b; --wordmark: #13294b; --muted: #4a5b73; --line: #768aa3; --brand-ink: #00749f;
+      position: relative; padding: 20px 18px 16px; background: var(--paper); color: var(--ink); border: 0; font-family: var(--sans); text-align: left; }
+/* like the real pages, the screens follow the phone's light or dark setting (the bot's own dark colors) */
+@media (prefers-color-scheme: dark) {
+  .pg { --paper: #0b1a30; --card: #13294b; --field: #13294b; --edge: #24406b; --ink: #eaf2fa; --wordmark: #fff; --muted: #a9bcd3; --line: #5e7fa8; --brand-ink: #7bafd4;
+        border: 1px solid var(--edge); }
+}
+.pg__bar { position: absolute; top: 0; left: 0; height: 4px; width: 33%; background: var(--carolina); border-radius: 0 4px 4px 0; }
+.pg__bar--3 { width: 75%; }
+.pg__bar--4 { width: 100%; border-radius: 0; }
+.pg__wm { text-align: center; font: 800 22px/1 var(--display); letter-spacing: -0.04em; color: var(--wordmark); }
+.pg__wm i { font-style: normal; color: var(--brand-ink); }
+.pg__q { margin-top: 18px; font: 800 22px/1.08 var(--display); letter-spacing: -0.02em; }
+.pg__sub { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.pg__pill { margin-top: 14px; padding: 11px 18px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--field); font-size: 15px; }
+.pg__btn { margin-top: 14px; padding: 12px; border-radius: 999px; background: var(--carolina); color: #13294b; text-align: center; font-weight: 600; font-size: 15px; }
+.pg--done { text-align: center; }
+.pg__icon { display: block; width: 64px; height: 64px; margin: 18px auto 0; border-radius: 15px; box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--brand-ink); }
+.pg--done .pg__q { margin-top: 14px; }
+.pg__hints { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.pg__hints li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--card); border: 1px solid var(--edge); border-radius: 12px; font-weight: 600; font-size: 13px; }
+.pg__hints b { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--carolina); color: #13294b; font-size: 12px; }
+
+/* what frank can and can't touch, as the switches you'd expect */
+.how__more { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: start; margin-top: 56px; }
 .can { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.can__col { background: rgb(255 255 255 / .04); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; }
-.can__col h3 { font: 700 24px/1.1 var(--display); letter-spacing: -0.02em; margin-bottom: 16px; }
-.can__col ul { display: grid; gap: 12px; }
-.can__col li { position: relative; padding-left: 30px; line-height: 1.45; color: #dbe6f2; }
-.can__col li::before { content: ""; position: absolute; left: 0; top: 3px; width: 19px; height: 19px; border-radius: 50%;
-  background: var(--carolina) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.6 2.6L13 6.4' fill='none' stroke='%2313294b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 19px no-repeat; }
-.can__col--no li::before { background: rgb(255 138 122 / .16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M6 6l6 6M12 6l-6 6' fill='none' stroke='%23ff8a7a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 19px no-repeat; }
-.facts { display: grid; gap: 14px; }
+.can__col { background: rgb(255 255 255 / .04); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 24px; }
+.can__col h3 { font: 700 24px/1.1 var(--display); letter-spacing: -0.02em; margin-bottom: 14px; }
+.can__col ul { display: grid; }
+.can__col li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); line-height: 1.4; color: #dbe6f2; font-size: 15.5px; }
+.can__col li:first-child { border-top: 0; padding-top: 2px; }
+.sw { flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; background: rgb(255 255 255 / .16); }
+.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgb(0 0 0 / .25); }
+.sw--on { background: var(--carolina); }
+.sw--on::after { left: 20px; }
+.facts { display: grid; gap: 16px; }
+.facts li { color: var(--muted); max-width: 62ch; }
+.facts strong { color: #fff; font-weight: 600; }
 
 /* ---------- waitlist: the brand's big Carolina Blue block, navy text ---------- */
 .join { background: var(--carolina); color: var(--navy); }
 .join__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .join h2 { color: var(--navy); font-size: clamp(40px, 5.4vw, 76px); }
-.join__head p { margin-top: 16px; font-size: 19px; color: var(--navy); max-width: 34ch; }
+.join__head > p { margin-top: 16px; font-size: 19px; color: var(--navy); max-width: 34ch; }
 .join :focus-visible { outline-color: var(--navy); }
 .join ::selection { background: var(--navy); color: #fff; }
 .wl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
@@ -267,7 +302,8 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
   .legal tbody tr:last-child { border-bottom: 0; }
   .legal td { padding: 2px 0; border: 0; }
   .legal td + td::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 500; }
-  .how__grid, .join__grid { grid-template-columns: minmax(0, 1fr); }
+  .how__more, .join__grid, .steps { grid-template-columns: minmax(0, 1fr); }
+  .step .mini { max-width: 400px; }
   /* phone: hero, then the thread once, then each chapter with its own day of the thread inline */
   .day__grid { grid-template-columns: minmax(0, 1fr); }
   .day__chapters { display: contents; }
