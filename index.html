@@ -66,12 +66,16 @@
       <div class="day__stage">
         <figure class="phone" aria-label="Your iMessage thread with frank over one week">
           <div class="phone__screen">
-            <div class="phone__status" aria-hidden="true"><span class="phone__clock">7:00</span><span class="phone__bars"><i></i><i></i><i></i><i></i></span></div>
-            <p class="phone__who" aria-hidden="true"><img class="avatar" src="favicon.svg" alt="" width="38" height="38">Frank</p>
+            <div class="phone__status" aria-hidden="true"><span class="phone__clock">7:00</span><span class="phone__icons"><svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .2 10.6 10.6 0 0 0 .7 3.2L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.9c1.3 0 2.5.5 3.4 1.3l1.4-1.4A6.8 6.8 0 0 0 8 4.1a6.8 6.8 0 0 0-4.8 1.9l1.4 1.4c.9-.8 2.1-1.3 3.4-1.3zM8 10.6l2-2a2.9 2.9 0 0 0-4 0z"/></svg><svg viewBox="0 0 27 13" width="25" height="12"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" opacity=".45"/></svg></span></div>
+            <div class="phone__nav" aria-hidden="true">
+              <span class="phone__back"><svg viewBox="0 0 10 17" width="9" height="16"><path d="M8.5 1.5 2 8.5l6.5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>3</b></span>
+              <span class="phone__who"><img class="avatar" src="favicon.svg" alt="" width="54" height="54"><span class="phone__name">Frank<svg viewBox="0 0 6 10" width="5" height="9"><path d="m1 1 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+              <span class="phone__video"><svg viewBox="0 0 22 14" width="20" height="13"><rect x="1" y="1" width="14" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 5.5 5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            </div>
             <div class="phone__msgs">
               <div class="phone__track">
               <div class="grp" data-g="0">
-                <p class="stamp">Mon, Oct 19 at 7:00 AM</p>
+                <p class="stamp"><b>Mon, Oct 19</b> 7:00 AM</p>
                 <p class="msg msg--frank">morning. Monday, Oct 19
 Classes: <b>9:05am</b> DATA 101 (Phillips 215)
 Due in the next 48h:
@@ -80,25 +84,26 @@ Due in the next 48h:
                 <p class="msg msg--frank">done. your brief comes at <b>8:00am</b> from tomorrow.</p>
               </div>
               <div class="grp" data-g="1">
-                <p class="stamp">Mon, Oct 19 at 2:00 PM</p>
+                <p class="stamp"><b>Mon, Oct 19</b> 2:00 PM</p>
                 <p class="msg msg--frank">Due in 3h (Mon <b class="due">5:00 PM</b>): Reading response 6 [ENGL 150]</p>
               </div>
               <div class="grp" data-g="2">
-                <p class="stamp">Mon, Oct 19 at 6:45 PM</p>
+                <p class="stamp"><b>Mon, Oct 19</b> 6:45 PM</p>
                 <p class="msg msg--frank">Missing:
 - <b class="miss">ENGL 150: Reading response 6</b> (was due <b>5:00pm</b>)</p>
                 <p class="msg msg--me">omg submitting rn</p>
               </div>
               <div class="grp" data-g="3">
-                <p class="stamp">Mon, Oct 19 at 9:12 PM</p>
+                <p class="stamp"><b>Mon, Oct 19</b> 9:12 PM</p>
                 <p class="msg msg--me">am i cooked in econ</p>
                 <p class="msg msg--frank">not cooked. you're at <b>87.4%</b> in ECON 210 and the final's <b>25%</b> of your grade, so an <b>86</b> keeps your B+.</p>
                 <p class="msg msg--me">what about an A-</p>
                 <p class="msg msg--frank">you'd need a <b>98</b> on the final.</p>
                 <p class="msg msg--me">86 it is</p>
+                <p class="receipt">Read 9:13 PM</p>
               </div>
               <div class="grp" data-g="4">
-                <p class="stamp">Sun, Oct 25 at 6:00 PM</p>
+                <p class="stamp"><b>Sun, Oct 25</b> 6:00 PM</p>
                 <p class="msg msg--frank">this week:
 - <b class="due">Tue 11:59pm</b> ECON 210: Problem Set 5
 - <b class="due">Thu 11:59pm</b> DATA 101: Lab 6
@@ -107,7 +112,7 @@ ECON 210 is up to <b>87.4%</b>.</p>
               </div>
               </div>
             </div>
-            <p class="phone__input" aria-hidden="true">iMessage</p>
+            <div class="phone__input" aria-hidden="true"><span class="phone__plus"><svg viewBox="0 0 14 14" width="13" height="13"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="phone__field">iMessage<svg viewBox="0 0 16 14" width="15" height="13"><path d="M2 5v4M5 2.5v9M8 4v6M11 1.5v11M14 5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
           </div>
         </figure>
       </div>

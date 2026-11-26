@@ -80,37 +80,53 @@ h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.
 .chapter--hero .btn { justify-self: start; }
 .chapter__when { font: 500 14px/1 var(--mono); color: #dbe6f2; letter-spacing: .02em; }
 .chapter h2 { font-size: clamp(36px, 4.4vw, 64px); }
-.chapter p:not(.chapter__when):not(.chapter__lead) { font-size: clamp(17px, 1.4vw, 20px); color: #dbe6f2; max-width: 44ch; }
+.chapter > p:not(.chapter__when):not(.chapter__lead) { font-size: clamp(17px, 1.4vw, 20px); color: #dbe6f2; max-width: 44ch; }
 
 /* the phone stays pinned in the middle of the screen while the chapters scroll past */
 .day__stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; padding-top: 40px; }
-/* the phone: your iMessage thread with frank, filling up over the week */
-.phone { width: min(clamp(300px, 24vw, 350px), calc((100svh - 110px) * 9 / 19.5)); aspect-ratio: 9 / 19.5; border-radius: 50px; padding: 10px; background: linear-gradient(160deg, #3a4558, #11161f);
-         box-shadow: 0 40px 80px -20px rgb(0 0 0 / .65), inset 0 0 0 1px rgb(255 255 255 / .08); }
-.phone__screen { position: relative; height: 100%; border-radius: 40px; overflow: hidden; display: flex; flex-direction: column; background: #0a1628; }
-.phone__screen::before { content: ""; position: absolute; top: 11px; left: 50%; width: 92px; height: 26px; margin-left: -46px; border-radius: 20px; background: #000; z-index: 2; }
-.phone__status { display: flex; justify-content: space-between; align-items: center; padding: 16px 28px 0 30px; height: 44px; font: 600 14px/1 var(--sans); color: #fff; font-variant-numeric: tabular-nums; }
-.phone__bars { display: flex; align-items: flex-end; gap: 2px; height: 11px; }
-.phone__bars i { width: 3px; background: #fff; border-radius: 1px; }
-.phone__bars i:nth-child(1) { height: 4px; } .phone__bars i:nth-child(2) { height: 6px; } .phone__bars i:nth-child(3) { height: 8px; } .phone__bars i:nth-child(4) { height: 11px; }
-.phone__who { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 0 10px; font: 500 12px/1 var(--sans); color: rgb(255 255 255 / .85);
-              background: rgb(20 34 56 / .9); border-bottom: 1px solid rgb(255 255 255 / .07); }
-/* frank's real contact photo: the same f. mark as the favicon */
-.avatar { width: 38px; height: 38px; border-radius: 50%; display: block; }
+/* the phone: your iMessage thread with frank, drawn like the real Messages app */
+.phone { --screen: #000; --me: #0a84ff; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
+         width: min(clamp(300px, 24vw, 350px), calc((100svh - 110px) * 9 / 19.5)); aspect-ratio: 9 / 19.5; border-radius: 52px; padding: 9px;
+         background: linear-gradient(150deg, #3b4352, #161a21 45%, #2a303b); box-shadow: 0 40px 90px -20px rgb(0 0 0 / .7), inset 0 0 0 1.5px rgb(255 255 255 / .1); }
+.phone__screen { position: relative; height: 100%; border-radius: 44px; overflow: hidden; display: flex; flex-direction: column; background: var(--screen); font-family: var(--sys); color: #fff; }
+.phone__screen::before { content: ""; position: absolute; top: 11px; left: 50%; width: 96px; height: 28px; margin-left: -48px; border-radius: 20px; background: #000; z-index: 3; box-shadow: inset 0 0 0 1px #111; }
+.phone__status { display: flex; justify-content: space-between; align-items: center; padding: 17px 26px 0 34px; height: 46px; font: 600 15px/1 var(--sys); font-variant-numeric: tabular-nums; }
+.phone__icons { display: flex; align-items: center; gap: 5px; }
+.phone__icons svg { fill: #fff; color: #fff; }
+.phone__nav { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding: 6px 12px 8px; }
+.phone__back, .phone__video { display: inline-flex; align-items: center; justify-content: center; height: 36px; border-radius: 18px; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .08); margin-top: 8px; }
+.phone__back { justify-self: start; gap: 6px; padding: 0 6px 0 12px; }
+.phone__back b { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #fff; color: #000; font: 700 12px/20px var(--sys); text-align: center; }
+.phone__video { justify-self: end; width: 36px; }
+.phone__who { display: flex; flex-direction: column; align-items: center; }
+.avatar { width: 54px; height: 54px; border-radius: 50%; display: block; }
+.phone__name { display: inline-flex; align-items: center; gap: 4px; margin-top: -6px; padding: 4px 9px 4px 11px; border-radius: 14px; background: rgb(40 40 44 / .92);
+               border: 1px solid rgb(255 255 255 / .1); font: 600 12px/1 var(--sys); color: #fff; position: relative; }
+.phone__name svg { color: rgb(255 255 255 / .55); }
 /* the thread starts at the top like a real one; once it fills, earlier days slide up out of view */
-.phone__msgs { position: relative; flex: 1; min-height: 0; overflow: hidden; padding: 0 10px; }
+.phone__msgs { position: relative; flex: 1; min-height: 0; overflow: hidden; padding: 0 14px; }
 .phone__track { transition: transform .8s var(--ease); }
-.phone__input { margin: 0 10px 14px; padding: 7px 14px; border: 1px solid rgb(255 255 255 / .16); border-radius: 18px; font: 400 13px/1.2 var(--sans); color: rgb(255 255 255 / .62); }
-.grp { display: flex; flex-direction: column; gap: 4px; }
-.stamp { align-self: center; margin: 14px 0 6px; font: 500 11px/1 var(--sans); color: rgb(255 255 255 / .55); }
+.phone__input { display: flex; align-items: center; gap: 8px; padding: 6px 10px 16px; }
+.phone__plus { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .08); }
+.phone__field { flex: 1; display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 12px 0 14px; border-radius: 17px;
+                border: 1px solid rgb(255 255 255 / .14); font: 400 14px/1 var(--sys); color: rgb(255 255 255 / .6); }
+.phone__field svg { color: rgb(255 255 255 / .55); }
+.grp { display: flex; flex-direction: column; gap: 3px; }
+.stamp { align-self: center; margin: 14px 0 6px; font: 400 11px/1 var(--sys); color: rgb(235 235 245 / .6); }
 .stamp b { font-weight: 600; }
-.msg { max-width: 80%; padding: 7px 12px; border-radius: 18px; font: 400 13px/1.36 var(--sans); white-space: pre-line; overflow-wrap: break-word; }
-.msg b { font-weight: 600; }
-.msg .due { color: #ffd2a1; }
-.msg .miss { color: #ffb4a8; }
-.msg--me { align-self: flex-end; background: var(--carolina); color: var(--navy); border-bottom-right-radius: 6px; }
-.msg--frank { align-self: flex-start; background: #233651; color: #fff; border-bottom-left-radius: 6px; }
-.msg--me + .msg--frank, .msg--frank + .msg--me { margin-top: 4px; }
+.msg { position: relative; max-width: 78%; padding: 7px 12px 8px; border-radius: 18px; font: 400 13.5px/1.3 var(--sys); white-space: pre-line; overflow-wrap: break-word; color: #fff; }
+.msg b { font-weight: inherit; color: inherit; }
+.msg--me { align-self: flex-end; background: var(--me); }
+.msg--frank { align-self: flex-start; background: var(--them); }
+.msg--me + .msg--frank, .msg--frank + .msg--me { margin-top: 6px; }
+/* the little tail on the last bubble of a run, as in Messages */
+.msg--me:not(:has(+ .msg--me))::before, .msg--frank:not(:has(+ .msg--frank))::before { content: ""; position: absolute; bottom: 0; width: 20px; height: 18px; }
+.msg--me:not(:has(+ .msg--me))::after, .msg--frank:not(:has(+ .msg--frank))::after { content: ""; position: absolute; bottom: 0; width: 26px; height: 18px; background: var(--screen); }
+.msg--me:not(:has(+ .msg--me))::before { right: -7px; background: var(--me); border-bottom-left-radius: 16px 14px; }
+.msg--me:not(:has(+ .msg--me))::after { right: -26px; border-bottom-left-radius: 10px; }
+.msg--frank:not(:has(+ .msg--frank))::before { left: -7px; background: var(--them); border-bottom-right-radius: 16px 14px; }
+.msg--frank:not(:has(+ .msg--frank))::after { left: -26px; border-bottom-right-radius: 10px; }
+.receipt { align-self: flex-end; margin: 2px 2px 0; font: 600 11px/1.2 var(--sys); color: rgb(235 235 245 / .6); }
 /* with the script, a day's messages arrive once its chapter is reached, one after another */
 .js .day__stage .grp:not(.is-on) { visibility: hidden; }
 .js .day__stage .grp.is-new > * { animation: arrive .5s var(--ease) both; }
@@ -118,9 +134,11 @@ h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.
 .js .day__stage .grp.is-new > :nth-child(4) { animation-delay: 1.8s; }
 .js .day__stage .grp.is-new > :nth-child(5) { animation-delay: 2.6s; }
 .js .day__stage .grp.is-new > :nth-child(6) { animation-delay: 3.4s; }
+.js .day__stage .grp.is-new > :nth-child(7) { animation-delay: 3.8s; }
 @keyframes arrive { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 /* on phones each chapter carries its own day of the thread; on wide screens the phone does */
-.chapter .grp { display: none; margin-top: 8px; max-width: 380px; padding: 4px 12px 14px; border-radius: 22px; background: rgb(10 22 40 / .82); }
+.chapter .grp { --screen: #000; --me: #0a84ff; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
+                display: none; margin-top: 8px; max-width: 380px; padding: 4px 16px 14px; border-radius: 24px; background: var(--screen); border: 1px solid rgb(255 255 255 / .08); overflow: hidden; }
 
 /* ---------- section scaffold ---------- */
 section { padding-block: clamp(80px, 10vw, 140px); }
@@ -236,7 +254,7 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
   .day__chapters { display: contents; }
   .chapter--hero { order: 0; min-height: 0; padding-block: 92px 8px; }
   /* on phones: a real-proportioned phone, cropped below Monday morning's messages and faded out, so there's no empty screen to scroll past */
-  .day__stage { order: 1; position: static; height: 500px; overflow: hidden; place-items: start center; padding: 28px 0 0; margin-bottom: -40px;
+  .day__stage { order: 1; position: static; height: 540px; overflow: hidden; place-items: start center; padding: 28px 0 0; margin-bottom: -40px;
                 -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
   .chapter:not(.chapter--hero) { order: 2; min-height: 0; padding-block: 56px; align-content: start; }
   .phone { width: min(300px, 80vw); }
