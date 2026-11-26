@@ -63,9 +63,9 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 .day__sky__in { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 .sky { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s var(--ease); }
 .sky--0 { background: radial-gradient(120% 70% at 70% 110%, #f2b48a 0%, #b98aa0 22%, #45628f 48%, #0f2341 78%); }        /* Monday dawn */
-.sky--1 { background: radial-gradient(120% 70% at 70% 110%, #e0794b 0%, #8a4f6b 26%, #2a3a66 52%, #0c1c36 80%); }        /* Monday dusk */
-.sky--2 { background: radial-gradient(100% 60% at 75% 100%, #1f4a7d 0%, #10284a 45%, #08152a 80%); }                       /* Monday night */
-.sky--3 { background: radial-gradient(90% 55% at 75% 100%, #183d66 0%, #0a1b33 50%, #050d1b 85%); }                        /* Thursday, late */
+.sky--1 { background: radial-gradient(120% 70% at 70% 110%, #8fc0e0 0%, #5a88b8 26%, #2b4a7a 54%, #0f2341 82%); }        /* Monday afternoon */
+.sky--2 { background: radial-gradient(120% 70% at 70% 110%, #e0794b 0%, #8a4f6b 26%, #2a3a66 52%, #0c1c36 80%); }        /* Monday dusk */
+.sky--3 { background: radial-gradient(100% 60% at 75% 100%, #1f4a7d 0%, #10284a 45%, #08152a 80%); }                       /* Monday night */
 .sky--4 { background: radial-gradient(120% 70% at 70% 110%, #f3c27a 0%, #c9876f 24%, #4a5d8c 52%, #102443 82%); }        /* Sunday golden hour */
 .day[data-c="0"] .sky--0, .day[data-c="1"] .sky--1, .day[data-c="2"] .sky--2, .day[data-c="3"] .sky--3, .day[data-c="4"] .sky--4 { opacity: 1; }
 .day:not([data-c]) .sky--0 { opacity: 1; }
