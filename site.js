@@ -88,9 +88,22 @@
       const where = document.getElementById('wl-heard-other');
       form.querySelectorAll('input[name="heard"]').forEach((r) => r.addEventListener('change', () => {
         if (!where) return;
-        if (r.value === 'Other') where.focus({ preventScroll: true });
+        if (r.value === 'Other' && r.checked) where.focus({ preventScroll: true });
         else where.value = '';
       }));
+      // tapping a chosen answer again unchooses it (radios can't do that on their own)
+      form.querySelectorAll('.chip').forEach((chip) => {
+        const r = chip.querySelector('input[type="radio"]');
+        if (!r) return;
+        let was = false;
+        chip.addEventListener('pointerdown', () => { was = r.checked; });
+        chip.addEventListener('keydown', (e) => { if (e.key === ' ') was = r.checked; });
+        chip.addEventListener('click', (e) => {
+          if (e.target !== r || !was) return;
+          r.checked = false; was = false;
+          r.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      });
       const button = form.querySelector('button[type="submit"]');
       const label = button.textContent;
       const fail = (html) => { errorBox.innerHTML = html; errorBox.hidden = false; };
