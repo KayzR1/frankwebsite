@@ -138,10 +138,17 @@ Grade changes this week:
 
   <section class="ask" aria-labelledby="ask-h">
     <h2 id="ask-h" class="wrap">Just ask.</h2>
+    <p class="ask__hint">Tap a question to see Frank's answer.</p>
     <div class="ask__rows">
       <ul class="ask__row ask__row--0"><li>am i cooked in econ</li><li>what's due tmrw</li><li>what do i need on the final for a B</li><li>did my lab get graded</li><li>what's my gpa</li><li>any new announcements</li><li aria-hidden="true">am i cooked in econ</li><li aria-hidden="true">what's due tmrw</li><li aria-hidden="true">what do i need on the final for a B</li><li aria-hidden="true">did my lab get graded</li><li aria-hidden="true">what's my gpa</li><li aria-hidden="true">any new announcements</li></ul>
       <ul class="ask__row ask__row--1"><li>where's DATA 101</li><li>what am i missing</li><li>can i still get an A in HIST 128</li><li>what if i get an 80 on the midterm</li><li>when's my next class</li><li>what's due this week</li><li aria-hidden="true">where's DATA 101</li><li aria-hidden="true">what am i missing</li><li aria-hidden="true">can i still get an A in HIST 128</li><li aria-hidden="true">what if i get an 80 on the midterm</li><li aria-hidden="true">when's my next class</li><li aria-hidden="true">what's due this week</li></ul>
       <ul class="ask__row ask__row--2"><li>remind me at 9 to start the essay</li><li>what's my grade in STOR 155</li><li>how much is the final worth</li><li>/brief 6:30</li><li>/quiet</li><li>any new grades</li><li aria-hidden="true">remind me at 9 to start the essay</li><li aria-hidden="true">what's my grade in STOR 155</li><li aria-hidden="true">how much is the final worth</li><li aria-hidden="true">/brief 6:30</li><li aria-hidden="true">/quiet</li><li aria-hidden="true">any new grades</li></ul>
+    </div>
+    <div class="ask__answer" aria-live="polite" hidden>
+      <div class="mini mini--thread">
+        <p class="msg msg--me" id="ask-q"></p>
+        <p class="msg msg--frank" id="ask-a"></p>
+      </div>
     </div>
   </section>
 
@@ -212,13 +219,48 @@ Grade changes this week:
     </div>
   </section>
 
+  <section class="faq" aria-labelledby="faq-h">
+    <div class="wrap faq__grid">
+      <h2 id="faq-h">Questions.</h2>
+      <div class="faq__list">
+        <details>
+          <summary>Is it allowed? Does it break the Honor Code?</summary>
+          <p>Frank only reads your courses, grades and due dates and texts you about them. It can't write, solve or submit anything, so it's like checking Canvas yourself, just in your texts.</p>
+        </details>
+        <details>
+          <summary>I have an Android.</summary>
+          <p>Frank runs on iMessage, so it's iPhone-only for now.</p>
+        </details>
+        <details>
+          <summary>What happens after the free week?</summary>
+          <p>Everyone gets the first week free. Pricing comes with the launch in January, and you're never charged without agreeing first.</p>
+        </details>
+        <details>
+          <summary>Can Frank see my password?</summary>
+          <p>No. You connect with a Canvas access token you make yourself, not your login. It's read-only, stored encrypted, and you can delete it in Canvas any time.</p>
+        </details>
+        <details>
+          <summary>How do I make it stop?</summary>
+          <p>Text <code>/quiet</code> to turn off the nudges, <code>/pause</code> to stop everything, or <code>/delete</code> to erase your account.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section class="join" id="waitlist" aria-labelledby="join-h">
     <div class="wrap join__grid">
       <div class="join__head">
         <h2 id="join-h">Get on the waitlist.</h2>
         <p>We'll email you when Frank launches in January.</p>
       </div>
-      <p class="wl__done" id="wl-done" role="status" tabindex="-1" hidden>You're on the list.</p>
+      <div class="wl__done" id="wl-done" role="status" tabindex="-1" hidden>
+        <p class="wl__done-h">You're on the list.</p>
+        <p class="wl__done-sub">Your friends will want this too. Send them the link.</p>
+        <div class="wl__share">
+          <a class="btn wl__share-text" href="sms:?&body=found%20this%20thing%20that%20texts%20you%20your%20grades%20and%20deadlines%20for%20unc.%20join%20the%20waitlist%3A%20https%3A//justtextfrank.com/%3Fsrc%3Dfriend">Text a friend</a>
+          <button class="btn wl__share-copy" type="button" data-copy="https://justtextfrank.com/?src=friend">Copy link</button>
+        </div>
+      </div>
       <form class="wl" id="wl" action="https://formspree.io/f/mkjrekrn" method="POST">
         <input type="hidden" name="source" value="web">
         <input type="hidden" name="_subject" value="New Frank waitlist signup">

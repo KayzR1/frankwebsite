@@ -132,6 +132,57 @@
       mark(toc[0].getAttribute('href').slice(1));
     }
 
+    // ---- Just ask: tap a question to see how Frank would answer (example data, in the bot's own formats) ----
+    const ANSWERS = {
+      "am i cooked in econ": "not cooked. you're at 87.4% in ECON 210 and the final's 25% of your grade, so an 86 keeps your B+.",
+      "what's due tmrw": "Due tomorrow:\nTue 11:59 PM - ECON 210: Problem Set 4",
+      "what do i need on the final for a B": "a 70 on the final keeps a B in ECON 210.",
+      "did my lab get graded": "yep. DATA 101 Lab 5 graded: 18/20 (course: A 95.2%)",
+      "what's my gpa": "3.62 this semester if your grades hold.",
+      "any new announcements": "1 new in HIST 128: office hours move to Thu 2-3 PM this week.",
+      "where's DATA 101": "DATA 101 meets MWF 9:05-9:55 AM in Phillips 215.",
+      "what am i missing": "Missing:\n- ENGL 150: Reading response 6 (was due Oct 19)",
+      "can i still get an A in HIST 128": "yes, but it's tight. you'd need a 96 on the final.",
+      "what if i get an 80 on the midterm": "then STOR 155 lands at 83.9%, still a B.",
+      "when's my next class": "DATA 101 at 9:05 AM tomorrow, Phillips 215.",
+      "what's due this week": "Due:\nTue 11:59 PM - ECON 210: Problem Set 5\nThu 11:59 PM - DATA 101: Lab 6\nFri 10:10 AM - STOR 155: Quiz 4",
+      "remind me at 9 to start the essay": "got it. I'll text you at 9:00 PM: start the essay.",
+      "what's my grade in STOR 155": "STOR 155: 85.1% (B)",
+      "how much is the final worth": "the ECON 210 final is 25% of your grade.",
+      "/brief 6:30": "Morning brief set to 6:30 AM.",
+      "/quiet": "Notifications off. I'll still answer when you text me.",
+      "any new grades": "DATA 101 Lab 5 graded: 18/20 (course: A 95.2%)",
+    };
+    const wall = document.querySelector('.ask__rows');
+    const panel = document.querySelector('.ask__answer');
+    if (wall && panel) {
+      wall.querySelectorAll('li').forEach((li) => {
+        if (!ANSWERS[li.textContent]) return;
+        li.tabIndex = li.hasAttribute('aria-hidden') ? -1 : 0;
+        li.setAttribute('role', 'button');
+      });
+      const ask = (li) => {
+        const q = li.textContent, a = ANSWERS[q];
+        if (!a) return;
+        document.getElementById('ask-q').textContent = q;
+        document.getElementById('ask-a').textContent = a;
+        panel.hidden = false;
+        panel.classList.remove('is-new'); void panel.offsetWidth; panel.classList.add('is-new');
+        wall.querySelectorAll('li.is-asked').forEach((x) => x.classList.remove('is-asked'));
+        wall.querySelectorAll('li').forEach((x) => { if (x.textContent === q) x.classList.add('is-asked'); });
+      };
+      wall.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) ask(li); });
+      wall.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('li')) { e.preventDefault(); ask(e.target); } });
+    }
+
+    // ---- after joining: copy the share link ----
+    const copyBtn = document.querySelector('.wl__share-copy');
+    if (copyBtn) copyBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(copyBtn.dataset.copy); copyBtn.textContent = 'Copied'; }
+      catch { copyBtn.textContent = copyBtn.dataset.copy.replace('https://', ''); }
+      setTimeout(() => { copyBtn.textContent = 'Copy link'; }, 2400);
+    });
+
     // ---- one gentle reveal for the sections after the week ----
     if (!reduce) {
       const els = document.querySelectorAll('.steps, .how__more, .join__grid');
