@@ -161,9 +161,14 @@
         li.tabIndex = li.hasAttribute('aria-hidden') ? -1 : 0;
         li.setAttribute('role', 'button');
       });
+      const clear = () => {
+        panel.hidden = true;
+        wall.querySelectorAll('li.is-asked').forEach((x) => x.classList.remove('is-asked'));
+      };
       const ask = (li) => {
         const q = li.textContent, a = ANSWERS[q];
         if (!a) return;
+        if (li.classList.contains('is-asked')) return clear(); // tapping the same question again closes it
         document.getElementById('ask-q').textContent = q;
         document.getElementById('ask-a').textContent = a;
         panel.hidden = false;
@@ -173,6 +178,9 @@
       };
       wall.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) ask(li); });
       wall.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('li')) { e.preventDefault(); ask(e.target); } });
+      // a tap anywhere else, or Escape, closes the answer too
+      document.addEventListener('click', (e) => { if (!panel.hidden && !e.target.closest('.ask__rows, .ask__answer')) clear(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) clear(); });
     }
 
     // ---- after joining: copy the share link ----
