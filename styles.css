@@ -309,6 +309,10 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .wl__chips:has(input[value="Other"]:checked) .wl__other { display: block; }
 .wl .wl__other input { height: 50px; max-width: 420px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.join__head > .join__deal { margin-top: 18px; max-width: none; font: 700 clamp(22px, 2.2vw, 28px)/1.2 var(--display); letter-spacing: -0.02em; color: #fff; }
+.join__head > .join__deal + p { margin-top: 10px; }
+.deal__all { margin-top: 18px; text-align: center; font: 600 14px/1 var(--sans); color: #dbe6f2; }
+.deal__all + .deal__plans { margin-top: 20px; }
 .deal { --screen: #000; --me: #0870e0; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
   padding: clamp(22px, 2.6vw, 32px); border-radius: 32px; background: rgb(6 14 28 / .72); border: 1px solid rgb(255 255 255 / .1);
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 50px 100px -40px rgb(0 0 0 / .8); }
