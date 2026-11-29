@@ -204,6 +204,22 @@
       setTimeout(() => { copyBtn.textContent = 'Copy link'; }, 2400);
     });
 
+    // ---- launch page, phones: the sticky button shows once the hero's button has scrolled away, and hides at the plans ----
+    const stick = document.querySelector('.stick');
+    const heroBtn = document.querySelector('.chapter--hero .btn');
+    const plans = document.getElementById('start');
+    if (stick && heroBtn && plans) {
+      let heroGone = false, atPlans = false;
+      const set = () => {
+        const on = heroGone && !atPlans;
+        document.documentElement.classList.toggle('show-stick', on);
+        stick.setAttribute('aria-hidden', on ? 'false' : 'true');
+        stick.querySelector('a').tabIndex = on ? 0 : -1;
+      };
+      new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; set(); }).observe(heroBtn);
+      new IntersectionObserver(([e]) => { atPlans = e.isIntersecting; set(); }, { threshold: 0.15 }).observe(plans);
+    }
+
     // ---- one gentle reveal for the sections after the week ----
     if (!reduce) {
       const els = document.querySelectorAll('.steps, .how__more, .join__grid');
