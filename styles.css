@@ -309,6 +309,19 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .wl__chips:has(input[value="Other"]:checked) .wl__other { display: block; }
 .wl .wl__other input { height: 50px; max-width: 420px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.price { background: #f6f9fc; color: var(--navy); border-radius: 28px; padding: clamp(24px, 3vw, 36px); box-shadow: 0 40px 80px -30px rgb(0 0 0 / .55); }
+.price__plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.plan { position: relative; padding: 20px; border-radius: 20px; border: 1.5px solid #d5e1ec; background: #fff; }
+.plan--best { border-color: var(--navy); }
+.plan__tag { position: absolute; top: -11px; left: 18px; padding: 4px 10px; border-radius: 999px; background: var(--navy); color: #fff; font: 600 12px/1 var(--sans); }
+.plan__name { font: 600 15px/1 var(--sans); color: #4a5b73; }
+.plan__amt { margin-top: 10px; font: 800 clamp(30px, 3vw, 38px)/1 var(--display); letter-spacing: -0.03em; }
+.plan__amt span { margin-left: 4px; font: 500 15px/1 var(--sans); letter-spacing: 0; color: #4a5b73; }
+.plan__note { margin-top: 8px; font-size: 14px; line-height: 1.4; color: #4a5b73; }
+.price__incl { display: grid; gap: 8px; margin: 22px 0 0; padding-left: 1.2em; list-style: disc; font-size: 16px; }
+.price__incl li::marker { color: #00749f; }
+.price__go { margin-top: 24px; width: 100%; background: var(--navy); color: #fff; }
+.price__fine { margin-top: 12px; text-align: center; font-size: 14px; color: #4a5b73; }
 .wl__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* ---------- footer ---------- */
@@ -364,6 +377,7 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 
 /* ---------- tablet and phone ---------- */
 @media (max-width: 860px) {
+  .price__plans { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .vs { grid-template-columns: minmax(0, 1fr); }
   .faq__grid { grid-template-columns: minmax(0, 1fr); }
   .day__index { display: none; }

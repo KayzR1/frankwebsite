@@ -70,7 +70,7 @@
       setTimeout(() => first && first.focus({ preventScroll: true }), 450);
     }));
     // hide the header's Join button while the form itself is on screen
-    const wl = document.getElementById('waitlist');
+    const wl = document.getElementById('waitlist') || document.getElementById('start');
     if (wl) new IntersectionObserver(([e]) => document.documentElement.classList.toggle('at-waitlist', e.isIntersecting), { threshold: 0.2 }).observe(wl);
 
     // ---- waitlist: send to Formspree in the background; without this script the form posts normally and comes back to ?joined=1 ----
