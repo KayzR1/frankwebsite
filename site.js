@@ -174,7 +174,9 @@
         li.tabIndex = li.hasAttribute('aria-hidden') ? -1 : 0;
         li.setAttribute('role', 'button');
       });
+      let typingTimer;
       const clear = () => {
+        clearTimeout(typingTimer);
         panel.hidden = true;
         wall.querySelectorAll('li.is-asked').forEach((x) => x.classList.remove('is-asked'));
       };
@@ -183,7 +185,16 @@
         if (!a) return;
         if (li.classList.contains('is-asked')) return clear(); // tapping the same question again closes it
         document.getElementById('ask-q').textContent = q;
-        document.getElementById('ask-a').textContent = a;
+        // Frank "types" for a beat (three dots) before the answer lands, like iMessage
+        const bubble = document.getElementById('ask-a');
+        clearTimeout(typingTimer);
+        const say = () => { bubble.classList.remove('typing'); bubble.textContent = a; };
+        if (reduce) say();
+        else {
+          bubble.classList.add('typing');
+          bubble.replaceChildren(...[0, 1, 2].map(() => document.createElement('i')));
+          typingTimer = setTimeout(say, 1500);
+        }
         panel.hidden = false;
         panel.classList.remove('is-new'); void panel.offsetWidth; panel.classList.add('is-new');
         wall.querySelectorAll('li.is-asked').forEach((x) => x.classList.remove('is-asked'));
