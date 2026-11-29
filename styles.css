@@ -309,6 +309,27 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .wl__chips:has(input[value="Other"]:checked) .wl__other { display: block; }
 .wl .wl__other input { height: 50px; max-width: 420px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.join__head > .join__deal { margin-top: 18px; max-width: none; font: 700 clamp(22px, 2.2vw, 28px)/1.2 var(--display); letter-spacing: -0.02em; color: #fff; }
+.join__head > .join__deal + p { margin-top: 10px; }
+.deal__all { margin-top: 18px; text-align: center; font: 600 14px/1 var(--sans); color: #dbe6f2; }
+.deal__all + .deal__plans { margin-top: 20px; }
+.deal { --screen: #000; --me: #0870e0; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
+  padding: clamp(22px, 2.6vw, 32px); border-radius: 32px; background: rgb(6 14 28 / .72); border: 1px solid rgb(255 255 255 / .1);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 50px 100px -40px rgb(0 0 0 / .8); }
+.deal__thread { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 22px; background: var(--screen); font-family: var(--sys); overflow: hidden; }
+.deal__thread .msg { font-size: 15px; max-width: 82%; }
+.deal__plans { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; margin-top: 18px; }
+.deal__plan { position: relative; display: grid; gap: 4px; padding: 20px 20px 18px; border-radius: 20px; text-decoration: none; color: #fff;
+  background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .14); transition: transform .2s var(--ease), border-color .2s; }
+.deal__plan:hover { transform: translateY(-2px); border-color: rgb(255 255 255 / .3); }
+.deal__plan--best { background: linear-gradient(160deg, rgb(123 175 212 / .28), rgb(123 175 212 / .08)); border-color: var(--carolina); }
+.deal__tag { position: absolute; top: -11px; left: 16px; padding: 4px 10px; border-radius: 999px; background: var(--carolina); color: var(--navy); font: 600 12px/1 var(--sans); }
+.deal__name { font: 600 14px/1 var(--sans); color: #dbe6f2; }
+.deal__amt { font: 800 clamp(34px, 3.4vw, 44px)/1 var(--display); letter-spacing: -0.03em; }
+.deal__per { font-size: 14px; color: #c3d3e6; }
+.deal__go { margin-top: 18px; width: 100%; background: #fff; color: var(--navy); min-height: 58px; font-size: 18px; }
+.deal__go:hover { box-shadow: 0 16px 40px -14px rgb(123 175 212 / .8); }
+.deal__fine { margin-top: 12px; text-align: center; font-size: 14px; color: #c3d3e6; }
 .wl__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* ---------- footer ---------- */
@@ -364,7 +385,9 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 
 /* ---------- tablet and phone ---------- */
 @media (max-width: 860px) {
+  .deal__plans { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .vs { grid-template-columns: minmax(0, 1fr); }
+    .vs { grid-template-columns: minmax(0, 1fr); }
   .faq__grid { grid-template-columns: minmax(0, 1fr); }
   .day__index { display: none; }
   .day__stage { grid-template-columns: minmax(0, 1fr); justify-content: center; justify-items: center; }
