@@ -78,13 +78,16 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 .chapter:last-child { min-height: 80svh; padding-bottom: 24px; }
 h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.045em; text-wrap: balance; color: #fff; text-shadow: 0 2px 30px rgb(8 18 36 / .35); }
 .chapter__lead { font: 500 clamp(18px, 1.5vw, 21px)/1.5 var(--sans); color: #e6eef7; max-width: 40ch; }
+/* the tagline sits evenly between the headline and the paragraph */
+.chapter--hero .chapter__tag { font: 600 clamp(20px, 1.8vw, 24px)/1.3 var(--sans); color: #fff; }
+.chapter--hero h1 + .chapter__tag { margin-top: -4px; } /* the headline's line box sits tight, so this evens the space you see */
 .chapter .btn { justify-self: start; }
 .chapter:last-child .btn { margin-top: 12px; }
 .chapter__when { font: 700 clamp(72px, 9vw, 140px)/.85 var(--display); letter-spacing: -0.05em; color: rgb(123 175 212 / .6); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
 .chapter__when span { display: block; margin-bottom: 14px; font: 500 14px/1 var(--mono); letter-spacing: .02em; color: #dbe6f2; }
 .chapter__when small { font-size: .38em; letter-spacing: -0.02em; margin-left: .12em; }
 .chapter h2 { font-size: clamp(36px, 4.4vw, 64px); }
-.chapter > p:not(.chapter__when):not(.chapter__lead) { font-size: clamp(17px, 1.4vw, 20px); color: #dbe6f2; max-width: 44ch; }
+.chapter > p:not(.chapter__when):not(.chapter__lead):not(.chapter__tag) { font-size: clamp(17px, 1.4vw, 20px); color: #dbe6f2; max-width: 44ch; }
 
 /* the phone stays pinned in the middle of the screen while the chapters scroll past */
 .day__stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: auto auto; align-items: center; justify-content: end; column-gap: clamp(24px, 3vw, 48px); padding-top: 40px; }
