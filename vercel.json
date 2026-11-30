@@ -14,13 +14,13 @@
       "permanent": false
     },
     {
-      "source": "/stats/:path*",
-      "destination": "https://app.justtextfrank.com/stats/:path*",
+      "source": "/stats",
+      "destination": "https://app.justtextfrank.com/stats",
       "permanent": false
     },
     {
-      "source": "/stats",
-      "destination": "https://app.justtextfrank.com/stats",
+      "source": "/stats/:path*",
+      "destination": "https://app.justtextfrank.com/stats/:path*",
       "permanent": false
     }
   ]
