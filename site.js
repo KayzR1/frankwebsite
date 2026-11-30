@@ -231,6 +231,37 @@
       new IntersectionObserver(([e]) => { atPlans = e.isIntersecting; set(); }, { threshold: 0.15 }).observe(plans);
     }
 
+    // ---- footer: the faded message bubbles drift away from the cursor and ease back when it leaves ----
+    const stage = document.querySelector('.foot__stage');
+    const foot = stage && stage.closest('.foot');
+    if (stage && foot && !reduce) {
+      const R = 280, PUSH = 80, EASE = 0.12; // how far the cursor reaches, how far a bubble moves, how quickly it follows
+      const bubbles = [...stage.querySelectorAll('.fb')].map((el) => ({ el, x: 0, y: 0, r: 0 }));
+      let px = null, py = null, raf = 0;
+      const tick = () => {
+        let moving = false;
+        for (const b of bubbles) {
+          let tx = 0, ty = 0, tr = 0;
+          if (px !== null) {
+            const box = b.el.getBoundingClientRect();
+            // where the bubble would sit without its current push
+            const cx = box.left + box.width / 2 - b.x, cy = box.top + box.height / 2 - b.y;
+            const dx = cx - px, dy = cy - py, d = Math.hypot(dx, dy) || 1;
+            const f = Math.max(0, 1 - d / R);
+            tx = (dx / d) * f * f * PUSH; ty = (dy / d) * f * f * PUSH; tr = (dx / d) * f * 10;
+          }
+          b.x += (tx - b.x) * EASE; b.y += (ty - b.y) * EASE; b.r += (tr - b.r) * EASE;
+          if (Math.abs(tx - b.x) > 0.1 || Math.abs(ty - b.y) > 0.1 || Math.abs(tr - b.r) > 0.05) moving = true;
+          b.el.style.transform = `translate(${b.x.toFixed(2)}px, ${b.y.toFixed(2)}px) rotate(${b.r.toFixed(2)}deg)`;
+        }
+        raf = moving ? requestAnimationFrame(tick) : 0;
+      };
+      const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      foot.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; kick(); }, { passive: true });
+      foot.addEventListener('pointerleave', () => { px = py = null; kick(); });
+      addEventListener('scroll', () => { if (px !== null) kick(); }, { passive: true }); // the page moving under a still cursor counts too
+    }
+
     // ---- one gentle reveal for the sections after the week ----
     if (!reduce) {
       const els = document.querySelectorAll('.steps, .how__more, .join__grid');

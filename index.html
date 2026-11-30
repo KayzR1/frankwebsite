@@ -46,29 +46,24 @@
       <div class="day__chapters">
         <div class="chapter chapter--hero" id="ch-0" data-c="0" data-time="7:00">
           <h1>Know where you stand in every class.</h1>
-          <p class="chapter__tag">Your Canvas, in iMessage.</p>
-          <p class="chapter__lead">Frank texts you what's due, what's missing and what you need on the final, before you think to ask. Made at UNC for UNC students.</p>
           <a class="btn btn--light" href="#waitlist"><svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3c4.4 0 8 2.8 8 6.3s-3.6 6.3-8 6.3c-.8 0-1.6-.1-2.3-.3L4 17l.9-3.1C3.1 12.8 2 11.1 2 9.3 2 5.8 5.6 3 10 3z" fill="currentColor"/></svg>Join the waitlist</a>
+          <p class="agree">By joining the waitlist, you agree to our <a href="terms">Terms</a> and <a href="privacy">Privacy Policy</a>.</p>
         </div>
         <div class="chapter" id="ch-1" data-c="1" data-time="2:00">
           <p class="chapter__when"><span>Monday</span>2:00<small>pm</small></p>
           <h2>A nudge before every deadline.</h2>
-          <p>24 hours and 3 hours before anything is due. New grades and announcements too, within half an hour.</p>
         </div>
         <div class="chapter" id="ch-2" data-c="2" data-time="6:45">
           <p class="chapter__when"><span>Monday</span>6:45<small>pm</small></p>
           <h2>Missing work, the same evening.</h2>
-          <p>If something still slips past its deadline, you hear about it that night, not at the end of the semester.</p>
         </div>
         <div class="chapter" id="ch-3" data-c="3" data-time="9:12">
           <p class="chapter__when"><span>Monday</span>9:12<small>pm</small></p>
           <h2>What you need on the final.</h2>
-          <p>Ask about any class. Frank does the math with your course's real weights and gives you the number first.</p>
         </div>
         <div class="chapter" id="ch-4" data-c="4" data-time="6:00">
           <p class="chapter__when"><span>Sunday</span>6:00<small>pm</small></p>
           <h2>The week ahead, every Sunday.</h2>
-          <p>Everything due in the coming week, and how your grades moved.</p>
           <a class="btn btn--light" href="#waitlist"><svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3c4.4 0 8 2.8 8 6.3s-3.6 6.3-8 6.3c-.8 0-1.6-.1-2.3-.3L4 17l.9-3.1C3.1 12.8 2 11.1 2 9.3 2 5.8 5.6 3 10 3z" fill="currentColor"/></svg>Join the waitlist</a>
         </div>
       </div>
@@ -157,8 +152,9 @@ Grade changes this week:
     <div class="wrap">
       <h2 id="how-h">Three steps.</h2>
       <ol class="steps">
-        <li class="step">
-          <h3>Sign up</h3>
+        <li class="step step--blue">
+          <p class="step__n">01</p>
+          <h3><span class="tok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.3 4.4 1.7-4.4 1.7L8 13.5 6.4 9.2 2 7.5l4.4-1.7z" fill="currentColor"/></svg>Sign up</span> in three quick screens</h3>
           <p>In January, open the link we send you. Three quick screens: your name, email and phone number.</p>
           <div class="mini pg" aria-hidden="true">
             <i class="pg__bar pg__bar--3"></i><p class="pg__wm">frank<i>.</i></p>
@@ -169,7 +165,8 @@ Grade changes this week:
           </div>
         </li>
         <li class="step">
-          <h3>Text Frank hi</h3>
+          <p class="step__n">02</p>
+          <h3>Text Frank <span class="tok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2c3.4 0 6.2 2.2 6.2 5s-2.8 5-6.2 5c-.6 0-1.3-.1-1.9-.2l-3.1 1.6.8-2.6C2.5 10 1.8 8.7 1.8 7.2c0-2.8 2.8-5 6.2-5z" fill="currentColor"/></svg>hi</span></h3>
           <p>Tap Open Messages and send "hi". Frank replies with a private link to connect your Canvas.</p>
           <div class="mini pg pg--done" aria-hidden="true">
             <i class="pg__bar pg__bar--4"></i><p class="pg__wm">frank<i>.</i></p>
@@ -180,7 +177,8 @@ Grade changes this week:
           </div>
         </li>
         <li class="step">
-          <h3>Connect your Canvas</h3>
+          <p class="step__n">03</p>
+          <h3><span class="tok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.6 9.4l2.8-2.8M7.4 4.6l1-1a2.8 2.8 0 0 1 4 4l-1 1M8.6 11.4l-1 1a2.8 2.8 0 0 1-4-4l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Connect</span> your Canvas</h3>
           <p>Make a Canvas token in about 30 seconds and paste it in. Frank texts you as soon as you're connected.</p>
           <div class="mini pg" aria-hidden="true">
             <i class="pg__bar pg__bar--c"></i><p class="pg__wm">frank<i>.</i></p>
@@ -328,12 +326,17 @@ Grade changes this week:
   </section>
 </main>
 
-<footer class="end">
-  <div class="wrap end__grid">
-    <a class="wm wm--dark" href="#main">frank<span>.</span></a>
-    <p>An independent student project, not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</p>
-    <p class="end__links"><a href="privacy">Privacy</a><a href="terms">Terms</a><span>Contact: <a href="mailto:hello@justtextfrank.com">hello@justtextfrank.com</a></span></p>
-    <p>&copy; 2026 Frank</p>
+<footer class="foot">
+  <div class="wrap foot__bar">
+    <p class="foot__legal">&copy; 2026 Frank. <span>An independent student project, not affiliated with, endorsed by or sponsored by the University of North Carolina at Chapel Hill.</span></p>
+    <p class="foot__links"><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="mailto:hello@justtextfrank.com">hello@justtextfrank.com</a><a class="foot__top" href="#main">Back to top <span aria-hidden="true">&uarr;</span></a></p>
+  </div>
+  <div class="foot__stage" aria-hidden="true">
+    <div class="foot__bubbles">
+      <i class="fb fb--1"><b></b></i><i class="fb fb--2 fb--me"><b></b></i><i class="fb fb--3"><b></b></i><i class="fb fb--4 fb--me"><b></b></i>
+      <i class="fb fb--5"><b></b></i><i class="fb fb--6 fb--me"><b></b></i><i class="fb fb--7"><b></b></i><i class="fb fb--8 fb--me"><b></b></i>
+    </div>
+    <p class="foot__word">frank<span>.</span></p>
   </div>
 </footer>
 </body>
