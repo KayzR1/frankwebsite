@@ -67,8 +67,8 @@
       }, { rootMargin: '-45% 0px -45% 0px' });
       chapters.forEach((ch) => io.observe(ch));
 
-      // ---- the phone's entrance (Apple-style, tied to the scroll): nothing while any of the hero video is on screen; from the moment its
-      // bottom edge leaves the top of the screen, scrolling lifts the phone into place, fully in once 2:00 pm sits in the upper third, the time list a beat later ----
+      // ---- the phone's entrance (Apple-style, tied to the scroll): it rises in as the hero video leaves, and is fully in by the time 2:00 pm reaches the
+      // middle of the screen, the time list a beat later ----
       const stage = day.querySelector('.day__stage');
       const heroVid = day.querySelector('.hero-video');
       const firstWhen = day.querySelector('#ch-1 .chapter__when');
@@ -77,13 +77,12 @@
         const ease = (t) => 1 - Math.pow(1 - t, 3);
         let target = 0, now = 0, raf = 0;
         const measure = () => {
-          // the video ends in a fade (--fade, below the first screen): it counts as gone once only the faint last quarter of that fade is left
-          const fadeVh = parseFloat(getComputedStyle(heroVid).getPropertyValue('--fade')) || 0;
-          const videoGoneAt = heroVid.getBoundingClientRect().bottom + scrollY - (innerHeight * fadeVh / 100) * 0.75;
-          // fully in by the time the 2:00 pm heading ("Monday 2:00pm") has risen to the upper third of the screen, whatever the window's size
-          const when = firstWhen ? firstWhen.getBoundingClientRect().top + scrollY - innerHeight * 0.3 : videoGoneAt + innerHeight * 0.25;
-          const fullAt = Math.max(when, videoGoneAt + 40); // at least a little scroll, so it never just pops
-          target = clamp((scrollY - videoGoneAt) / (fullAt - videoGoneAt));
+          // it starts rising once the hero video is half off the screen (the video's bottom edge, at the end of its fade, reaches the middle),
+          // and is fully in by the time the 2:00 pm heading ("Monday 2:00pm") reaches the middle, so the phone and the words arrive together
+          const startAt = heroVid.getBoundingClientRect().bottom + scrollY - innerHeight * 0.5;
+          const when = firstWhen ? firstWhen.getBoundingClientRect().top + scrollY - innerHeight * 0.5 : startAt + innerHeight * 0.3;
+          const fullAt = Math.max(when, startAt + innerHeight * 0.15); // at least a little scroll, so it never just pops
+          target = clamp((scrollY - startAt) / (fullAt - startAt));
         };
         const paint = () => {
           now += (target - now) * (reduce ? 1 : 0.22);
