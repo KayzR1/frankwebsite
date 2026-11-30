@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..600&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="preload" as="image" href="media/hero-poster-phone-crop.jpg" media="(max-width: 860px)">
+<link rel="preload" as="image" href="media/hero-poster-phone-steady.jpg" media="(max-width: 860px)">
 <link rel="preload" as="image" href="media/hero-poster.jpg" media="(min-width: 861px)">
 <link rel="stylesheet" href="styles.css">
 <script src="site.js"></script>
@@ -47,7 +47,7 @@
     <!-- the hero's background: a muted loop of Frank in use (Series-style). Phones get a 4:5 crop around the phone; the poster is the CSS background -->
     <div class="hero-video" aria-hidden="true">
       <video class="hero-video__v" muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback>
-        <source src="media/hero-phone-crop.mp4" type="video/mp4" media="(max-width: 860px)">
+        <source src="media/hero-phone-steady.mp4" type="video/mp4" media="(max-width: 860px)">
         <source src="media/hero-1080.webm" type="video/webm">
         <source src="media/hero-1080.mp4" type="video/mp4">
       </video>
@@ -62,19 +62,19 @@
         </div>
         <div class="chapter" id="ch-1" data-c="1" data-time="2:00">
           <p class="chapter__when"><span>Monday</span>2:00<small>pm</small></p>
-          <h2>A nudge before every deadline.</h2>
+          <h2>A heads up before every deadline</h2>
         </div>
         <div class="chapter" id="ch-2" data-c="2" data-time="6:45">
           <p class="chapter__when"><span>Monday</span>6:45<small>pm</small></p>
-          <h2>Missing work, the same evening.</h2>
+          <h2>Missed something? You find out that night</h2>
         </div>
         <div class="chapter" id="ch-3" data-c="3" data-time="9:12">
           <p class="chapter__when"><span>Monday</span>9:12<small>pm</small></p>
-          <h2>What you need on the final.</h2>
+          <h2>What you need on the final</h2>
         </div>
         <div class="chapter" id="ch-4" data-c="4" data-time="6:00">
           <p class="chapter__when"><span>Sunday</span>6:00<small>pm</small></p>
-          <h2>The week ahead, every Sunday.</h2>
+          <h2>Your week, every Sunday</h2>
           <a class="btn btn--light" href="#waitlist"><svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3c4.4 0 8 2.8 8 6.3s-3.6 6.3-8 6.3c-.8 0-1.6-.1-2.3-.3L4 17l.9-3.1C3.1 12.8 2 11.1 2 9.3 2 5.8 5.6 3 10 3z" fill="currentColor"/></svg>Join the waitlist</a>
         </div>
       </div>
@@ -143,7 +143,7 @@ Grade changes this week:
   </section>
 
   <section class="ask" aria-labelledby="ask-h">
-    <h2 id="ask-h" class="wrap">Just ask.</h2>
+    <h2 id="ask-h" class="wrap">Or just text it</h2>
     <p class="ask__hint">Tap a question to see Frank's answer.</p>
     <div class="ask__rows">
       <ul class="ask__row ask__row--0"><li>am i cooked in econ</li><li>what's due tmrw</li><li>what do i need on the final for a B</li><li>did my lab get graded</li><li>what's my gpa</li><li>any new announcements</li><li aria-hidden="true">am i cooked in econ</li><li aria-hidden="true">what's due tmrw</li><li aria-hidden="true">what do i need on the final for a B</li><li aria-hidden="true">did my lab get graded</li><li aria-hidden="true">what's my gpa</li><li aria-hidden="true">any new announcements</li></ul>
@@ -160,11 +160,11 @@ Grade changes this week:
 
   <section class="how" id="how" aria-labelledby="how-h">
     <div class="wrap">
-      <h2 id="how-h">Three steps.</h2>
+      <h2 id="how-h">Setup takes about a minute</h2>
       <ol class="steps">
         <li class="step step--blue">
-          <h3><span class="tok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.3 4.4 1.7-4.4 1.7L8 13.5 6.4 9.2 2 7.5l4.4-1.7z" fill="currentColor"/></svg>Sign up</span> in three quick screens</h3>
-          <p>In January, open the link we send you. Three quick screens: your name, email and phone number.</p>
+          <h3>Sign up</h3>
+          <p>In January, open the link we send you. It asks for your name, email and phone number. That's it.</p>
           <div class="mini pg" aria-hidden="true">
             <i class="pg__bar pg__bar--3"></i><p class="pg__wm">frank<i>.</i></p>
             <p class="pg__q">And your phone number?</p>
@@ -174,7 +174,7 @@ Grade changes this week:
           </div>
         </li>
         <li class="step">
-          <h3>Text Frank <span class="tok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2c3.4 0 6.2 2.2 6.2 5s-2.8 5-6.2 5c-.6 0-1.3-.1-1.9-.2l-3.1 1.6.8-2.6C2.5 10 1.8 8.7 1.8 7.2c0-2.8 2.8-5 6.2-5z" fill="currentColor"/></svg>hi</span></h3>
+          <h3>Text Frank hi</h3>
           <p>Tap Open Messages and send "hi". Frank replies with a private link to connect your Canvas.</p>
           <div class="mini pg pg--done" aria-hidden="true">
             <i class="pg__bar pg__bar--4"></i><p class="pg__wm">frank<i>.</i></p>
@@ -185,7 +185,7 @@ Grade changes this week:
           </div>
         </li>
         <li class="step">
-          <h3><span class="tok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.6 9.4l2.8-2.8M7.4 4.6l1-1a2.8 2.8 0 0 1 4 4l-1 1M8.6 11.4l-1 1a2.8 2.8 0 0 1-4-4l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Connect</span> your Canvas</h3>
+          <h3>Connect your Canvas</h3>
           <p>Make a Canvas token in about 30 seconds and paste it in. Frank texts you as soon as you're connected.</p>
           <div class="mini pg" aria-hidden="true">
             <i class="pg__bar pg__bar--c"></i><p class="pg__wm">frank<i>.</i></p>
@@ -203,7 +203,7 @@ Grade changes this week:
   <section class="join" id="waitlist" aria-labelledby="join-h">
     <div class="wrap join__grid">
       <div class="join__head">
-        <h2 id="join-h">Get on the waitlist.</h2>
+        <h2 id="join-h">Get on the waitlist</h2>
         <p>We'll email you when Frank launches in January.</p>
       </div>
       <div class="wl__done" id="wl-done" role="status" tabindex="-1" hidden>
