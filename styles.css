@@ -33,8 +33,10 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
    (the K's side bearing grows with its size: measured 3px at desktop sizes, 2px below 960px) */
 :root { --wm-nudge: 3px; }
 @media (max-width: 960px) { :root { --wm-nudge: 2px; } }
-.wm { display: inline-flex; align-items: center; height: 44px; padding: 0 0 3px; margin-left: var(--wm-nudge, 0px);
+.wm { display: inline-flex; align-items: center; padding: 0; margin-left: var(--wm-nudge, 0px);
       color: #fff; font: 800 26px/1 var(--display); letter-spacing: -0.05em; text-decoration: none; }
+/* the header's logo: its letters as tall as the Join button next to it (44px) */
+.top .wm { font-size: 60px; line-height: 1; transform: translateY(1px); }
 .wm span { color: var(--carolina); }
 .wm--dark { background: none; padding: 0; color: #fff; }
 .wm--dark span { color: var(--carolina); }
@@ -118,15 +120,18 @@ h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.
 .chapter > p:not(.chapter__when):not(.chapter__lead):not(.chapter__tag):not(.agree):not(.cta-note) { font-size: clamp(17px, 1.4vw, 20px); color: #dbe6f2; max-width: 44ch; }
 
 /* the phone stays pinned in the middle of the screen while the chapters scroll past */
-.day__stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: auto auto; align-items: center; justify-content: end; column-gap: clamp(24px, 3vw, 48px); padding-top: 40px; }
+.day__stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: auto auto; align-items: center; justify-content: end; column-gap: clamp(24px, 3vw, 48px); padding-top: 40px;
+              transition: opacity .7s var(--ease), transform .7s var(--ease), visibility .7s; }
+/* the hero is just the headline: the phone and its time list arrive with the 2:00 pm chapter */
+.js .day[data-c="0"] .day__stage { opacity: 0; visibility: hidden; transform: translateY(28px); }
 /* where you are in frank's week; tap to jump */
 .day__index { display: grid; gap: 4px; border-left: 1px solid var(--line); }
 .day__index a { display: grid; gap: 2px; padding: 8px 0 8px 16px; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; color: rgb(255 255 255 / .66);
   font: 600 15px/1.2 var(--sans); transition: color .3s, border-color .3s; }
 .day__index span { font: 500 12px/1 var(--mono); color: rgb(255 255 255 / .62); }
 .day__index a:hover { color: #fff; }
-.day[data-c="0"] .day__index a:nth-child(1), .day[data-c="1"] .day__index a:nth-child(2), .day[data-c="2"] .day__index a:nth-child(3),
-.day[data-c="3"] .day__index a:nth-child(4), .day[data-c="4"] .day__index a:nth-child(5) { color: #fff; border-left-color: var(--carolina); }
+.day[data-c="1"] .day__index a:nth-child(1), .day[data-c="2"] .day__index a:nth-child(2),
+.day[data-c="3"] .day__index a:nth-child(3), .day[data-c="4"] .day__index a:nth-child(4) { color: #fff; border-left-color: var(--carolina); }
 /* the phone: your iMessage thread with frank, drawn like the real Messages app */
 .phone { --screen: #000; --me: #0870e0; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
          width: min(clamp(300px, 24vw, 350px), calc((100svh - 110px) * 9 / 19.5)); aspect-ratio: 9 / 19.5; border-radius: 52px; padding: 9px;
@@ -271,10 +276,9 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
         -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%); }
 .step--blue { background: linear-gradient(165deg, #8fb5ff 0%, #6a98f5 45%, #4f7fe8 100%); border-color: rgb(255 255 255 / .35);
               box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -18px 40px -20px rgb(30 60 160 / .5), 0 30px 70px -30px rgb(60 110 230 / .7); }
-.step__n { font: 500 13px/1 var(--mono); letter-spacing: .04em; color: rgb(255 255 255 / .6); }
 .step h3 { font: 650 clamp(24px, 2.1vw, 30px)/1.18 var(--display); letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
-.step > p:not(.step__n) { color: rgb(226 236 248 / .82); font-size: 16px; line-height: 1.5; margin-bottom: 18px; }
-.step--blue > p:not(.step__n) { color: rgb(255 255 255 / .9); }
+.step > p { color: rgb(226 236 248 / .82); font-size: 16px; line-height: 1.5; margin-bottom: 18px; }
+.step--blue > p { color: rgb(255 255 255 / .9); }
 /* the word in a glass pill, with its icon: Cluely's "listens" */
 .tok { display: inline-flex; align-items: center; gap: .28em; padding: .04em .45em .1em .38em; margin-inline: .04em; border-radius: 999px; vertical-align: baseline;
        background: rgb(255 255 255 / .14); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), inset 0 0 0 1px rgb(255 255 255 / .18); white-space: nowrap; }
@@ -287,6 +291,17 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
             border: 1px solid rgb(255 255 255 / .14); border-radius: 22px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .12);
             -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 .step--blue .pg { --paper: rgb(24 48 110 / .42); }
+/* the three cards share rows (subgrid): the headlines, the paragraphs and the previews line up across them,
+   so all three previews start at the same height, end at the same height, and their buttons sit on one line */
+@supports (grid-template-rows: subgrid) {
+  .steps { grid-template-rows: auto auto 1fr; }
+  .step { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 10px; }
+  .step .mini { margin-top: 0; } /* stretch to the shared row, not sit at its bottom */
+}
+.step .pg { display: flex; flex-direction: column; }
+.step .pg > * { flex: none; }
+.step .pg .pg__btn { margin-top: auto; }
+.step .pg > :nth-last-child(2) { margin-bottom: 14px; }
 /* each step shows the real frank page for it: light paper, the wordmark, one question, a pill field, the Carolina button */
 .pg { --paper: #f6f9fc; --card: #fff; --field: #fff; --edge: #d5e1ec; --ink: #13294b; --wordmark: #13294b; --muted: #4a5b73; --line: #768aa3; --brand-ink: #00749f;
       position: relative; padding: 20px 18px 16px; background: var(--paper); color: var(--ink); border: 0; font-family: var(--sans); text-align: left; }
@@ -502,6 +517,8 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
   .legal td { padding: 2px 0; border: 0; }
   .legal td + td::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 500; }
   .how__more, .join__grid, .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-rows: none; }
+  .step { display: flex; grid-row: auto; }
   .step .mini { max-width: 400px; }
   /* phone: hero, then the thread once, then each chapter with its own day of the thread inline */
   .day__grid { grid-template-columns: minmax(0, 1fr); }
@@ -510,6 +527,8 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
   /* on phones: a real-proportioned phone, cropped below Monday morning's messages and faded out, so there's no empty screen to scroll past */
   .day__stage { order: 1; position: static; height: 540px; overflow: hidden; place-items: start center; padding: 28px 0 0; margin-bottom: -40px;
                 -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+  /* phones: no phone under the hero either: each chapter from 2:00 pm on carries its own day of the thread */
+  .day__stage { display: none; }
   .chapter:not(.chapter--hero) { order: 2; min-height: 0; padding-block: 56px; align-content: start; }
   .phone { width: min(300px, 80vw); }
   .js .day__stage .grp:not(.is-on) { display: none; }
@@ -519,6 +538,7 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 @media (max-width: 700px) {
   .top__bar { height: 60px; }
   .wm { font-size: 22px; }
+  .top .wm { font-size: 60px; }
   .can { grid-template-columns: minmax(0, 1fr); }
   .wl { grid-template-columns: minmax(0, 1fr); }
   .wl .btn { width: 100%; }
