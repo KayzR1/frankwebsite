@@ -48,19 +48,25 @@
       chapters.forEach((ch) => io.observe(ch));
 
       // ---- the phone's entrance (Apple-style, tied to the scroll): nothing while any of the hero video is on screen; from the moment its
-      // bottom edge leaves the top of the screen, the next third of a screen of scrolling lifts the phone into place, the time list a beat later ----
+      // bottom edge leaves the top of the screen, scrolling lifts the phone into place, fully in once 2:00 pm sits in the upper third, the time list a beat later ----
       const stage = day.querySelector('.day__stage');
       const heroVid = day.querySelector('.hero-video');
+      const firstWhen = day.querySelector('#ch-1 .chapter__when');
       if (stage && heroVid) {
         const clamp = (v) => Math.max(0, Math.min(1, v));
         const ease = (t) => 1 - Math.pow(1 - t, 3);
         let target = 0, now = 0, raf = 0;
         const measure = () => {
-          const videoGoneAt = heroVid.getBoundingClientRect().bottom + scrollY; // scrollY at which the video has fully left the screen
-          target = clamp((scrollY - videoGoneAt) / (innerHeight * 0.32));
+          // the video ends in a fade (--fade, below the first screen): it counts as gone once only the faint last quarter of that fade is left
+          const fadeVh = parseFloat(getComputedStyle(heroVid).getPropertyValue('--fade')) || 0;
+          const videoGoneAt = heroVid.getBoundingClientRect().bottom + scrollY - (innerHeight * fadeVh / 100) * 0.75;
+          // fully in by the time the 2:00 pm heading ("Monday 2:00pm") has risen to the upper third of the screen, whatever the window's size
+          const when = firstWhen ? firstWhen.getBoundingClientRect().top + scrollY - innerHeight * 0.3 : videoGoneAt + innerHeight * 0.25;
+          const fullAt = Math.max(when, videoGoneAt + 40); // at least a little scroll, so it never just pops
+          target = clamp((scrollY - videoGoneAt) / (fullAt - videoGoneAt));
         };
         const paint = () => {
-          now += (target - now) * (reduce ? 1 : 0.16);
+          now += (target - now) * (reduce ? 1 : 0.22);
           if (Math.abs(target - now) < 0.001) now = target;
           const r = ease(now);
           stage.style.setProperty('--reveal', r.toFixed(4));
