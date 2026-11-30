@@ -57,7 +57,9 @@
         const ease = (t) => 1 - Math.pow(1 - t, 3);
         let target = 0, now = 0, raf = 0;
         const measure = () => {
-          const videoGoneAt = heroVid.getBoundingClientRect().bottom + scrollY; // scrollY at which the video has fully left the screen
+          // the video ends in a fade (--fade, below the first screen): it counts as gone once only the faint last quarter of that fade is left
+          const fadeVh = parseFloat(getComputedStyle(heroVid).getPropertyValue('--fade')) || 0;
+          const videoGoneAt = heroVid.getBoundingClientRect().bottom + scrollY - (innerHeight * fadeVh / 100) * 0.75;
           // fully in by the time the 2:00 pm heading ("Monday 2:00pm") has risen to the upper third of the screen, whatever the window's size
           const when = firstWhen ? firstWhen.getBoundingClientRect().top + scrollY - innerHeight * 0.3 : videoGoneAt + innerHeight * 0.25;
           const fullAt = Math.max(when, videoGoneAt + 40); // at least a little scroll, so it never just pops

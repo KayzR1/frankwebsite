@@ -85,10 +85,12 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 .day:not([data-c]) .sky--0 { opacity: 1; }
 .day__sky__in::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 18 36 / .72) 0%, rgb(8 18 36 / .35) 50%, transparent 75%); }
 
-/* the hero's background video (Series-style): full-bleed behind the first screen, darker on the left where the headline sits,
-   with a clean bottom edge (no fade). The poster is this element's background, so something shows before the first frame */
-.hero-video { position: absolute; z-index: -1; inset: 0 0 auto; height: 100svh; min-height: 620px; overflow: hidden; pointer-events: none;
-              background: #070f1d url("media/hero-poster.jpg") 50% 50% / cover no-repeat; }
+/* the hero's background video (Series-style): full-bleed behind the first screen, darker on the left where the headline sits.
+   It runs --fade past the bottom of the first screen and fades out there, into the week's blue: so the first screen is all video, with no
+   fade in view, and the fade only shows once you scroll. The poster is this element's background, so something shows before the first frame */
+.hero-video { --fade: 16vh; position: absolute; z-index: -1; inset: 0 0 auto; height: calc(100svh + var(--fade)); min-height: calc(620px + var(--fade));
+              overflow: hidden; pointer-events: none; background: #070f1d url("media/hero-poster.jpg") 50% 0 / cover no-repeat;
+              -webkit-mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent); }
 .hero-video__v { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .hero-video::after { content: ""; position: absolute; inset: 0;
                      background: linear-gradient(90deg, rgb(6 13 26 / .82) 0%, rgb(6 13 26 / .6) 30%, rgb(6 13 26 / .18) 55%, rgb(6 13 26 / 0) 72%),
