@@ -538,7 +538,7 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 
 /* ---------- the hero video on tablets and phones: a 4:5 crop around the phone at the top, the headline over its faded bottom ---------- */
 @media (max-width: 860px) {
-  .hero-video { height: auto; min-height: 0; aspect-ratio: 4 / 5; max-height: 88svh; background-image: url("media/hero-poster-phone.jpg");
+  .hero-video { height: auto; min-height: 0; aspect-ratio: 4 / 5; max-height: 88svh; background-image: url("media/hero-poster-phone-crop.jpg");
                 -webkit-mask-image: linear-gradient(#000 62%, transparent 98%); mask-image: linear-gradient(#000 62%, transparent 98%); }
   .hero-video::after { background: linear-gradient(rgb(6 13 26 / .5), rgb(6 13 26 / 0) 20%, rgb(6 13 26 / 0) 48%, rgb(6 13 26 / .55) 80%); }
   .chapter--hero { padding-top: calc(min(125vw, 88svh) - 190px); }
@@ -587,11 +587,11 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 /* ---------- phones: the first screen is the clip on top (uncovered), then the words, exactly one screen tall ---------- */
 .hero-line { display: none; }
 @media (max-width: 860px) {
-  .hero-video { aspect-ratio: auto; height: min(54svh, 125vw); max-height: none;
+  .hero-video { aspect-ratio: auto; height: min(56svh, 112vw); max-height: none; background-position: 50% 15%;
                 -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
   .hero-video::after { background: linear-gradient(rgb(6 13 26 / .45), rgb(6 13 26 / 0) 22%, rgb(6 13 26 / 0) 72%, rgb(6 13 26 / .55)); }
-  .hero-video__v { object-position: 50% 30%; }
-  .chapter--hero { min-height: 100svh; align-content: start; gap: 16px; padding-top: calc(min(54svh, 125vw) - 24px); padding-bottom: 28px; }
+  .hero-video__v { object-position: 50% 15%; } /* the clip is cropped to the top of the phone: Frank's answer, not the keyboard */
+  .chapter--hero { min-height: 100svh; align-content: start; gap: 16px; padding-top: calc(min(56svh, 112vw) - 24px); padding-bottom: 28px; }
   .chapter--hero h1 { font-size: clamp(38px, 11vw, 48px); }
   .hero-line { display: block; font: 500 17px/1.45 var(--sans); color: #dbe6f2; max-width: 34ch; }
   .chapter--hero .btn { margin-top: 4px; }
