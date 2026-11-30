@@ -12,6 +12,16 @@
       ],
       "destination": "/joined",
       "permanent": false
+    },
+    {
+      "source": "/stats/:path*",
+      "destination": "https://app.justtextfrank.com/stats/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/stats",
+      "destination": "https://app.justtextfrank.com/stats",
+      "permanent": false
     }
   ]
 }
