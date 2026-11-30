@@ -59,9 +59,9 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 .top .wm { transition: opacity .25s var(--ease), transform .35s var(--ease), visibility .25s; }
 .is-scrolled .top .wm { opacity: 0; visibility: hidden; transform: translateY(-10px); }
 .top__right { display: flex; align-items: center; gap: clamp(16px, 2vw, 26px); }
-.top__link { font: 600 15px/1 var(--sans); color: #fff; text-decoration: none; opacity: .86; padding: 10px 2px;
+.top__link { font: 600 15px/1 var(--sans); color: #fff; text-decoration: none; opacity: 1; padding: 10px 2px;
              text-underline-offset: 6px; transition: opacity .25s var(--ease), visibility .25s, transform .35s var(--ease); }
-.top__link:hover, .top__link[aria-current="page"] { opacity: 1; text-decoration: underline; text-decoration-color: var(--carolina); text-decoration-thickness: 2px; }
+.top__link:hover, .top__link:focus-visible { opacity: .55; } /* hover: the link just fades, no underline */
 .is-scrolled .top .top__link { opacity: 0; visibility: hidden; transform: translateY(-10px); }
 .top .btn--sm { transition: opacity .2s, visibility .2s, transform .25s var(--ease), box-shadow .25s var(--ease); }
 .is-scrolled .top .btn--sm { box-shadow: 0 12px 30px -12px rgb(4 10 22 / .8); }
@@ -633,3 +633,56 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
                 text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .contact__btn:hover { transform: none; color: #fff; }
 .about__body p + p { margin-top: 16px; }
+
+/* ---------- Liquid Glass (Apple's design language, carried over to the web) for the setup cards and "Say hi" ----------
+   Glass needs something behind it to bend: soft color fields drift slowly under the cards. Each card is translucent and blurred with a saturation lift,
+   a specular rim (bright top-left and bottom-right, like light passing through a lens), a soft inner glow, and a sheen that follows the cursor.
+   What sits inside the glass (the page previews) stays solid: glass never samples glass. Reduced transparency gets solid cards; reduced motion, no drift. */
+.how::before { display: block; inset: 8% -6% auto; height: 78%; filter: blur(60px); opacity: .7;
+               background: radial-gradient(30% 42% at 20% 42%, #2f62c9, transparent 70%), radial-gradient(26% 38% at 52% 68%, #5b3fa8, transparent 72%),
+                           radial-gradient(28% 40% at 82% 38%, #1f6f9a, transparent 70%);
+               animation: lg-drift 22s ease-in-out infinite alternate; }
+@keyframes lg-drift { from { transform: translate3d(-2%, 0, 0) scale(1); } to { transform: translate3d(2%, -3%, 0) scale(1.06); } }
+
+.step, .step--blue, .about .contact {
+  --mx: 30%; --my: 0%;
+  position: relative; isolation: isolate; border: 0; border-radius: 30px;
+  background:
+    radial-gradient(110% 70% at var(--mx) var(--my), rgb(255 255 255 / .16), rgb(255 255 255 / 0) 55%),
+    linear-gradient(180deg, rgb(255 255 255 / .10), rgb(255 255 255 / .03) 42%, rgb(255 255 255 / .05));
+  -webkit-backdrop-filter: blur(24px) saturate(1.8) brightness(1.06); backdrop-filter: blur(24px) saturate(1.8) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -1px 0 rgb(255 255 255 / .06),
+    inset 0 22px 32px -26px rgb(255 255 255 / .38), inset 0 -26px 44px -34px rgb(130 175 255 / .3),
+    0 28px 64px -30px rgb(2 8 20 / .85);
+}
+/* the rim: a 1px gradient border, bright where light enters and leaves */
+.step::before, .about .contact::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: 1.2px; pointer-events: none;
+  background: linear-gradient(135deg, rgb(255 255 255 / .6), rgb(255 255 255 / .1) 30%, rgb(255 255 255 / 0) 50%, rgb(255 255 255 / .14) 78%, rgb(255 255 255 / .4));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+}
+.step > p, .step--blue > p { color: rgb(226 236 248 / .86); }
+/* inside the glass: solid page previews (glass can't sample glass) */
+.step .pg, .step--blue .pg { --paper: rgb(8 20 40 / .92); border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 12px 30px -18px rgb(2 8 20 / .9); }
+
+/* "Say hi" on the about page: a glass card on its own color field, the email as a tinted (prominent) glass pill */
+.about { position: relative; isolation: isolate; overflow: hidden; }
+.about::after { content: ""; position: absolute; z-index: -1; left: -10%; right: -10%; bottom: 40px; height: 420px; pointer-events: none; filter: blur(60px); opacity: .7;
+                background: radial-gradient(28% 46% at 25% 55%, #2f62c9, transparent 70%), radial-gradient(24% 40% at 70% 45%, #5b3fa8, transparent 72%);
+                animation: lg-drift 24s ease-in-out infinite alternate; }
+.about .contact { padding: clamp(28px, 3.6vw, 48px); border-top: 0; align-items: center; }
+.about .contact__btn { position: relative; min-height: 52px; padding: 0 24px; border-radius: 999px; text-decoration: none; color: var(--navy);
+  background: linear-gradient(180deg, rgb(178 212 240 / .96), rgb(123 175 212 / .92));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), inset 0 -8px 16px -10px rgb(19 41 75 / .35), 0 14px 30px -16px rgb(60 120 200 / .8);
+  -webkit-backdrop-filter: blur(10px) saturate(1.6); backdrop-filter: blur(10px) saturate(1.6); font: 600 17px/1 var(--sans); }
+.about .contact__btn:hover { color: var(--navy); transform: translateY(-1px); filter: brightness(1.05); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .step, .step--blue, .about .contact { background: #12284a; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .how::before, .about::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .how::before, .about::after { animation: none; }
+}
