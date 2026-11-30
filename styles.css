@@ -104,6 +104,7 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
   .hero-video::before, .hero-video__v { -webkit-mask-image: linear-gradient(#000 45%, rgb(0 0 0 / .55) 72%, rgb(0 0 0 / .18) 88%, transparent);
                                         mask-image: linear-gradient(#000 45%, rgb(0 0 0 / .55) 72%, rgb(0 0 0 / .18) 88%, transparent); }
   .hero-video__v { position: relative; height: min(100%, 61.9vw); }
+  .hero-video.has-frame::before { content: none; }
 }
 .hero-video::after { content: ""; position: absolute; inset: 0;
                      background: linear-gradient(90deg, rgb(6 13 26 / .82) 0%, rgb(6 13 26 / .6) 30%, rgb(6 13 26 / .18) 55%, rgb(6 13 26 / 0) 72%),

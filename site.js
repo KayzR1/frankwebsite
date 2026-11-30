@@ -297,6 +297,8 @@
         heroVideo.querySelectorAll('source').forEach((s) => s.remove());
         heroVideo.load(); // drops anything already requested
       } else {
+        // once a real frame is up, the poster under the video goes: in the fade the two would show through each other as a double image
+        heroVideo.addEventListener('playing', () => heroVideo.parentElement.classList.add('has-frame'), { once: true });
         const tryPlay = () => { const p = heroVideo.play(); if (p && p.catch) p.catch(() => {}); }; // Low Power Mode can refuse: the poster stays
         new IntersectionObserver(([e]) => { if (e.isIntersecting) tryPlay(); else heroVideo.pause(); }, { threshold: 0.05 }).observe(heroVideo);
       }
