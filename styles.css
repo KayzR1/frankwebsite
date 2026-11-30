@@ -59,9 +59,9 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 .top .wm { transition: opacity .25s var(--ease), transform .35s var(--ease), visibility .25s; }
 .is-scrolled .top .wm { opacity: 0; visibility: hidden; transform: translateY(-10px); }
 .top__right { display: flex; align-items: center; gap: clamp(16px, 2vw, 26px); }
-.top__link { font: 600 15px/1 var(--sans); color: #fff; text-decoration: none; opacity: .86; padding: 10px 2px;
+.top__link { font: 600 15px/1 var(--sans); color: #fff; text-decoration: none; opacity: 1; padding: 10px 2px;
              text-underline-offset: 6px; transition: opacity .25s var(--ease), visibility .25s, transform .35s var(--ease); }
-.top__link:hover, .top__link[aria-current="page"] { opacity: 1; text-decoration: underline; text-decoration-color: var(--carolina); text-decoration-thickness: 2px; }
+.top__link:hover, .top__link:focus-visible { opacity: .55; } /* hover: the link just fades, no underline */
 .is-scrolled .top .top__link { opacity: 0; visibility: hidden; transform: translateY(-10px); }
 .top .btn--sm { transition: opacity .2s, visibility .2s, transform .25s var(--ease), box-shadow .25s var(--ease); }
 .is-scrolled .top .btn--sm { box-shadow: 0 12px 30px -12px rgb(4 10 22 / .8); }
