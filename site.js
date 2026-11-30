@@ -231,6 +231,10 @@
       new IntersectionObserver(([e]) => { atPlans = e.isIntersecting; set(); }, { threshold: 0.15 }).observe(plans);
     }
 
+    // ---- phones: hide the header's button while the hero's own button is on screen ----
+    const heroCta = document.querySelector('.chapter--hero .btn');
+    if (heroCta) new IntersectionObserver(([e]) => document.documentElement.classList.toggle('hero-cta-on', e.isIntersecting)).observe(heroCta);
+
     // ---- hero video: never downloaded for reduced motion or data saver (the poster still shows); paused while it's off screen ----
     const heroVideo = document.querySelector('.hero-video__v');
     if (heroVideo) {
