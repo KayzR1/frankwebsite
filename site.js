@@ -4,6 +4,26 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
 
+  // ---- Frank's own visit counter: a random first-party cookie id, the page, where you came from, phone or laptop.
+  // Sent to Frank's server only (no outside analytics); never anything typed. Global Privacy Control turns it off. ----
+  const count = (() => {
+    if (navigator.globalPrivacyControl) return () => {};
+    let vid = (document.cookie.match(/(?:^|; )frank_vid=([a-f0-9]{32})/) || [])[1];
+    if (!vid) {
+      vid = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+      document.cookie = `frank_vid=${vid}; Max-Age=31536000; Path=/; SameSite=Lax; Secure`;
+    }
+    const page = (location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/').replace(/(.)\/$/, '$1');
+    const src = new URLSearchParams(location.search).get('src');
+    let ref = null;
+    try { const r = document.referrer && new URL(document.referrer).hostname; if (r && r !== location.hostname) ref = r; } catch {}
+    const device = matchMedia('(max-width: 600px)').matches ? 'phone' : matchMedia('(max-width: 1024px) and (pointer: coarse)').matches ? 'tablet' : 'desktop';
+    return (kind) => {
+      try { navigator.sendBeacon('https://app.justtextfrank.com/e/visit', JSON.stringify({ vid, kind, page, src, ref, device })); } catch {}
+    };
+  })();
+  count('view');
+
   document.addEventListener('DOMContentLoaded', () => {
     // ---- the week: whichever chapter is in the middle of the screen sets the sky, the phone's clock and how far the thread has got ----
     const day = document.querySelector('.day');
@@ -148,7 +168,7 @@
         button.textContent = 'Joining…';
         try {
           const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-          if (res.ok) { showDone(); done.focus?.(); return; }
+          if (res.ok) { showDone(); done.focus?.(); count('waitlist'); return; }
           const data = await res.json().catch(() => ({}));
           const errs = Array.isArray(data.errors) ? data.errors : [];
           if (errs.length) {

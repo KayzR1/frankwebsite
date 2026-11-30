@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- security: scripts only from this site (site.js); styles from this site and Google Fonts; images from this site -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formspree.io; object-src 'none'; base-uri 'none'; form-action https://formspree.io; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formspree.io https://app.justtextfrank.com; object-src 'none'; base-uri 'none'; form-action https://formspree.io; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Privacy Policy · Frank</title>
 <meta name="description" content="How Frank collects, uses and protects your data.">
@@ -38,7 +38,7 @@
   <div class="wrap legal__grid">
     <header class="legal__head">
       <h1>Privacy Policy</h1>
-      <p class="legal__dates">Effective November 26, 2026 · Last updated November 26, 2026</p>
+      <p class="legal__dates">Effective November 26, 2026 · Last updated November 30, 2026</p>
     </header>
     <nav class="legal__toc" aria-label="On this page">
       <p class="legal__toc-h">On this page</p>
@@ -67,6 +67,7 @@
 <li><p><strong>Canvas data:</strong> your courses, assignments, submissions, grades, announcements and syllabi. Frank reads these from Canvas when it needs them.</p></li>
 <li><p><strong>What you tell Frank:</strong> your messages, class times, GPA or credits you enter, syllabus corrections, and settings like /quiet and /pause.</p></li>
 <li><p><strong>Usage data:</strong> which features you use and how often (for example, the type of question you asked, the commands you used and whether you acted on a reminder). Usage data never includes your messages, grades or phone number.</p></li>
+<li><p><strong>Website visits:</strong> justtextfrank.com sets a cookie with a random ID so we can count visitors and see which links bring people in. It records the page, the site or link you came from, and whether you're on a phone or a computer, and it's stored on Frank's own servers. It never records what you type. If your browser sends Global Privacy Control, nothing is counted.</p></li>
 </ul>
 <h2 id="how-frank-uses-it">How Frank uses it</h2>
 <ul>
@@ -80,7 +81,7 @@
 <li><p><strong>Messages:</strong> Frank keeps your most recent messages (the last 20, for at most 14 days) so it remembers the conversation. Grades in stored messages are hidden. Older messages are deleted automatically.</p></li>
 <li><p><strong>Grades:</strong> current grades are read from Canvas when needed and not stored. Weekly grade snapshots (used to show how your grades change), your GPA and your credits are encrypted with a key unique to you.</p></li>
 <li><p><strong>Logs:</strong> Frank's logs never contain your messages, Frank's replies or your email address, and phone numbers are hidden.</p></li>
-<li><p><strong>Usage analytics:</strong> usage events are stored under a random ID and sent to PostHog with your first name and last initial. Only the developer can see per-person usage counts. They never include your messages, grades or phone number.</p></li>
+<li><p><strong>Usage analytics:</strong> usage events are stored under a random ID on Frank's own servers. They are not sent to any analytics company. Only the Frank team can see per-person usage counts. They never include your messages, grades or phone number.</p></li>
 </ul>
 <h2 id="how-frank-uses-ai">How Frank uses AI</h2>
 <p>Frank uses AI models to understand your messages and write replies. When you ask a question, Frank sends your message and the Canvas data needed to answer it, which can include your grades, to an AI provider.</p>
@@ -102,7 +103,6 @@
 <tr><td data-label="Service">AI providers (currently Groq and Cerebras)</td><td data-label="What it does">Understand your messages and write replies</td><td data-label="What it receives">Your message and the Canvas data needed to answer it</td></tr>
 <tr><td data-label="Service">Photon</td><td data-label="What it does">Delivers iMessages</td><td data-label="What it receives">Your phone number and messages</td></tr>
 <tr><td data-label="Service">Railway</td><td data-label="What it does">Runs Frank and stores its data</td><td data-label="What it receives">All data Frank stores</td></tr>
-<tr><td data-label="Service">PostHog</td><td data-label="What it does">Usage analytics</td><td data-label="What it receives">Usage events, a random ID, and your first name and last initial</td></tr>
 <tr><td data-label="Service">Vercel</td><td data-label="What it does">Hosts the justtextfrank.com website</td><td data-label="What it receives">Standard website visit data</td></tr>
 <tr><td data-label="Service">Zoho Mail</td><td data-label="What it does">Handles email to <a href="mailto:hello@justtextfrank.com">hello@justtextfrank.com</a></td><td data-label="What it receives">Emails you send us</td></tr>
 <tr><td data-label="Service">Formspree</td><td data-label="What it does">Collects waitlist signups</td><td data-label="What it receives">Your name, email and any optional answers you give</td></tr>
