@@ -29,10 +29,13 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 30; background: var(--ink); color: var(--navy); padding: 10px 14px; border-radius: var(--r-md); }
 .skip:focus { top: 12px; }
 
-/* wordmark, live type: navy "frank" + white period on Carolina; on navy, white "frank" + Carolina period */
-.wm { display: inline-flex; align-items: center; height: 44px; padding: 0 14px 3px; border-radius: var(--r-md); background: var(--carolina);
-      color: var(--navy); font: 800 26px/1 var(--display); letter-spacing: -0.05em; text-decoration: none; }
-.wm span { color: #fff; }
+/* wordmark, live type: white "frank" + Carolina period, no box. --wm-nudge lines the f's ink up with the ink of the hero headline's K
+   (the K's side bearing grows with its size: measured 3px at desktop sizes, 2px below 960px) */
+:root { --wm-nudge: 3px; }
+@media (max-width: 960px) { :root { --wm-nudge: 2px; } }
+.wm { display: inline-flex; align-items: center; height: 44px; padding: 0 0 3px; margin-left: var(--wm-nudge, 0px);
+      color: #fff; font: 800 26px/1 var(--display); letter-spacing: -0.05em; text-decoration: none; }
+.wm span { color: var(--carolina); }
 .wm--dark { background: none; padding: 0; color: #fff; }
 .wm--dark span { color: var(--carolina); }
 
@@ -47,11 +50,14 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 .btn--light:hover { box-shadow: 0 14px 34px -14px rgb(255 255 255 / .55); }
 .btn__icon { width: 20px; height: 20px; color: var(--carolina); flex: none; }
 
-/* header: floats over the hero, turns solid once you scroll */
-.top { position: fixed; inset: 0 0 auto; z-index: 20; transition: background-color .3s, border-color .3s; border-bottom: 1px solid transparent; }
+/* header: no bar at all. At the top: the logo and the Join button over the hero. Once you scroll: just the button, floating top right */
+.top { position: fixed; inset: 0 0 auto; z-index: 20; pointer-events: none; }
+.top a { pointer-events: auto; }
 .top__bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-.is-scrolled .top { background: rgb(11 26 48 / .92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
+.top .wm { transition: opacity .25s var(--ease), transform .35s var(--ease), visibility .25s; }
+.is-scrolled .top .wm { opacity: 0; visibility: hidden; transform: translateY(-10px); }
 .top .btn--sm { transition: opacity .2s, visibility .2s, transform .25s var(--ease), box-shadow .25s var(--ease); }
+.is-scrolled .top .btn--sm { box-shadow: 0 12px 30px -12px rgb(4 10 22 / .8); }
 .at-waitlist .top .btn--sm { opacity: 0; visibility: hidden; }
 
 /* ---------- the day: one phone carries you through frank's week while the sky changes ---------- */
@@ -83,6 +89,12 @@ h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.
 .chapter--hero h1 + .chapter__tag { margin-top: -4px; } /* the headline's line box sits tight, so this evens the space you see */
 .chapter .btn { justify-self: start; }
 .chapter:last-child .btn { margin-top: 12px; }
+.chapter--hero .btn { margin-top: 10px; }
+/* the small print under the hero's button (Tomo-style) */
+.agree { margin-top: -12px; font: 500 14px/1.45 var(--sans); color: #c3d3e6; max-width: 46ch; }
+.agree a { color: #fff; text-decoration: underline; text-decoration-color: rgb(255 255 255 / .45); text-underline-offset: 3px; }
+.agree a:hover { text-decoration-color: var(--carolina); }
+.cta-note + .agree { margin-top: -14px; }
 /* the reassurance that sits under a call to action */
 .btn__im { width: 26px; height: 26px; flex: none; margin-left: -6px; filter: drop-shadow(0 2px 4px rgb(31 191 63 / .35)); }
 .im-inline { display: inline-block; width: 1.05em; height: 1.05em; margin: 0 .28em 0 .06em; vertical-align: -0.17em; }
@@ -103,7 +115,7 @@ h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.
 .chapter__when span { display: block; margin-bottom: 14px; font: 500 14px/1 var(--mono); letter-spacing: .02em; color: #dbe6f2; }
 .chapter__when small { font-size: .38em; letter-spacing: -0.02em; margin-left: .12em; }
 .chapter h2 { font-size: clamp(36px, 4.4vw, 64px); }
-.chapter > p:not(.chapter__when):not(.chapter__lead):not(.chapter__tag) { font-size: clamp(17px, 1.4vw, 20px); color: #dbe6f2; max-width: 44ch; }
+.chapter > p:not(.chapter__when):not(.chapter__lead):not(.chapter__tag):not(.agree):not(.cta-note) { font-size: clamp(17px, 1.4vw, 20px); color: #dbe6f2; max-width: 44ch; }
 
 /* the phone stays pinned in the middle of the screen while the chapters scroll past */
 .day__stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: auto auto; align-items: center; justify-content: end; column-gap: clamp(24px, 3vw, 48px); padding-top: 40px; }
@@ -240,21 +252,41 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .vs li::marker { color: var(--carolina); }
 
 /* ---------- how it works + your data ---------- */
-.how { background: linear-gradient(180deg, var(--bg), #0d1f3a); }
+.how { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, var(--bg), #0d1f3a); }
+/* soft color under the glass, so the cards have something to frost */
+.how::before { content: ""; position: absolute; z-index: -1; inset: 4% -10% auto; height: 70%; pointer-events: none; filter: blur(70px); opacity: .55;
+               background: radial-gradient(38% 46% at 22% 40%, #3f6fd8, transparent 70%), radial-gradient(30% 40% at 78% 55%, #2c4f8f, transparent 70%); }
 .how h2 { margin-bottom: 40px; }
 /* small, real-looking previews of what each step looks like on your phone */
 .mini { --screen: #000; --me: #0870e0; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
         font-family: var(--sys); color: #fff; background: var(--screen); border: 1px solid rgb(255 255 255 / .09); border-radius: 22px; padding: 16px; overflow: hidden; }
 .mini .msg { max-width: 88%; }
 .mini.mini--thread { display: flex; flex-direction: column; gap: 3px; padding: 14px 18px 16px; }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: step; }
-.step { counter-increment: step; display: flex; flex-direction: column; gap: 8px; padding: 26px 24px 24px; border-radius: var(--r-xl);
-        background: rgb(255 255 255 / .04); border: 1px solid var(--line); }
-.step::before { content: counter(step); font: 700 44px/1 var(--display); letter-spacing: -0.04em; color: var(--carolina); margin-bottom: 6px; }
-.step h3 { font: 700 24px/1.15 var(--display); letter-spacing: -0.02em; }
-.step > p { color: var(--muted); font-size: 16px; line-height: 1.5; }
-.step > p { margin-bottom: 18px; }
-.step .mini { margin-top: 0; }
+/* the three steps: liquid-glass cards (Cluely-style). Step 1 is the blue card, the other two frosted glass on navy */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.step { --glass: rgb(255 255 255 / .07); position: relative; display: flex; flex-direction: column; gap: 10px; padding: 30px 28px 28px; border-radius: 32px;
+        background: linear-gradient(160deg, rgb(255 255 255 / .12), rgb(255 255 255 / .04) 55%, rgb(255 255 255 / .06));
+        border: 1px solid rgb(255 255 255 / .16);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -1px 0 rgb(255 255 255 / .04), 0 30px 60px -30px rgb(2 8 20 / .75);
+        -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%); }
+.step--blue { background: linear-gradient(165deg, #8fb5ff 0%, #6a98f5 45%, #4f7fe8 100%); border-color: rgb(255 255 255 / .35);
+              box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -18px 40px -20px rgb(30 60 160 / .5), 0 30px 70px -30px rgb(60 110 230 / .7); }
+.step__n { font: 500 13px/1 var(--mono); letter-spacing: .04em; color: rgb(255 255 255 / .6); }
+.step h3 { font: 650 clamp(24px, 2.1vw, 30px)/1.18 var(--display); letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
+.step > p:not(.step__n) { color: rgb(226 236 248 / .82); font-size: 16px; line-height: 1.5; margin-bottom: 18px; }
+.step--blue > p:not(.step__n) { color: rgb(255 255 255 / .9); }
+/* the word in a glass pill, with its icon: Cluely's "listens" */
+.tok { display: inline-flex; align-items: center; gap: .28em; padding: .04em .45em .1em .38em; margin-inline: .04em; border-radius: 999px; vertical-align: baseline;
+       background: rgb(255 255 255 / .14); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), inset 0 0 0 1px rgb(255 255 255 / .18); white-space: nowrap; }
+.tok svg { width: .72em; height: .72em; flex: none; }
+.step--blue .tok { background: rgb(255 255 255 / .24); }
+.step .mini { margin-top: auto; }
+/* inside the glass, each page preview is a translucent dark panel, like Cluely's app window */
+.step .pg { --paper: rgb(9 22 44 / .58); --card: rgb(255 255 255 / .07); --field: rgb(255 255 255 / .06); --edge: rgb(255 255 255 / .14); --ink: #f2f6fb; --wordmark: #fff;
+            --muted: rgb(226 236 248 / .72); --line: rgb(255 255 255 / .3); --brand-ink: #9cc4e4;
+            border: 1px solid rgb(255 255 255 / .14); border-radius: 22px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .12);
+            -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.step--blue .pg { --paper: rgb(24 48 110 / .42); }
 /* each step shows the real frank page for it: light paper, the wordmark, one question, a pill field, the Carolina button */
 .pg { --paper: #f6f9fc; --card: #fff; --field: #fff; --edge: #d5e1ec; --ink: #13294b; --wordmark: #13294b; --muted: #4a5b73; --line: #768aa3; --brand-ink: #00749f;
       position: relative; padding: 20px 18px 16px; background: var(--paper); color: var(--ink); border: 0; font-family: var(--sans); text-align: left; }
@@ -282,7 +314,9 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 /* what frank can and can't touch: a check or a cross, nothing that looks clickable */
 .how__more { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: start; margin-top: 56px; }
 .can { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.can__col { background: rgb(255 255 255 / .04); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 24px; }
+.can__col { padding: 26px; border-radius: 28px; background: linear-gradient(160deg, rgb(255 255 255 / .1), rgb(255 255 255 / .03) 60%);
+             border: 1px solid rgb(255 255 255 / .14); box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 24px 50px -30px rgb(2 8 20 / .7);
+             -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%); }
 .can__col h3 { font: 700 24px/1.1 var(--display); letter-spacing: -0.02em; margin-bottom: 14px; }
 .can__col ul { display: grid; }
 .can__col li { position: relative; padding: 12px 0 12px 32px; border-top: 1px solid var(--line); line-height: 1.45; color: #dbe6f2; font-size: 15.5px; }
@@ -370,6 +404,39 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .end a:not(.wm) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .end a:not(.wm):hover { text-decoration-color: var(--carolina); }
 
+/* ---------- the landing pages' footer (Pally-style): one quiet line, then a giant faded wordmark with message bubbles that drift away from the cursor ---------- */
+.foot { position: relative; overflow: hidden; padding-top: 30px; background: linear-gradient(180deg, var(--bg), #0a1830 70%); }
+.foot__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 40px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.foot__legal { max-width: 72ch; }
+.foot__legal span { color: rgb(169 188 211 / .75); }
+.foot__links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.foot__links a { color: #dbe6f2; text-decoration: none; }
+.foot__links a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--carolina); text-underline-offset: 3px; }
+.foot__top { color: var(--muted) !important; }
+.foot__stage { position: relative; height: clamp(220px, 36vw, 560px); margin-top: clamp(28px, 4vw, 60px); user-select: none; }
+.foot__word { position: absolute; z-index: 1; left: 50%; bottom: 0; transform: translate(-50%, 9%); pointer-events: none; white-space: nowrap;
+              font: 800 clamp(150px, 31vw, 540px)/.8 var(--display); letter-spacing: -0.065em; color: rgb(255 255 255 / .055); }
+.foot__word span { color: rgb(123 175 212 / .13); }
+.foot__bubbles { position: absolute; inset: 0; }
+.fb { position: absolute; display: block; will-change: transform; }
+.fb b { display: block; width: 100%; height: 100%; border-radius: 999px; border-bottom-left-radius: 8px; background: rgb(255 255 255 / .055);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); animation: fb-float 7s ease-in-out infinite alternate; }
+.fb--me b { border-bottom-left-radius: 999px; border-bottom-right-radius: 8px; background: rgb(123 175 212 / .09); }
+@keyframes fb-float { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+.fb--1 { left: 2%;  top: 3%;  width: 13%; aspect-ratio: 2.8; } .fb--1 b { animation-duration: 7.5s; }
+.fb--2 { left: 19%; top: 13%; width: 8%;  aspect-ratio: 2.1; } .fb--2 b { animation-duration: 6.2s; animation-delay: -2s; }
+.fb--3 { left: 32%; top: 0%;  width: 11%; aspect-ratio: 2.4; } .fb--3 b { animation-duration: 8.1s; animation-delay: -4s; }
+.fb--4 { left: 49%; top: 7%;  width: 14%; aspect-ratio: 3.1; } .fb--4 b { animation-duration: 6.8s; animation-delay: -1s; }
+.fb--5 { left: 69%; top: 0%;  width: 9%;  aspect-ratio: 2;   } .fb--5 b { animation-duration: 7.9s; animation-delay: -3s; }
+.fb--6 { left: 84%; top: 11%; width: 12%; aspect-ratio: 2.6; } .fb--6 b { animation-duration: 6.5s; animation-delay: -5s; }
+.fb--7 { left: 1%;  top: 50%; width: 8%;  aspect-ratio: 1.8; } .fb--7 b { animation-duration: 7.2s; animation-delay: -2.5s; }
+.fb--8 { left: 91%; top: 58%; width: 7%;  aspect-ratio: 1.7; } .fb--8 b { animation-duration: 8.4s; animation-delay: -6s; }
+@media (max-width: 700px) {
+  .foot__bar { flex-direction: column; gap: 14px; }
+  .fb--3, .fb--8 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fb b { animation: none; } }
+
 /* ---------- privacy and terms ---------- */
 .legal { padding-block: 132px 112px; }
 .legal__grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: clamp(48px, 7vw, 120px); align-items: start; }
@@ -451,7 +518,7 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 }
 @media (max-width: 700px) {
   .top__bar { height: 60px; }
-  .wm { font-size: 22px; padding: 0 10px 3px; }
+  .wm { font-size: 22px; }
   .can { grid-template-columns: minmax(0, 1fr); }
   .wl { grid-template-columns: minmax(0, 1fr); }
   .wl .btn { width: 100%; }
