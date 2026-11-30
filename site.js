@@ -47,6 +47,33 @@
       }, { rootMargin: '-45% 0px -45% 0px' });
       chapters.forEach((ch) => io.observe(ch));
 
+      // ---- the phone's entrance (Apple-style, tied to the scroll): nothing while any of the hero video is on screen; from the moment its
+      // bottom edge leaves the top of the screen, the next third of a screen of scrolling lifts the phone into place, the time list a beat later ----
+      const stage = day.querySelector('.day__stage');
+      const heroVid = day.querySelector('.hero-video');
+      if (stage && heroVid) {
+        const clamp = (v) => Math.max(0, Math.min(1, v));
+        const ease = (t) => 1 - Math.pow(1 - t, 3);
+        let target = 0, now = 0, raf = 0;
+        const measure = () => {
+          const videoGoneAt = heroVid.getBoundingClientRect().bottom + scrollY; // scrollY at which the video has fully left the screen
+          target = clamp((scrollY - videoGoneAt) / (innerHeight * 0.32));
+        };
+        const paint = () => {
+          now += (target - now) * (reduce ? 1 : 0.16);
+          if (Math.abs(target - now) < 0.001) now = target;
+          const r = ease(now);
+          stage.style.setProperty('--reveal', r.toFixed(4));
+          stage.style.setProperty('--list', ease(clamp((now - 0.35) / 0.65)).toFixed(4));
+          stage.classList.toggle('is-off', now === 0);
+          raf = now !== target ? requestAnimationFrame(paint) : 0;
+        };
+        const update = () => { measure(); if (!raf) raf = requestAnimationFrame(paint); };
+        addEventListener('scroll', update, { passive: true });
+        addEventListener('resize', update, { passive: true });
+        measure(); now = target; paint(); // a reload partway down the page starts at the right place, without animating in
+      }
+
       // phones: each chapter after the first carries its own day of the thread under its words
       for (const ch of chapters) {
         const c = Number(ch.dataset.c);

@@ -86,10 +86,9 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 .day__sky__in::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 18 36 / .72) 0%, rgb(8 18 36 / .35) 50%, transparent 75%); }
 
 /* the hero's background video (Series-style): full-bleed behind the first screen, darker on the left where the headline sits,
-   fading out at the bottom into the week. The poster is this element's background, so something shows before the first frame */
+   with a clean bottom edge (no fade). The poster is this element's background, so something shows before the first frame */
 .hero-video { position: absolute; z-index: -1; inset: 0 0 auto; height: 100svh; min-height: 620px; overflow: hidden; pointer-events: none;
-              background: #070f1d url("media/hero-poster.jpg") 50% 50% / cover no-repeat;
-              -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+              background: #070f1d url("media/hero-poster.jpg") 50% 50% / cover no-repeat; }
 .hero-video__v { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .hero-video::after { content: ""; position: absolute; inset: 0;
                      background: linear-gradient(90deg, rgb(6 13 26 / .82) 0%, rgb(6 13 26 / .6) 30%, rgb(6 13 26 / .18) 55%, rgb(6 13 26 / 0) 72%),
@@ -134,10 +133,14 @@ h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.
 .chapter > p:not(.chapter__when):not(.chapter__lead):not(.chapter__tag):not(.agree):not(.cta-note) { font-size: clamp(17px, 1.4vw, 20px); color: #dbe6f2; max-width: 44ch; }
 
 /* the phone stays pinned in the middle of the screen while the chapters scroll past */
-.day__stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: auto auto; align-items: center; justify-content: end; column-gap: clamp(24px, 3vw, 48px); padding-top: 40px;
-              transition: opacity .7s var(--ease), transform .7s var(--ease), visibility .7s; }
-/* the hero is just the headline: the phone and its time list arrive with the 2:00 pm chapter */
-.js .day[data-c="0"] .day__stage { opacity: 0; visibility: hidden; transform: translateY(28px); }
+.day__stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: auto auto; align-items: center; justify-content: end; column-gap: clamp(24px, 3vw, 48px); padding-top: 40px; }
+/* the phone stays out of the hero. Once the video has left the screen, scrolling lifts it into place, Apple-style: it rises, grows to full size and fades in,
+   tied to the scroll (scroll back up and it goes back down). site.js sets --reveal (the phone) and --list (the time list, a beat later), 0 to 1 */
+.js .day__stage { --reveal: 0; --list: 0; }
+.js .day__stage .phone { opacity: var(--reveal); transform: translate3d(0, calc((1 - var(--reveal)) * 38vh), 0) scale(calc(.84 + .16 * var(--reveal)));
+                         transform-origin: 50% 100%; will-change: transform, opacity; }
+.js .day__stage .day__index { opacity: var(--list); transform: translate3d(0, calc((1 - var(--list)) * 28px), 0); will-change: transform, opacity; }
+.js .day__stage.is-off { visibility: hidden; }
 /* where you are in frank's week; tap to jump */
 .day__index { display: grid; gap: 4px; border-left: 1px solid var(--line); }
 .day__index a { display: grid; gap: 2px; padding: 8px 0 8px 16px; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; color: rgb(255 255 255 / .66);
