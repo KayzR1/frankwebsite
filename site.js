@@ -231,6 +231,21 @@
       new IntersectionObserver(([e]) => { atPlans = e.isIntersecting; set(); }, { threshold: 0.15 }).observe(plans);
     }
 
+    // ---- hero video: never downloaded for reduced motion or data saver (the poster still shows); paused while it's off screen ----
+    const heroVideo = document.querySelector('.hero-video__v');
+    if (heroVideo) {
+      const saveData = navigator.connection && navigator.connection.saveData;
+      if (reduce || saveData) {
+        heroVideo.removeAttribute('autoplay');
+        heroVideo.pause();
+        heroVideo.querySelectorAll('source').forEach((s) => s.remove());
+        heroVideo.load(); // drops anything already requested
+      } else {
+        const tryPlay = () => { const p = heroVideo.play(); if (p && p.catch) p.catch(() => {}); }; // Low Power Mode can refuse: the poster stays
+        new IntersectionObserver(([e]) => { if (e.isIntersecting) tryPlay(); else heroVideo.pause(); }, { threshold: 0.05 }).observe(heroVideo);
+      }
+    }
+
     // ---- footer: the faded message bubbles drift away from the cursor and ease back when it leaves ----
     const stage = document.querySelector('.foot__stage');
     const foot = stage && stage.closest('.foot');

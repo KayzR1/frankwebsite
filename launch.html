@@ -43,6 +43,14 @@
 <main id="main">
   <section class="day" id="texts" aria-label="A week with Frank">
     <div class="day__sky" aria-hidden="true"><div class="day__sky__in"><div class="sky sky--0"></div><div class="sky sky--1"></div><div class="sky sky--2"></div><div class="sky sky--3"></div><div class="sky sky--4"></div></div></div>
+    <!-- the hero's background: a muted loop of Frank in use (Series-style). Phones get a 4:5 crop around the phone; the poster is the CSS background -->
+    <div class="hero-video" aria-hidden="true">
+      <video class="hero-video__v" muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback>
+        <source src="media/hero-phone.mp4" type="video/mp4" media="(max-width: 860px)">
+        <source src="media/hero-1080.webm" type="video/webm">
+        <source src="media/hero-1080.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="wrap day__grid">
       <div class="day__chapters">
         <div class="chapter chapter--hero" id="ch-0" data-c="0" data-time="7:00">

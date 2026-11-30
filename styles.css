@@ -35,8 +35,8 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 @media (max-width: 960px) { :root { --wm-nudge: 2px; } }
 .wm { display: inline-flex; align-items: center; padding: 0; margin-left: var(--wm-nudge, 0px);
       color: #fff; font: 800 26px/1 var(--display); letter-spacing: -0.05em; text-decoration: none; }
-/* the header's logo: its letters as tall as the Join button next to it (44px) */
-.top .wm { font-size: 60px; line-height: 1; transform: translateY(1px); }
+/* the header's logo: 36px type, a clear brand mark that stays smaller than the Join button */
+.top .wm { font-size: 36px; line-height: 1; transform: translateY(2px); } /* centers its letters on the button */
 .wm span { color: var(--carolina); }
 .wm--dark { background: none; padding: 0; color: #fff; }
 .wm--dark span { color: var(--carolina); }
@@ -80,6 +80,15 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 .day:not([data-c]) .sky--0 { opacity: 1; }
 .day__sky__in::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 18 36 / .72) 0%, rgb(8 18 36 / .35) 50%, transparent 75%); }
 
+/* the hero's background video (Series-style): full-bleed behind the first screen, darker on the left where the headline sits,
+   fading out at the bottom into the week. The poster is this element's background, so something shows before the first frame */
+.hero-video { position: absolute; z-index: -1; inset: 0 0 auto; height: 100svh; min-height: 620px; overflow: hidden; pointer-events: none;
+              background: #070f1d url("media/hero-poster.jpg") 50% 50% / cover no-repeat;
+              -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.hero-video__v { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.hero-video::after { content: ""; position: absolute; inset: 0;
+                     background: linear-gradient(90deg, rgb(6 13 26 / .82) 0%, rgb(6 13 26 / .6) 30%, rgb(6 13 26 / .18) 55%, rgb(6 13 26 / 0) 72%),
+                                 linear-gradient(rgb(6 13 26 / .45), rgb(6 13 26 / 0) 22%); }
 .day__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(40px, 7vw, 140px); }
 .chapter { min-height: 100svh; display: grid; align-content: center; gap: 20px; padding-block: 120px 80px; max-width: 620px; }
 .chapter--hero { gap: 26px; }
@@ -538,7 +547,7 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 @media (max-width: 700px) {
   .top__bar { height: 60px; }
   .wm { font-size: 22px; }
-  .top .wm { font-size: 60px; }
+  .top .wm { font-size: 36px; }
   .can { grid-template-columns: minmax(0, 1fr); }
   .wl { grid-template-columns: minmax(0, 1fr); }
   .wl .btn { width: 100%; }
@@ -549,4 +558,12 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
   .ask__row { animation: none; width: auto; flex-wrap: wrap; justify-content: center; padding-inline: 16px; }
   .ask__row li[aria-hidden] { display: none; }
   .js .day__stage .grp.is-new > * { animation: none; }
+}
+
+/* ---------- the hero video on tablets and phones: a 4:5 crop around the phone at the top, the headline over its faded bottom ---------- */
+@media (max-width: 860px) {
+  .hero-video { height: auto; min-height: 0; aspect-ratio: 4 / 5; max-height: 88svh; background-image: url("media/hero-poster-phone.jpg");
+                -webkit-mask-image: linear-gradient(#000 62%, transparent 98%); mask-image: linear-gradient(#000 62%, transparent 98%); }
+  .hero-video::after { background: linear-gradient(rgb(6 13 26 / .5), rgb(6 13 26 / 0) 20%, rgb(6 13 26 / 0) 48%, rgb(6 13 26 / .55) 80%); }
+  .chapter--hero { padding-top: calc(min(125vw, 88svh) - 190px); }
 }
