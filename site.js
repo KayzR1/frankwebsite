@@ -67,8 +67,8 @@
       }, { rootMargin: '-45% 0px -45% 0px' });
       chapters.forEach((ch) => io.observe(ch));
 
-      // ---- the phone's entrance (Apple-style, tied to the scroll): it rises in as the hero video leaves, and is fully in by the time 2:00 pm reaches the
-      // middle of the screen, the time list a beat later ----
+      // ---- the phone's entrance (Apple-style, tied to the scroll): it rises in once the hero video has left the screen, and is fully in by the time
+      // 2:00 pm reaches the upper quarter, the time list a beat later ----
       const stage = day.querySelector('.day__stage');
       const heroVid = day.querySelector('.hero-video');
       const firstWhen = day.querySelector('#ch-1 .chapter__when');
@@ -77,11 +77,14 @@
         const ease = (t) => 1 - Math.pow(1 - t, 3);
         let target = 0, now = 0, raf = 0;
         const measure = () => {
-          // it starts rising once the hero video is half off the screen (the video's bottom edge, at the end of its fade, reaches the middle),
-          // and is fully in by the time the 2:00 pm heading ("Monday 2:00pm") reaches the middle, so the phone and the words arrive together
-          const startAt = heroVid.getBoundingClientRect().bottom + scrollY - innerHeight * 0.5;
-          const when = firstWhen ? firstWhen.getBoundingClientRect().top + scrollY - innerHeight * 0.5 : startAt + innerHeight * 0.3;
-          const fullAt = Math.max(when, startAt + innerHeight * 0.15); // at least a little scroll, so it never just pops
+          // it waits until the hero video has left the screen (its fade, below the first screen, is past the top but for a faint tail) and
+          // 2:00 pm is in the upper half, then rises in, fully in once the 2:00 pm heading ("Monday 2:00pm") is in the upper quarter
+          const box = heroVid.getBoundingClientRect();
+          const fade = parseFloat(getComputedStyle(heroVid).getPropertyValue('--fade')) / 100 * innerHeight || 0;
+          const videoGone = box.bottom + scrollY - fade * 0.6;
+          const whenTop = firstWhen ? firstWhen.getBoundingClientRect().top + scrollY : videoGone + innerHeight * 0.7;
+          const startAt = Math.max(videoGone, whenTop - innerHeight * 0.45);
+          const fullAt = Math.max(whenTop - innerHeight * 0.25, startAt + innerHeight * 0.1); // at least a little scroll, so it never just pops
           target = clamp((scrollY - startAt) / (fullAt - startAt));
         };
         const paint = () => {
@@ -333,24 +336,6 @@
       foot.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; kick(); }, { passive: true });
       foot.addEventListener('pointerleave', () => { px = py = null; kick(); });
       addEventListener('scroll', () => { if (px !== null) kick(); }, { passive: true }); // the page moving under a still cursor counts too
-    }
-
-    // ---- liquid glass: the sheen on each glass card follows the cursor (eased), and settles back when it leaves ----
-    if (!reduce && matchMedia('(hover: hover)').matches) {
-      document.querySelectorAll('.step, .about .contact').forEach((card) => {
-        let x = 30, y = 0, tx = 30, ty = 0, raf = 0;
-        const tick = () => {
-          x += (tx - x) * 0.18; y += (ty - y) * 0.18;
-          card.style.setProperty('--mx', x.toFixed(1) + '%'); card.style.setProperty('--my', y.toFixed(1) + '%');
-          raf = Math.abs(tx - x) > 0.2 || Math.abs(ty - y) > 0.2 ? requestAnimationFrame(tick) : 0;
-        };
-        const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
-        card.addEventListener('pointermove', (e) => {
-          const r = card.getBoundingClientRect();
-          tx = ((e.clientX - r.left) / r.width) * 100; ty = ((e.clientY - r.top) / r.height) * 100; go();
-        }, { passive: true });
-        card.addEventListener('pointerleave', () => { tx = 30; ty = 0; go(); });
-      });
     }
 
     // ---- one gentle reveal for the sections after the week ----
