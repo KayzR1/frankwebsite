@@ -95,16 +95,19 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
    (61.9vw tall), sits at the top and fades into the dark box below it; the box (and its fade into the blue) stays as tall as before */
 .hero-video__v { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 @media (min-width: 861px) {
-  /* the poster (shown before the first frame) sits under the video in the same place and fades out with it, so neither leaves an edge */
-  .hero-video { background: #070f1d;
-                /* a long, eased fade from the dark into the sky below (the short one read as a hard line on laptop screens) */
-                -webkit-mask-image: linear-gradient(#000 calc(100% - 40vh), rgb(0 0 0 / .82) calc(100% - 30vh), rgb(0 0 0 / .52) calc(100% - 19vh), rgb(0 0 0 / .22) calc(100% - 9vh), transparent);
-                mask-image: linear-gradient(#000 calc(100% - 40vh), rgb(0 0 0 / .82) calc(100% - 30vh), rgb(0 0 0 / .52) calc(100% - 19vh), rgb(0 0 0 / .22) calc(100% - 9vh), transparent); }
-  .hero-video::before { content: ""; position: absolute; inset: 0 0 auto; height: min(100%, 61.9vw); background: url("media/hero-poster.jpg") 50% 50% / cover no-repeat; }
-  .hero-video::before, .hero-video__v { -webkit-mask-image: linear-gradient(#000 45%, rgb(0 0 0 / .55) 72%, rgb(0 0 0 / .18) 88%, transparent);
-                                        mask-image: linear-gradient(#000 45%, rgb(0 0 0 / .55) 72%, rgb(0 0 0 / .18) 88%, transparent); }
-  .hero-video__v { position: relative; height: min(100%, 61.9vw); }
+  /* The first screen (--first) is solid video, with no fade in view. Below it the box runs on for --fade and eases out there, into the sky,
+     so the video only melts into the blue once you scroll. The video covers the first screen and reaches a little into the fade (so its
+     bottom edge never shows), but no taller than it must, to keep the zoom down; the poster (before the first frame) sits under it the same way */
+  .hero-video { --first: 100svh; --fade: 24vh; height: max(calc(var(--first) + var(--fade)), 620px); min-height: 0; background: #070f1d;
+                -webkit-mask-image: linear-gradient(#000 var(--first), rgb(0 0 0 / .8) calc(var(--first) + var(--fade) * .25), rgb(0 0 0 / .45) calc(var(--first) + var(--fade) * .5), rgb(0 0 0 / .15) calc(var(--first) + var(--fade) * .75), transparent);
+                mask-image: linear-gradient(#000 var(--first), rgb(0 0 0 / .8) calc(var(--first) + var(--fade) * .25), rgb(0 0 0 / .45) calc(var(--first) + var(--fade) * .5), rgb(0 0 0 / .15) calc(var(--first) + var(--fade) * .75), transparent); }
+  .hero-video::before { content: ""; position: absolute; inset: 0 0 auto; background: url("media/hero-poster.jpg") 50% 50% / cover no-repeat; }
+  .hero-video::before, .hero-video__v { height: max(calc(var(--first) + 12vh), min(100%, 61.9vw));
+                                        -webkit-mask-image: linear-gradient(#000 var(--first), transparent); mask-image: linear-gradient(#000 var(--first), transparent); }
+  .hero-video__v { position: relative; }
   .hero-video.has-frame::before { content: none; }
+  /* room for that fade: the 2:00 pm chapter starts a little lower, so the video is gone before its heading reaches the top of the screen */
+  #ch-1 { margin-top: 15vh; }
 }
 .hero-video::after { content: ""; position: absolute; inset: 0;
                      background: linear-gradient(90deg, rgb(6 13 26 / .82) 0%, rgb(6 13 26 / .6) 30%, rgb(6 13 26 / .18) 55%, rgb(6 13 26 / 0) 72%),
