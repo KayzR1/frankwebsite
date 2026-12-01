@@ -338,24 +338,6 @@
       addEventListener('scroll', () => { if (px !== null) kick(); }, { passive: true }); // the page moving under a still cursor counts too
     }
 
-    // ---- liquid glass: the sheen on each glass card follows the cursor (eased), and settles back when it leaves ----
-    if (!reduce && matchMedia('(hover: hover)').matches) {
-      document.querySelectorAll('.step, .about .contact').forEach((card) => {
-        let x = 30, y = 0, tx = 30, ty = 0, raf = 0;
-        const tick = () => {
-          x += (tx - x) * 0.18; y += (ty - y) * 0.18;
-          card.style.setProperty('--mx', x.toFixed(1) + '%'); card.style.setProperty('--my', y.toFixed(1) + '%');
-          raf = Math.abs(tx - x) > 0.2 || Math.abs(ty - y) > 0.2 ? requestAnimationFrame(tick) : 0;
-        };
-        const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
-        card.addEventListener('pointermove', (e) => {
-          const r = card.getBoundingClientRect();
-          tx = ((e.clientX - r.left) / r.width) * 100; ty = ((e.clientY - r.top) / r.height) * 100; go();
-        }, { passive: true });
-        card.addEventListener('pointerleave', () => { tx = 30; ty = 0; go(); });
-      });
-    }
-
     // ---- one gentle reveal for the sections after the week ----
     if (!reduce) {
       const els = document.querySelectorAll('.steps, .how__more, .join__grid');
