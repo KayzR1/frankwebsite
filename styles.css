@@ -661,15 +661,22 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .hero { position: relative; isolation: isolate; padding: 0; }
 .hero--plain .chapter--hero { min-height: 92svh; }
 /* the video fades out inside the first screen: the story below starts on plain black, with nothing of the clip behind it */
+/* desktop: the first screen is all video, edge to edge. The clip runs 18vh past it and fades out there, so the black (and the week) only
+   shows once you scroll. The week's own background stays clear at the top for that fade */
+.hero, .hero .chapter--hero { min-height: 100svh; }
 @media (min-width: 861px) {
-  .hero .hero-video { --first: 100svh; --fade: 0px; height: 100svh; min-height: 620px; background-color: #000; -webkit-mask-image: none; mask-image: none; }
-  .hero .hero-video::before, .hero .hero-video__v { height: 100%; -webkit-mask-image: linear-gradient(#000 55%, transparent 98%); mask-image: linear-gradient(#000 55%, transparent 98%); }
+  .hero .hero-video { height: calc(100svh + 18vh); min-height: 0; background-color: #000;
+                      -webkit-mask-image: linear-gradient(#000 calc(100% - 18vh), rgb(0 0 0 / .55) calc(100% - 9vh), transparent);
+                      mask-image: linear-gradient(#000 calc(100% - 18vh), rgb(0 0 0 / .55) calc(100% - 9vh), transparent); }
+  .hero .hero-video::before, .hero .hero-video__v { height: 100%; -webkit-mask-image: none; mask-image: none; object-position: 50% 40%; }
+  .hero .hero-video::before { background-position: 50% 40%; }
 }
+
 
 /* ---------- a week with Frank (Tomo-style): the screen pins, the phone holds still, the words fade from one moment to the next ----------
    site.js marks the moment in view with .is-on (the words, its line in the list, its texts on the phone). --beat is how much scrolling
    each moment gets. The marks are the targets for #ch-0 to #ch-4, one in the middle of each moment's stretch */
-.story { --n: 5; --beat: 75svh; position: relative; z-index: 1; padding: 0; background: var(--bg); }
+.story { --n: 5; --beat: 75svh; position: relative; z-index: 1; padding: 0; }
 .js .story { height: calc(100svh + var(--n) * var(--beat)); }
 .story__mark { --i: 0; position: absolute; left: 0; width: 1px; height: 1px; top: calc(var(--i) * var(--beat) + var(--beat) * .5 + 84px); pointer-events: none; }
 .story__mark:nth-child(2) { --i: 1; } .story__mark:nth-child(3) { --i: 2; } .story__mark:nth-child(4) { --i: 3; } .story__mark:nth-child(5) { --i: 4; }
