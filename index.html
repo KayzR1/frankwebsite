@@ -47,7 +47,11 @@
     <div class="hero-video" aria-hidden="true">
       <video class="hero-video__v" muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback>
         <source src="media/hero-phone-steady.mp4" type="video/mp4" media="(max-width: 860px)">
-        <source src="media/hero-1080.webm" type="video/webm">
+        <!-- laptops and desktops: 4K on sharp (Retina) or very wide screens, 1440p otherwise. AV1 first, HEVC for Safari on Macs without AV1, H.264 last -->
+        <source src="media/hero-2160.webm" type='video/webm; codecs="av01.0.12M.08"' media="(min-width: 1700px), (min-resolution: 1.5dppx)">
+        <source src="media/hero-2160.mp4" type='video/mp4; codecs="hvc1.1.6.L150.B0"' media="(min-width: 1700px), (min-resolution: 1.5dppx)">
+        <source src="media/hero-1440.webm" type='video/webm; codecs="av01.0.12M.08"'>
+        <source src="media/hero-1440.mp4" type='video/mp4; codecs="hvc1.1.6.L150.B0"'>
         <source src="media/hero-1080.mp4" type="video/mp4">
       </video>
     </div>
