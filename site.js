@@ -25,93 +25,50 @@
   count('view');
 
   document.addEventListener('DOMContentLoaded', () => {
-    // ---- the week: whichever chapter is in the middle of the screen sets the sky, the phone's clock and how far the thread has got ----
-    const day = document.querySelector('.day');
-    if (day) {
-      const chapters = [...day.querySelectorAll('.chapter[data-c]')];
-      const groups = [...day.querySelectorAll('.day__stage .grp[data-g]')];
-      const clock = day.querySelector('.phone__clock');
-      const msgs = day.querySelector('.phone__msgs');
-      const track = day.querySelector('.phone__track');
-      // keep the newest message in view: slide the thread up (a transform, so nothing around it moves)
-      const follow = () => {
-        const g = groups.find((x) => Number(x.dataset.g) === current);
-        if (!g || !msgs || !track) return;
-        const shift = Math.max(0, g.offsetTop + g.offsetHeight + 10 - msgs.clientHeight);
-        track.style.transform = `translateY(${-shift}px)`;
-      };
-      addEventListener('resize', follow, { passive: true });
-      // on narrow screens the phone sits under the hero and stays on Monday morning; each chapter shows its own day instead
-      const wide = matchMedia('(min-width: 861px)');
+    // ---- a week with Frank (Tomo-style): the section pins for one screen while you scroll through it. How far you are through it picks the moment:
+    // its words fade in on the left, its line in the list lights up, and the phone (which holds still) shows that moment's texts ----
+    const story = document.querySelector('.story');
+    if (story) {
+      const beats = [...story.querySelectorAll('.story__beat')];
+      const links = [...story.querySelectorAll('.story__index a')];
+      const groups = [...story.querySelectorAll('.grp[data-g]')];
+      const clock = story.querySelector('.phone__clock');
+      const times = beats.map((b) => (b.querySelector('.chapter__when')?.childNodes[1]?.textContent || '').trim());
+      const n = beats.length;
       let current = -1;
-      const show = (sky) => {
-        day.dataset.c = String(sky);
-        const c = wide.matches ? sky : 0;
+      const show = (c) => {
         if (c === current) return;
-        const forward = c > current;
         current = c;
-        const ch = chapters.find((x) => Number(x.dataset.c) === c);
-        if (ch && clock) clock.textContent = ch.dataset.time;
-        for (const g of groups) {
-          const k = Number(g.dataset.g);
-          g.classList.toggle('is-on', k <= c);
-          // only the day you just scrolled into types itself out; going back up just shows what was there
-          g.classList.toggle('is-new', forward && k === c);
-        }
-        follow();
+        story.dataset.c = String(c);
+        beats.forEach((b, i) => { b.classList.toggle('is-on', i === c); b.setAttribute('aria-hidden', String(i !== c)); });
+        links.forEach((a, i) => a.classList.toggle('is-on', i === c));
+        groups.forEach((g) => g.classList.toggle('is-on', Number(g.dataset.g) === c));
+        if (clock && times[c]) clock.textContent = times[c];
       };
-      show(0);
-      wide.addEventListener('change', () => show(Number(day.dataset.c) || 0));
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) if (e.isIntersecting) show(Number(e.target.dataset.c));
-      }, { rootMargin: '-45% 0px -45% 0px' });
-      chapters.forEach((ch) => io.observe(ch));
-
-      // ---- the phone's entrance (Apple-style, tied to the scroll): it rises in once the hero video has left the screen, and is fully in by the time
-      // 2:00 pm reaches the upper quarter, the time list a beat later ----
-      const stage = day.querySelector('.day__stage');
-      const heroVid = day.querySelector('.hero-video');
-      const firstWhen = day.querySelector('#ch-1 .chapter__when');
-      if (stage && heroVid) {
-        const clamp = (v) => Math.max(0, Math.min(1, v));
-        const ease = (t) => 1 - Math.pow(1 - t, 3);
-        let target = 0, now = 0, raf = 0;
-        const measure = () => {
-          // it waits until the hero video has left the screen (its fade, below the first screen, is past the top but for a faint tail) and
-          // 2:00 pm is in the upper half, then rises in, fully in once the 2:00 pm heading ("Monday 2:00pm") is in the upper quarter
-          const box = heroVid.getBoundingClientRect();
-          const fade = parseFloat(getComputedStyle(heroVid).getPropertyValue('--fade')) / 100 * innerHeight || 0;
-          const videoGone = box.bottom + scrollY - fade * 0.6;
-          const whenTop = firstWhen ? firstWhen.getBoundingClientRect().top + scrollY : videoGone + innerHeight * 0.7;
-          const startAt = Math.max(videoGone, whenTop - innerHeight * 0.45);
-          const fullAt = Math.max(whenTop - innerHeight * 0.25, startAt + innerHeight * 0.1); // at least a little scroll, so it never just pops
-          target = clamp((scrollY - startAt) / (fullAt - startAt));
-        };
-        const paint = () => {
-          now += (target - now) * (reduce ? 1 : 0.22);
-          if (Math.abs(target - now) < 0.001) now = target;
-          const r = ease(now);
-          stage.style.setProperty('--reveal', r.toFixed(4));
-          stage.style.setProperty('--list', ease(clamp((now - 0.35) / 0.65)).toFixed(4));
-          stage.classList.toggle('is-off', now === 0);
-          raf = now !== target ? requestAnimationFrame(paint) : 0;
-        };
-        const update = () => { measure(); if (!raf) raf = requestAnimationFrame(paint); };
-        addEventListener('scroll', update, { passive: true });
-        addEventListener('resize', update, { passive: true });
-        measure(); now = target; paint(); // a reload partway down the page starts at the right place, without animating in
-      }
-
-      // phones: each chapter after the first carries its own day of the thread under its words
-      for (const ch of chapters) {
-        const c = Number(ch.dataset.c);
-        const src = groups.find((g) => Number(g.dataset.g) === c);
-        if (!src || c === 0) continue;
-        const copy = src.cloneNode(true);
-        copy.classList.remove('is-on', 'is-new');
-        copy.setAttribute('aria-hidden', 'true');
-        ch.insertBefore(copy, ch.querySelector('.btn')); // the thread sits above a chapter's button
-      }
+      const pick = () => {
+        const range = story.offsetHeight - innerHeight; // the scrolling the section is pinned for
+        const into = scrollY - (story.getBoundingClientRect().top + scrollY);
+        const p = range > 0 ? Math.max(0, Math.min(0.9999, into / range)) : 0;
+        show(Math.floor(p * n));
+      };
+      // phones: scale the phone to fit the room under the words (its own size stays, so its texts don't get cramped)
+      const phone = story.querySelector('.phone');
+      const stageEl = story.querySelector('.story__stage');
+      const narrow = matchMedia('(max-width: 860px)');
+      const fit = () => {
+        if (!phone || !stageEl) return;
+        if (!narrow.matches) return phone.style.removeProperty('--k');
+        phone.style.setProperty('--k', '1');
+        const room = stageEl.getBoundingClientRect().bottom - phone.getBoundingClientRect().top - 10;
+        phone.style.setProperty('--k', Math.max(0.5, Math.min(1, room / phone.offsetHeight)).toFixed(3));
+      };
+      addEventListener('resize', fit, { passive: true });
+      fit();
+      let queued = false;
+      const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; pick(); }); } };
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll, { passive: true });
+      pick();
     }
 
     // ---- the header turns solid once you scroll ----

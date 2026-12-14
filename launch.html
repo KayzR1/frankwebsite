@@ -38,55 +38,65 @@
 <header class="top">
   <div class="wrap top__bar">
     <a class="wm" href="#main">frank<span>.</span></a>
-    <nav class="top__right" aria-label="Site"><a class="top__link" href="about">About</a><a class="btn btn--sm" href="https://app.justtextfrank.com/join">Try free</a></nav>
+    <nav class="top__right" aria-label="Site"><a class="top__link" href="about">About</a><a class="btn btn--sm btn--light" href="https://app.justtextfrank.com/join"><img class="btn__im" src="media/imessage.svg" alt="" width="26" height="26">Try free</a></nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="day" id="texts" aria-label="A week with Frank">
-    <div class="day__sky" aria-hidden="true"><div class="day__sky__in"><div class="sky sky--0"></div><div class="sky sky--1"></div><div class="sky sky--2"></div><div class="sky sky--3"></div><div class="sky sky--4"></div></div></div>
-    <!-- the hero's background: a muted loop of Frank in use (Series-style). Phones get a 4:5 crop around the phone; the poster is the CSS background -->
-    <div class="hero-video" aria-hidden="true">
-      <video class="hero-video__v" muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback>
-        <source src="media/hero-phone-steady.mp4" type="video/mp4" media="(max-width: 860px)">
-        <source src="media/hero-1080.webm" type="video/webm">
-        <source src="media/hero-1080.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="wrap day__grid">
-      <div class="day__chapters">
-        <div class="chapter chapter--hero" id="ch-0" data-c="0" data-time="7:00">
+  <section class="hero hero--plain" aria-label="Frank">
+    <div class="wrap">
+        <div class="chapter chapter--hero">
           <h1>Know where you stand in every class.</h1>
           <p class="hero-line">Your Canvas, in iMessage. Frank texts you what's due before you ask.</p>
-          <a class="btn btn--light" href="https://app.justtextfrank.com/join"><svg class="btn__im" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="im1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cf37f"/><stop offset="1" stop-color="#1fbf3f"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#im1)"/><path d="M20 9.5c6.9 0 12.5 4.3 12.5 9.7S26.9 29 20 29c-1.3 0-2.6-.2-3.8-.5-1.7 1.4-3.9 2.3-6.3 2.5 1.1-1.1 1.8-2.4 2.1-3.8-3.2-1.8-5.3-4.6-5.3-8 0-5.4 5.6-9.7 13.3-9.7z" fill="#fff"/></svg>Try Frank free for 2 weeks</a>
+          <a class="btn btn--light" href="https://app.justtextfrank.com/join"><img class="btn__im" src="media/imessage.svg" alt="" width="26" height="26">Try Frank free for 2 weeks</a>
           <p class="cta-note"><span>No card</span><span>About a minute to set up</span><span>iPhone only</span></p>
           <p class="agree">By texting Frank, you agree to our <a href="terms">Terms</a> and <a href="privacy">Privacy Policy</a>.</p>
         </div>
-        <div class="chapter" id="ch-1" data-c="1" data-time="2:00">
-          <p class="chapter__when"><span>Monday</span>2:00<small>pm</small></p>
-          <h2>A heads up before every deadline.</h2>
+    </div>
+  </section>
+
+  <!-- A week with Frank (Tomo-style): the screen pins while you scroll. The phone stays still; the words on the left fade from one moment to
+       the next and the phone shows that moment's texts. Without the script it's just the five moments, one under the other -->
+  <section class="story" id="texts" aria-label="A week with Frank" data-c="0">
+    <i class="story__mark" id="ch-0"></i><i class="story__mark" id="ch-1"></i><i class="story__mark" id="ch-2"></i><i class="story__mark" id="ch-3"></i><i class="story__mark" id="ch-4"></i>
+    <div class="story__stage">
+      <div class="wrap story__grid">
+        <div class="story__copy">
+          <div class="story__beats">
+          <div class="story__beat" data-c="0">
+            <p class="chapter__when"><span>Monday</span>7:00<small>am</small></p>
+            <h2>Your day, before you ask.</h2>
+            <p class="story__sub">A short text every morning: what's due, what's missing and your first class.</p>
+          </div>
+          <div class="story__beat" data-c="1" aria-hidden="true">
+            <p class="chapter__when"><span>Monday</span>2:00<small>pm</small></p>
+            <h2>A heads up before every deadline.</h2>
+            <p class="story__sub">A day before and three hours before, so nothing sneaks up at 11:58.</p>
+          </div>
+          <div class="story__beat" data-c="2" aria-hidden="true">
+            <p class="chapter__when"><span>Monday</span>6:45<small>pm</small></p>
+            <h2>Missed something? You find out that night.</h2>
+            <p class="story__sub">If Canvas marks it missing, Frank tells you while you can still turn it in.</p>
+          </div>
+          <div class="story__beat" data-c="3" aria-hidden="true">
+            <p class="chapter__when"><span>Monday</span>9:12<small>pm</small></p>
+            <h2>What you need on the final.</h2>
+            <p class="story__sub">Real math from your Canvas grades and weights. Ask like you'd ask a friend.</p>
+          </div>
+          <div class="story__beat" data-c="4" aria-hidden="true">
+            <p class="chapter__when"><span>Sunday</span>6:00<small>pm</small></p>
+            <h2>Your week, every Sunday.</h2>
+            <p class="story__sub">Everything due in the next seven days, and how your grades moved.</p>
+          </div>
+          </div>
+          <nav class="story__index" aria-label="Frank's week">
+            <a href="#ch-0" data-c="0"><span>7:00 am</span>Morning brief</a>
+            <a href="#ch-1" data-c="1"><span>2:00 pm</span>Nudge</a>
+            <a href="#ch-2" data-c="2"><span>6:45 pm</span>Missing</a>
+            <a href="#ch-3" data-c="3"><span>9:12 pm</span>Grade math</a>
+            <a href="#ch-4" data-c="4"><span>Sunday</span>Week ahead</a>
+          </nav>
         </div>
-        <div class="chapter" id="ch-2" data-c="2" data-time="6:45">
-          <p class="chapter__when"><span>Monday</span>6:45<small>pm</small></p>
-          <h2>Missed something? You find out that night.</h2>
-        </div>
-        <div class="chapter" id="ch-3" data-c="3" data-time="9:12">
-          <p class="chapter__when"><span>Monday</span>9:12<small>pm</small></p>
-          <h2>What you need on the final.</h2>
-        </div>
-        <div class="chapter" id="ch-4" data-c="4" data-time="6:00">
-          <p class="chapter__when"><span>Sunday</span>6:00<small>pm</small></p>
-          <h2>Your week, every Sunday.</h2>
-          <a class="btn btn--light" href="https://app.justtextfrank.com/join"><svg class="btn__im" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="im2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cf37f"/><stop offset="1" stop-color="#1fbf3f"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#im2)"/><path d="M20 9.5c6.9 0 12.5 4.3 12.5 9.7S26.9 29 20 29c-1.3 0-2.6-.2-3.8-.5-1.7 1.4-3.9 2.3-6.3 2.5 1.1-1.1 1.8-2.4 2.1-3.8-3.2-1.8-5.3-4.6-5.3-8 0-5.4 5.6-9.7 13.3-9.7z" fill="#fff"/></svg>Try Frank free for 2 weeks</a>
-        </div>
-      </div>
-      <div class="day__stage">
-        <nav class="day__index" aria-label="Frank's week">
-          <a href="#ch-1"><span>2:00 pm</span>Nudge</a>
-          <a href="#ch-2"><span>6:45 pm</span>Missing</a>
-          <a href="#ch-3"><span>9:12 pm</span>Grade math</a>
-          <a href="#ch-4"><span>Sunday</span>Week ahead</a>
-        </nav>
         <figure class="phone" aria-label="Your iMessage thread with Frank over one week">
           <div class="phone__screen">
             <div class="phone__status" aria-hidden="true"><span class="phone__clock">7:00</span><span class="phone__icons"><svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .2 10.6 10.6 0 0 0 .7 3.2L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.9c1.3 0 2.5.5 3.4 1.3l1.4-1.4A6.8 6.8 0 0 0 8 4.1a6.8 6.8 0 0 0-4.8 1.9l1.4 1.4c.9-.8 2.1-1.3 3.4-1.3zM8 10.6l2-2a2.9 2.9 0 0 0-4 0z"/></svg><svg viewBox="0 0 27 13" width="25" height="12"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" opacity=".45"/></svg></span></div>
@@ -96,46 +106,44 @@
               <span class="phone__video"><svg viewBox="0 0 22 14" width="20" height="13"><rect x="1" y="1" width="14" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 5.5 5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
             </div>
             <div class="phone__msgs">
-              <div class="phone__track">
-              <div class="grp" data-g="0">
-                <p class="stamp"><b>Mon, Oct 19</b> 7:00 AM</p>
-                <p class="msg msg--frank">Due today: ENGL 150 Reading response 6, 5:00 PM.
+                <div class="grp" data-g="0">
+                  <p class="stamp"><b>Mon, Oct 19</b> 7:00 AM</p>
+                  <p class="msg msg--frank">Due today: ENGL 150 Reading response 6, 5:00 PM.
 Classes: 9:05–9:55 AM DATA 101 (Phillips 215)
 Due in the next 48h:
 - Tue 11:59 PM ECON 210: Problem Set 4</p>
-                <p class="msg msg--me">/brief 8:00</p>
-                <p class="msg msg--frank">Morning brief set to 8:00 AM.</p>
-              </div>
-              <div class="grp" data-g="1">
-                <p class="stamp"><b>Mon, Oct 19</b> 2:00 PM</p>
-                <p class="msg msg--frank">Due in 3h (Mon 5:00 PM): Reading response 6 [ENGL 150]</p>
-              </div>
-              <div class="grp" data-g="2">
-                <p class="stamp"><b>Mon, Oct 19</b> 6:45 PM</p>
-                <p class="msg msg--frank">Missing work (Canvas marked these missing):
+                  <p class="msg msg--me">/brief 8:00</p>
+                  <p class="msg msg--frank">Morning brief set to 8:00 AM.</p>
+                </div>
+                <div class="grp" data-g="1">
+                  <p class="stamp"><b>Mon, Oct 19</b> 2:00 PM</p>
+                  <p class="msg msg--frank">Due in 3h (Mon 5:00 PM): Reading response 6 [ENGL 150]</p>
+                </div>
+                <div class="grp" data-g="2">
+                  <p class="stamp"><b>Mon, Oct 19</b> 6:45 PM</p>
+                  <p class="msg msg--frank">Missing work (Canvas marked these missing):
 - ENGL 150: Reading response 6 (was due Oct 19)</p>
-                <p class="msg msg--me">omg submitting rn</p>
-              </div>
-              <div class="grp" data-g="3">
-                <p class="stamp"><b>Mon, Oct 19</b> 9:12 PM</p>
-                <p class="msg msg--me">am i cooked in econ</p>
-                <p class="msg msg--frank msg--tap">not cooked. you're at 87.4% in ECON 210 and the final's 25% of your grade, so an 86 keeps your B+.<span class="tap" role="img" aria-label="You loved this message"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 14.2S1.6 10.3 1.6 5.9C1.6 3.8 3.2 2.4 5 2.4c1.2 0 2.3.6 3 1.7.7-1.1 1.8-1.7 3-1.7 1.8 0 3.4 1.4 3.4 3.5 0 4.4-6.4 8.3-6.4 8.3z" fill="currentColor"/></svg></span></p>
-                <p class="msg msg--me">what about an A-</p>
-                <p class="msg msg--frank">you'd need a 98 on the final.</p>
-                <p class="msg msg--me">86 it is</p>
-                <p class="receipt">Read 9:13 PM</p>
-              </div>
-              <div class="grp" data-g="4">
-                <p class="stamp"><b>Sun, Oct 25</b> 6:00 PM</p>
-                <p class="msg msg--frank">Your week ahead, through Sun Nov 1.
+                  <p class="msg msg--me">omg submitting rn</p>
+                </div>
+                <div class="grp" data-g="3">
+                  <p class="stamp"><b>Mon, Oct 19</b> 9:12 PM</p>
+                  <p class="msg msg--me">am i cooked in econ</p>
+                  <p class="msg msg--frank msg--tap">not cooked. you're at 87.4% in ECON 210 and the final's 25% of your grade, so an 86 keeps your B+.<span class="tap" role="img" aria-label="You loved this message"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 14.2S1.6 10.3 1.6 5.9C1.6 3.8 3.2 2.4 5 2.4c1.2 0 2.3.6 3 1.7.7-1.1 1.8-1.7 3-1.7 1.8 0 3.4 1.4 3.4 3.5 0 4.4-6.4 8.3-6.4 8.3z" fill="currentColor"/></svg></span></p>
+                  <p class="msg msg--me">what about an A-</p>
+                  <p class="msg msg--frank">you'd need a 98 on the final.</p>
+                  <p class="msg msg--me">86 it is</p>
+                  <p class="receipt">Read 9:13 PM</p>
+                </div>
+                <div class="grp" data-g="4">
+                  <p class="stamp"><b>Sun, Oct 25</b> 6:00 PM</p>
+                  <p class="msg msg--frank">Your week ahead, through Sun Nov 1.
 Due:
 Tue 11:59 PM - ECON 210: Problem Set 5
 Thu 11:59 PM - DATA 101: Lab 6
 Fri 10:10 AM - STOR 155: Quiz 4
 Grade changes this week:
 - ECON 210: 86.2% -> 87.4% (B+)</p>
-              </div>
-              </div>
+                </div>
             </div>
             <div class="phone__input" aria-hidden="true"><span class="phone__plus"><svg viewBox="0 0 14 14" width="13" height="13"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="phone__field">iMessage<svg viewBox="0 0 16 14" width="15" height="13"><path d="M2 5v4M5 2.5v9M8 4v6M11 1.5v11M14 5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
           </div>
@@ -165,7 +173,7 @@ Grade changes this week:
     <div class="wrap">
       <h2 id="how-h">Setup takes about a minute.</h2>
       <ol class="steps">
-        <li class="step step--blue">
+        <li class="step">
           <h3>Sign up</h3>
           <p>Tap Try Frank free. It asks for your name, email and phone number. That's it.</p>
           <div class="mini pg" aria-hidden="true">
@@ -189,13 +197,13 @@ Grade changes this week:
         </li>
         <li class="step">
           <h3>Connect your Canvas</h3>
-          <p>Make a Canvas token in about 30 seconds and paste it in. Frank texts you as soon as you're connected.</p>
+          <p>Log in to Canvas with your Onyen, approve Duo and tap Authorize. Frank texts you as soon as you're in.</p>
           <div class="mini pg" aria-hidden="true">
             <i class="pg__bar pg__bar--c"></i><p class="pg__wm">frank<i>.</i></p>
-            <p class="pg__q">Create your Canvas token</p>
-            <p class="pg__sub">Takes about 30 seconds, once. Frank only reads your courses, grades and due dates.</p>
-            <ol class="pg__hints"><li><b>1</b>Scroll to Approved Integrations</li><li><b>2</b>Tap + New access token</li><li><b>3</b>Name it Frank, then Generate</li></ol>
-            <p class="pg__btn">Open Canvas settings</p>
+            <p class="pg__q">Connect your Canvas</p>
+            <p class="pg__sub">You log in on Canvas's own page. Frank only reads your courses, grades and due dates.</p>
+            <ol class="pg__hints"><li><b>1</b>Log in with your Onyen</li><li><b>2</b>Approve the Duo push</li><li><b>3</b>Tap Authorize</li></ol>
+            <p class="pg__btn">Log in with Canvas</p>
           </div>
         </li>
       </ol>
@@ -238,7 +246,7 @@ Grade changes this week:
   </section>
 </main>
 
-<div class="stick" aria-hidden="true"><a class="btn stick__btn" href="https://app.justtextfrank.com/join" tabindex="-1"><svg class="btn__im" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="im9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cf37f"/><stop offset="1" stop-color="#1fbf3f"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#im9)"/><path d="M20 9.5c6.9 0 12.5 4.3 12.5 9.7S26.9 29 20 29c-1.3 0-2.6-.2-3.8-.5-1.7 1.4-3.9 2.3-6.3 2.5 1.1-1.1 1.8-2.4 2.1-3.8-3.2-1.8-5.3-4.6-5.3-8 0-5.4 5.6-9.7 13.3-9.7z" fill="#fff"/></svg>Try Frank free for 2 weeks</a><span>No card needed</span></div>
+<div class="stick" aria-hidden="true"><a class="btn stick__btn" href="https://app.justtextfrank.com/join" tabindex="-1"><img class="btn__im" src="media/imessage.svg" alt="" width="26" height="26">Try Frank free for 2 weeks</a><span>No card needed</span></div>
 
 <footer class="foot">
   <div class="wrap foot__bar">
