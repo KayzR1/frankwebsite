@@ -71,6 +71,67 @@
       pick();
     }
 
+    // ---- phones: the header's About and Join become a two-line menu button. It opens a full-screen panel (Tomo-style): Get started with the
+    // Messages icon and About, big, at the top; Terms, Privacy and Instagram, small, at the bottom ----
+    const bar = document.querySelector('.top__bar');
+    const nav = bar && bar.querySelector('.top__right');
+    if (nav) {
+      const about = nav.querySelector('.top__link');
+      const cta = nav.querySelector('.btn');
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'menu-btn';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-controls', 'menu');
+      toggle.setAttribute('aria-label', 'Menu');
+      toggle.innerHTML = '<i></i><i></i>';
+      const panel = document.createElement('nav');
+      panel.className = 'menu';
+      panel.id = 'menu';
+      panel.setAttribute('aria-label', 'Menu');
+      panel.hidden = true;
+      const link = (href, text, cls) => { const a = document.createElement('a'); a.href = href; a.className = cls; a.textContent = text; return a; };
+      const main = document.createElement('div');
+      main.className = 'menu__main';
+      if (cta) {
+        const a = link(cta.getAttribute('href'), 'Get started', 'menu__link');
+        a.insertAdjacentHTML('beforeend', '<img class="menu__im" src="media/imessage.svg" alt="" width="40" height="40">');
+        main.append(a);
+      }
+      if (about) {
+        const a = link(about.getAttribute('href'), 'About', 'menu__link');
+        if (about.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page');
+        main.append(a);
+      }
+      const foot = document.createElement('div');
+      foot.className = 'menu__foot';
+      foot.append(link('terms', 'Terms', 'menu__small'), link('privacy', 'Privacy', 'menu__small'));
+      const ig = link('https://www.instagram.com/justtextfrank', '', 'menu__ig');
+      ig.target = '_blank';
+      ig.rel = 'noopener';
+      ig.setAttribute('aria-label', 'Frank on Instagram');
+      ig.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>';
+      foot.append(ig);
+      panel.append(main, foot);
+      const setOpen = (open) => {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+        panel.hidden = !open;
+        document.documentElement.classList.toggle('menu-open', open);
+      };
+      toggle.addEventListener('click', () => setOpen(panel.hidden));
+      panel.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); toggle.focus(); } });
+      // back to a laptop-wide window: the panel has no button to close it there, so it closes itself
+      matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+      bar.append(toggle);
+      bar.after(panel);
+    }
+
+    // ---- phones: over the hero the header is just the logo and the menu button on the video; its dark bar only comes in once the hero is gone ----
+    const hero = document.querySelector('.hero');
+    if (hero) new IntersectionObserver(([e]) => document.documentElement.classList.toggle('in-hero', e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
+
     // ---- the header turns solid once you scroll ----
     const setScrolled = () => document.documentElement.classList.toggle('is-scrolled', scrollY > 40);
     setScrolled();

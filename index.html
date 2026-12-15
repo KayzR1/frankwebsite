@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..600&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="preload" as="image" href="media/hero-poster-phone-steady.jpg" media="(max-width: 860px)">
+<link rel="preload" as="image" href="media/hero-poster-phone.jpg" media="(max-width: 860px)">
 <link rel="preload" as="image" href="media/hero-poster.jpg" media="(min-width: 861px)">
 <link rel="stylesheet" href="styles.css">
 <script src="site.js"></script>
@@ -36,17 +36,19 @@
 
 <header class="top">
   <div class="wrap top__bar">
-    <a class="wm" href="#main">frank<span>.</span></a>
+    <a class="wm" aria-label="frank" href="#main">f<span class="wm__rest">rank</span><span>.</span></a>
     <nav class="top__right" aria-label="Site"><a class="top__link" href="about">About</a><a class="btn btn--sm btn--light" href="#waitlist"><img class="btn__im" src="media/imessage.svg" alt="" width="26" height="26">Join the waitlist</a></nav>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" aria-label="Frank">
-    <!-- a muted loop of Frank in use behind the headline. Phones get a 4:5 crop around the phone; the poster is the CSS background -->
+    <!-- a muted loop of Frank in use behind the headline. Phones get a tall cut of it (the phone in the middle, the room blurred above and below,
+         Series-style); the poster is the CSS background -->
     <div class="hero-video" aria-hidden="true">
       <video class="hero-video__v" muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback>
-        <source src="media/hero-phone-steady.mp4" type="video/mp4" media="(max-width: 860px)">
+        <source src="media/hero-phone.mp4" type='video/mp4; codecs="hvc1.1.6.L150.B0"' media="(max-width: 860px)">
+        <source src="media/hero-phone-h264.mp4" type="video/mp4" media="(max-width: 860px)">
         <!-- laptops and desktops: 4K on sharp (Retina) or very wide screens, 1440p otherwise. AV1 first, HEVC for Safari on Macs without AV1, H.264 last -->
         <source src="media/hero-2160.webm" type='video/webm; codecs="av01.0.12M.08"' media="(min-width: 1700px), (min-resolution: 1.5dppx)">
         <source src="media/hero-2160.mp4" type='video/mp4; codecs="hvc1.1.6.L150.B0"' media="(min-width: 1700px), (min-resolution: 1.5dppx)">
@@ -60,7 +62,7 @@
           <h1>Know where you stand in every class.</h1>
           <p class="hero-line">Your Canvas, in iMessage. Frank texts you what's due before you ask.</p>
           <a class="btn btn--light" href="#waitlist"><img class="btn__im" src="media/imessage.svg" alt="" width="26" height="26">Text Frank</a>
-          <p class="agree">By signing up, you agree to our <a href="terms">Terms</a> and <a href="privacy">Privacy Policy</a>.</p>
+          <p class="agree">By texting Frank, you agree to our <a href="terms">Terms</a> and <a href="privacy">Privacy Policy</a>.</p>
         </div>
     </div>
   </section>

@@ -761,3 +761,59 @@ html:not(.js) .story__index { display: none; }
 .reach dd span { display: block; margin-top: 6px; }
 .reach dd b { font: 500 .92em var(--mono); color: #fff; }
 @media (max-width: 700px) { .reach__list > div { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+
+
+/* ---------- phones (Series-style): the clip fills the first screen, the headline sits at the top, the button at the bottom.
+   The header shows only "f." and a two-line menu button; the menu (site.js) is a full-screen black panel with About and Text Frank.
+   The setup cards are left out on phones ---------- */
+.wm .wm__rest { color: inherit; }
+.menu-btn, .menu { display: none; }
+@media (max-width: 860px) {
+  .top .wm .wm__rest { display: none; }
+  .js .top__right { display: none; }
+  .menu-btn { display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none;
+              color: #fff; cursor: pointer; pointer-events: auto; position: relative; z-index: 2; }
+  .menu-btn i { display: block; width: 24px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s var(--ease); }
+  .menu-open .menu-btn i:first-child { transform: translateY(4.5px) rotate(45deg); }
+  .menu-open .menu-btn i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+  /* the menu (Tomo-style): the page behind it blurred and dimmed; the two big links near the top, the small links and Instagram at the bottom */
+  .menu { position: fixed; inset: 0; z-index: -1; display: flex; flex-direction: column; justify-content: space-between;
+          padding: calc(120px + env(safe-area-inset-top)) var(--gut) calc(32px + env(safe-area-inset-bottom));
+          background: rgb(0 0 0 / .62); -webkit-backdrop-filter: blur(28px) saturate(1.2); backdrop-filter: blur(28px) saturate(1.2); pointer-events: auto; }
+  .menu[hidden] { display: none; }
+  .menu__main { display: grid; justify-items: start; gap: 10px; }
+  .menu__link { display: inline-flex; align-items: center; gap: 16px; font: 600 clamp(44px, 12.5vw, 60px)/1.15 var(--display); letter-spacing: -0.04em;
+                color: #fff; text-decoration: none; }
+  .menu__link[aria-current] { color: var(--muted); }
+  .menu__im { width: .8em; height: .8em; flex: none; }
+  .menu__foot { display: grid; justify-items: start; gap: 22px; }
+  .menu__small { font: 500 19px/1 var(--sans); color: #fff; text-decoration: none; }
+  .menu__ig { display: inline-flex; color: #fff; margin-top: 6px; }
+  .menu__link:active, .menu__small:active, .menu__ig:active { opacity: .6; }
+  .menu-open, .menu-open body { overflow: hidden; }
+  /* the open menu keeps the header clear (no frosted bar over the black panel), and shows the logo even after scrolling */
+  .menu-open .top, .menu-open.is-scrolled .top { background: none; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: auto; }
+  .menu-open .top .wm { opacity: 1; visibility: visible; transform: translateY(2px); }
+
+  /* the hero: the whole first screen is the clip (the tall phone cut), no darkening layer on it; it fades into the black only past the
+     bottom of the screen, so the black shows once you scroll */
+  .hero .hero-video { --fade: 10vh; height: calc(100lvh + var(--fade)); min-height: 0; max-height: none; aspect-ratio: auto;
+                      background: #000 url("media/hero-poster-phone.jpg") 50% 50% / cover no-repeat;
+                      -webkit-mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent); }
+  .hero .hero-video::after { content: none; }
+  .hero .hero-video__v { height: calc(100% - var(--fade)); object-position: 50% 50%; }
+  .hero .chapter--hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 0; max-width: none;
+                         padding: calc(76px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom)); }
+  .hero .chapter--hero h1 { font-size: clamp(44px, 13vw, 60px); text-shadow: 0 2px 24px rgb(0 0 0 / .45); }
+  .hero .hero-line { display: none; }
+  .hero .chapter--hero .btn { width: 100%; min-height: 60px; margin: auto 0 0; font-size: 19px; border-radius: 18px; box-shadow: 0 16px 40px -18px rgb(0 0 0 / .9); }
+  .hero .chapter--hero .agree { margin-top: 10px; text-align: center; max-width: none; white-space: nowrap; font-size: clamp(11px, 3.3vw, 13px); }
+  /* the header's dark bar waits until the hero has scrolled away; over the video it's just the logo and the menu button */
+  .in-hero.is-scrolled .top { background: none; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .how { display: none; }
+}
+/* short phones (iPhone SE, 8): a smaller headline set a little higher, so it ends above the phone in the clip */
+@media (max-width: 860px) and (max-height: 720px) {
+  .hero .chapter--hero { padding-top: calc(64px + env(safe-area-inset-top)); }
+  .hero .chapter--hero h1 { font-size: clamp(32px, 9.4vw, 40px); }
+}
