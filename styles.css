@@ -169,7 +169,7 @@ h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.
 .phone { --screen: #000; --me: #0870e0; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
          width: min(clamp(300px, 24vw, 350px), calc((100svh - 110px) * 9 / 19.5)); aspect-ratio: 9 / 19.5; border-radius: 52px; padding: 9px;
          background: linear-gradient(150deg, #424242, #161616 45%, #2f2f2f); box-shadow: 0 40px 90px -20px rgb(0 0 0 / .7), inset 0 0 0 1.5px rgb(255 255 255 / .1); }
-.phone__screen { position: relative; height: 100%; border-radius: 44px; overflow: hidden; display: flex; flex-direction: column; background: var(--screen); font-family: var(--sys); color: #fff; }
+.phone__screen { position: relative; height: 100%; border-radius: 44px; overflow: hidden; display: flex; flex-direction: column; background: var(--screen) url(media/chat-background.svg) center / cover no-repeat; font-family: var(--sys); color: #fff; }
 .phone__screen::before { content: ""; position: absolute; top: 11px; left: 50%; width: 96px; height: 28px; margin-left: -48px; border-radius: 20px; background: #000; z-index: 3; box-shadow: inset 0 0 0 1px #111; }
 .phone__status { display: flex; justify-content: space-between; align-items: center; padding: 17px 26px 0 34px; height: 46px; font: 600 15px/1 var(--sys); font-variant-numeric: tabular-nums; }
 .phone__icons { display: flex; align-items: center; gap: 5px; }
@@ -207,6 +207,11 @@ h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.
 .msg--me:not(:has(+ .msg--me))::after { right: -26px; border-bottom-left-radius: 10px; }
 .msg--frank:not(:has(+ .msg--frank))::before { left: -7px; background: var(--them); border-bottom-right-radius: 16px 14px; }
 .msg--frank:not(:has(+ .msg--frank))::after { left: -26px; border-bottom-right-radius: 10px; }
+/* over the chat background the tail can't be carved with a black cover, so the phone clips its own shape */
+.phone .msg::after { display: none; }
+.phone .msg::before { border-radius: 0; }
+.phone .msg--me::before { right: -6px; clip-path: path("M13 0C13 9 15 15 20 18C14 19 8 17 4 13L3 0Z"); }
+.phone .msg--frank::before { left: -6px; clip-path: path("M7 0C7 9 5 15 0 18C6 19 12 17 16 13L17 0Z"); }
 /* tapback: you hearted Frank's message (mine are blue, pinned to the top-right of a received bubble) */
 .msg--tap { margin-top: 14px; }
 .tap { position: absolute; top: -11px; right: -9px; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
