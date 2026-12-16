@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="2532" viewBox="0 0 1170 2532">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070b"/><stop offset=".55" stop-color="#070b12"/><stop offset="1" stop-color="#0a1624"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx=".85" cy=".08" r=".75">
+      <stop offset="0" stop-color="#7BAFD4" stop-opacity=".42"/><stop offset="1" stop-color="#7BAFD4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx=".1" cy=".95" r=".85">
+      <stop offset="0" stop-color="#4B9CD3" stop-opacity=".38"/><stop offset="1" stop-color="#4B9CD3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx=".55" cy=".55" r=".5">
+      <stop offset="0" stop-color="#1f3b57" stop-opacity=".35"/><stop offset="1" stop-color="#1f3b57" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1170" height="2532" fill="url(#base)"/>
+  <rect width="1170" height="2532" fill="url(#glowC)"/>
+  <rect width="1170" height="2532" fill="url(#glowA)"/>
+  <rect width="1170" height="2532" fill="url(#glowB)"/>
+</svg>
