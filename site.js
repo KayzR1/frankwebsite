@@ -35,6 +35,15 @@
       const clock = story.querySelector('.phone__clock');
       const times = beats.map((b) => (b.querySelector('.chapter__when')?.childNodes[1]?.textContent || '').trim());
       const n = beats.length;
+      // the giant time behind the phone (desktop; CSS hides it on phones): one per moment, the current one fades in
+      const stageBg = story.querySelector('.story__stage');
+      const bgs = beats.map((b) => {
+        const w = b.querySelector('.chapter__when'); const el = document.createElement('span');
+        el.append((w?.childNodes[1]?.textContent || '').trim()); const sm = w?.querySelector('small');
+        if (sm) { const s2 = document.createElement('small'); s2.textContent = sm.textContent; el.append(s2); }
+        return el;
+      });
+      if (stageBg) { const bg = document.createElement('div'); bg.className = 'story__bg'; bg.setAttribute('aria-hidden', 'true'); bg.append(...bgs); stageBg.prepend(bg); }
       let current = -1;
       const show = (c) => {
         if (c === current) return;
@@ -42,6 +51,7 @@
         story.dataset.c = String(c);
         beats.forEach((b, i) => { b.classList.toggle('is-on', i === c); b.setAttribute('aria-hidden', String(i !== c)); });
         links.forEach((a, i) => a.classList.toggle('is-on', i === c));
+        bgs.forEach((el, i) => el.classList.toggle('is-on', i === c));
         groups.forEach((g) => { const i = Number(g.dataset.g); g.classList.toggle('is-on', i === c); g.classList.toggle('is-past', i < c); });
         if (clock && times[c]) clock.textContent = times[c];
       };
