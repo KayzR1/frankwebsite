@@ -603,6 +603,13 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
                       mask-image: linear-gradient(#000 calc(100% - 18vh), rgb(0 0 0 / .55) calc(100% - 9vh), transparent); }
   .hero .hero-video::before, .hero .hero-video__v { height: 100%; -webkit-mask-image: none; mask-image: none; object-position: 50% 40%; }
   .hero .hero-video::before { background-position: 50% 40%; }
+  /* the clip sits a little smaller, pinned to the top right so the phone stays on the right; the left (under the headline) is just black.
+     Its fade past the first screen is short, so the video is gone before the week's phone slides in */
+  .hero .hero-video { height: calc(100svh + 8vh);
+                      -webkit-mask-image: linear-gradient(#000 calc(100% - 8vh), transparent);
+                      mask-image: linear-gradient(#000 calc(100% - 8vh), transparent); }
+  .hero .hero-video::before, .hero .hero-video__v { transform: scale(.88); transform-origin: 100% 0;
+                      -webkit-mask-image: linear-gradient(#000 62%, transparent 96%); mask-image: linear-gradient(#000 62%, transparent 96%); }
 }
 
 
