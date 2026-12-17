@@ -370,4 +370,16 @@
       els.forEach((el) => { el.classList.add('reveal'); ro.observe(el); });
     }
   });
+
+  // ---- the logo and "Skip to content" point at #main so they work without this script; with it, they do their job and leave the address bar clean ----
+  document.addEventListener('DOMContentLoaded', () => {
+    const main = document.getElementById('main');
+    document.querySelectorAll('a[href="#main"]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (a.classList.contains('skip') && main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); main.scrollIntoView(); }
+      else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      history.replaceState(null, '', location.pathname + location.search);
+    }));
+    if (location.hash === '#main') history.replaceState(null, '', location.pathname + location.search); // an old link or bookmark with #main
+  });
 })();
