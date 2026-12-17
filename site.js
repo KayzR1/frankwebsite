@@ -42,7 +42,7 @@
         story.dataset.c = String(c);
         beats.forEach((b, i) => { b.classList.toggle('is-on', i === c); b.setAttribute('aria-hidden', String(i !== c)); });
         links.forEach((a, i) => a.classList.toggle('is-on', i === c));
-        groups.forEach((g) => g.classList.toggle('is-on', Number(g.dataset.g) === c));
+        groups.forEach((g) => { const i = Number(g.dataset.g); g.classList.toggle('is-on', i === c); g.classList.toggle('is-past', i < c); });
         if (clock && times[c]) clock.textContent = times[c];
       };
       const pick = () => {
