@@ -211,11 +211,18 @@
     if (toc.length) {
       const byId = new Map(toc.map((a) => [a.getAttribute('href').slice(1), a]));
       const mark = (id) => toc.forEach((a) => a.classList.toggle('is-here', a === byId.get(id)));
-      const so = new IntersectionObserver((entries) => {
-        for (const e of entries) if (e.isIntersecting) mark(e.target.id);
-      }, { rootMargin: '-90px 0px -70% 0px' });
-      byId.forEach((_, id) => { const h = document.getElementById(id); if (h) so.observe(h); });
-      mark(toc[0].getAttribute('href').slice(1));
+      const heads = toc.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+      let queued = false;
+      const update = () => {
+        queued = false;
+        // The last sections are shorter than the screen and can't reach the top, so at the very bottom the last one counts.
+        const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+        const here = atEnd ? heads[heads.length - 1] : heads.filter((h) => h.getBoundingClientRect().top <= 200).pop() || heads[0];
+        mark(here.id);
+      };
+      addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+      addEventListener('resize', update);
+      update();
     }
 
     // ---- Just ask: tap a question to see how Frank would answer (example data, in the bot's own formats) ----
