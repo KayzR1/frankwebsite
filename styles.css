@@ -249,7 +249,6 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 
 /* ---------- just ask: rows of real questions drifting past ---------- */
 .ask { padding-block: clamp(32px, 4vw, 56px) clamp(16px, 2vw, 24px); overflow: hidden; }
-.ask + .how { padding-top: clamp(64px, 7vw, 96px); }
 .ask h2 { text-align: center; margin-bottom: 32px; }
 .ask__rows { display: grid; gap: 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .ask__row { display: flex; gap: 12px; width: max-content; list-style: none; margin: 0; padding: 0 12px 0 0; animation: drift 70s linear infinite; }
@@ -283,67 +282,11 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .vs li::marker { color: var(--carolina); }
 
 /* ---------- how it works + your data ---------- */
-.how { position: relative; isolation: isolate; overflow: hidden; background: var(--bg); }
-.how::before { content: ""; position: absolute; z-index: -1; inset: 4% -10% auto; height: 70%; pointer-events: none; filter: blur(70px); opacity: .55;
-               background: radial-gradient(38% 46% at 22% 40%, #3f6fd8, transparent 70%), radial-gradient(30% 40% at 78% 55%, #2c4f8f, transparent 70%); }
-.how h2 { margin-bottom: 40px; }
 /* small, real-looking previews of what each step looks like on your phone */
 .mini { --screen: #000; --me: #0870e0; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
         font-family: var(--sys); color: #fff; background: var(--screen); border: 1px solid rgb(255 255 255 / .09); border-radius: 22px; padding: 16px; overflow: hidden; }
 .mini .msg { max-width: 88%; }
 .mini.mini--thread { display: flex; flex-direction: column; gap: 3px; padding: 14px 18px 16px; }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.step { --glass: rgb(255 255 255 / .07); position: relative; display: flex; flex-direction: column; gap: 10px; padding: 30px 28px 28px; border-radius: 32px;
-        background: linear-gradient(160deg, rgb(255 255 255 / .12), rgb(255 255 255 / .04) 55%, rgb(255 255 255 / .06));
-        border: 1px solid rgb(255 255 255 / .16);
-        box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -1px 0 rgb(255 255 255 / .04), 0 30px 60px -30px rgb(0 0 0 / .75);
-        -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%); }
-.step--blue { background: linear-gradient(165deg, #8fb5ff 0%, #6a98f5 45%, #4f7fe8 100%); border-color: rgb(255 255 255 / .35);
-              box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -18px 40px -20px rgb(30 60 160 / .5), 0 30px 70px -30px rgb(0 0 0 / .7); }
-.step h3 { font: 650 clamp(24px, 2.1vw, 30px)/1.18 var(--display); letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
-.step > p { color: rgb(255 255 255 / .82); font-size: 16px; line-height: 1.5; margin-bottom: 18px; }
-.step--blue > p { color: rgb(255 255 255 / .9); }
-/* the word in a glass pill, with its icon: Cluely's "listens" */
-.tok { display: inline-flex; align-items: center; gap: .28em; padding: .04em .45em .1em .38em; margin-inline: .04em; border-radius: 999px; vertical-align: baseline;
-       background: rgb(255 255 255 / .14); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), inset 0 0 0 1px rgb(255 255 255 / .18); white-space: nowrap; }
-.tok svg { width: .72em; height: .72em; flex: none; }
-.step--blue .tok { background: rgb(255 255 255 / .24); }
-.step .mini { margin-top: auto; }
-/* inside the glass, each page preview is a translucent dark panel, like Cluely's app window */
-.step .pg { --paper: rgb(0 0 0 / .58); --card: rgb(255 255 255 / .07); --field: rgb(255 255 255 / .06); --edge: rgb(255 255 255 / .14); --ink: #f5f5f5; --wordmark: #fff;
-            --muted: rgb(255 255 255 / .72); --line: rgb(255 255 255 / .3); --brand-ink: #9cc4e4;
-            border: 1px solid rgb(255 255 255 / .14); border-radius: 22px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .12);
-            -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-.step--blue .pg { --paper: rgb(0 0 0 / .42); }
-/* the three cards share rows (subgrid): the headlines, the paragraphs and the previews line up across them,
-   so all three previews start at the same height, end at the same height, and their buttons sit on one line */
-@supports (grid-template-rows: subgrid) {
-  .steps { grid-template-rows: auto auto 1fr; }
-  .step { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 10px; }
-  .step .mini { margin-top: 0; } /* stretch to the shared row, not sit at its bottom */
-}
-.step .pg { display: flex; flex-direction: column; }
-.step .pg > * { flex: none; }
-.step .pg .pg__btn { margin-top: auto; }
-.step .pg > :nth-last-child(2) { margin-bottom: 14px; }
-/* each step shows the real frank page for it: black, the wordmark, one question, a pill field, the Carolina button */
-.pg { --paper: #000000; --card: #111111; --field: #111111; --edge: #2a2a2a; --ink: #ffffff; --wordmark: #ffffff; --muted: #a3a3a3; --line: #4a4a4a; --brand-ink: #7bafd4;
-      position: relative; padding: 20px 18px 16px; background: var(--paper); color: var(--ink); border: 1px solid var(--edge); font-family: var(--sans); text-align: left; }
-.pg__bar { position: absolute; top: 0; left: 0; height: 4px; width: 33%; background: var(--carolina); border-radius: 0 4px 4px 0; }
-.pg__bar--3 { width: 75%; }
-.pg__bar--4 { width: 100%; border-radius: 0; }
-.pg__wm { text-align: center; font: 800 22px/1 var(--display); letter-spacing: -0.04em; color: var(--wordmark); }
-.pg__wm i { font-style: normal; color: var(--brand-ink); }
-.pg__q { margin-top: 18px; font: 800 22px/1.08 var(--display); letter-spacing: -0.02em; }
-.pg__sub { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
-.pg__pill { margin-top: 14px; padding: 11px 18px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--field); font-size: 15px; }
-.pg__btn { margin-top: 14px; padding: 12px; border-radius: 999px; background: var(--carolina); color: #000000; text-align: center; font-weight: 600; font-size: 15px; }
-.pg--done { text-align: center; }
-.pg__icon { display: block; width: 64px; height: 64px; margin: 18px auto 0; border-radius: 15px; box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--brand-ink); }
-.pg--done .pg__q { margin-top: 14px; }
-.pg__hints { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
-.pg__hints li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--card); border: 1px solid var(--edge); border-radius: 12px; font-weight: 600; font-size: 13px; }
-.pg__hints b { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--carolina); color: #000000; font-size: 12px; }
 
 /* what frank can and can't touch: a check or a cross, nothing that looks clickable */
 
@@ -515,10 +458,7 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
   .legal tbody tr:last-child { border-bottom: 0; }
   .legal td { padding: 2px 0; border: 0; }
   .legal td + td::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 500; }
-  .join__grid, .steps { grid-template-columns: minmax(0, 1fr); }
-  .steps { grid-template-rows: none; }
-  .step { display: flex; grid-row: auto; }
-  .step .mini { max-width: 400px; }
+  .join__grid { grid-template-columns: minmax(0, 1fr); }
   /* phone: hero, then the thread once, then each chapter with its own day of the thread inline */
   
   
@@ -624,11 +564,6 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 }
 
 /* ---------- less "generated", more made: flat surfaces, plain lists, no glow ---------- */
-/* the setup cards: one flat surface each, the same for all three (no gradient blue card, no frosted glass, no glow) */
-.how::before { display: none; }
-.step, .step--blue { background: #202020; border: 1px solid rgb(255 255 255 / .1); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 24px; }
-.step > p, .step--blue > p { color: #c4c4c4; }
-.step .pg, .step--blue .pg { --paper: #0a0a0a; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* the questions: a plain list with thin lines, a simple plus, no box around it */
 .qa__list { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .qa__btn { width: auto; height: auto; border-radius: 0; background: none; color: var(--carolina); font: 400 26px/1 var(--sans); }
@@ -646,15 +581,8 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .contact__btn:hover { transform: none; color: #fff; }
 .about__body p + p { margin-top: 16px; }
 
-/* ---------- the setup cards and "Say hi": plain solid cards with a soft shadow (no glass, no color glow behind them) ---------- */
-.how::before { content: none; }
-.step, .step--blue, .about .contact {
-  position: relative; border: 1px solid rgb(255 255 255 / .08); border-radius: 28px; background: #232323;
-  -webkit-backdrop-filter: none; backdrop-filter: none;
-  box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 24px 48px -20px rgb(0 0 0 / .75);
-}
-.step > p, .step--blue > p { color: #c4c4c4; }
-.step .pg, .step--blue .pg { --paper: #0a0a0a; border: 1px solid rgb(255 255 255 / .1); box-shadow: 0 10px 24px -16px rgb(0 0 0 / .8); -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* ---------- "Say hi" on the about page: a plain solid card with a soft shadow ---------- */
+.about .contact { position: relative; border: 1px solid rgb(255 255 255 / .08); border-radius: 28px; background: #232323; box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 24px 48px -20px rgb(0 0 0 / .75); }
 
 /* "Say hi" on the about page: the email as a plain Carolina Blue pill */
 .about .contact { padding: clamp(28px, 3.6vw, 48px); border-top: 1px solid rgb(255 255 255 / .08); align-items: center; }
@@ -750,10 +678,6 @@ html:not(.js) .story__index { display: none; }
 .btn--sm .btn__im { width: 22px; height: 22px; margin-left: -6px; }
 .top .btn--sm.btn--light:hover { box-shadow: 0 12px 28px -14px rgb(255 255 255 / .5); }
 
-/* ---------- setup: three plain dark cards, all the same ---------- */
-.step, .step--blue { background: #111111; border: 1px solid rgb(255 255 255 / .1); box-shadow: none; }
-.step .pg, .step--blue .pg { --paper: #000000; }
-
 /* ---------- about: "Contact us", a plain list like the questions above it (no card) ---------- */
 .reach { margin-top: clamp(56px, 7vw, 96px); padding: 0; }
 .reach__list { margin: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -815,7 +739,6 @@ html:not(.js) .story__index { display: none; }
   .hero .chapter--hero .agree { margin-top: 10px; text-align: center; max-width: none; white-space: nowrap; font-size: clamp(11px, 3.3vw, 13px); }
   /* the header's dark bar waits until the hero has scrolled away; over the video it's just the logo and the menu button */
   .in-hero.is-scrolled .top { background: none; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .how { display: none; }
 }
 /* short phones (iPhone SE, 8): a smaller headline set a little higher, so it ends above the phone in the clip */
 @media (max-width: 860px) and (max-height: 720px) {
