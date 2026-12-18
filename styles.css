@@ -768,15 +768,13 @@ html:not(.js) .story__index { display: none; }
   .story__index a { font-size: 17px; }
 }
 
-/* ---------- what students say: three real messages, in their own words, standing still ---------- */
-.proof { padding: clamp(56px, 8vw, 110px) 0 clamp(24px, 4vw, 56px); }
-.proof h2 { text-align: center; margin-bottom: 14px; text-wrap: balance; }
+/* ---------- one real quote, set large ---------- */
+.proof { padding: clamp(72px, 11vw, 160px) 0 clamp(40px, 6vw, 88px); text-align: center; }
+.proof__kicker { font: 600 clamp(14px, 1.2vw, 17px)/1.3 var(--sans); letter-spacing: .02em; color: #9a9a9a; margin-bottom: clamp(22px, 3vw, 40px); }
 .proof__n[hidden] { display: none; }
-.proof__n { background: linear-gradient(180deg, #8fc4ff, var(--carolina)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.proof__sub { text-align: center; color: #9a9a9a; font-size: clamp(16px, 1.4vw, 19px); margin: 0 auto clamp(28px, 3.4vw, 48px); }
-.proof__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.proof__card { margin: 0; padding: clamp(22px, 2.4vw, 32px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
-               border-radius: 24px; background: #111; border: 1px solid rgb(255 255 255 / .1); }
-.proof__card blockquote { margin: 0; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: #ececec; text-wrap: pretty; }
-.proof__card figcaption { font: 600 14px/1 var(--sans); color: var(--carolina); }
-@media (max-width: 860px) { .proof__grid { grid-template-columns: minmax(0, 1fr); } }
+.proof__n { color: var(--carolina); }
+.proof__hero { margin: 0 auto; max-width: 1100px; }
+.proof__hero blockquote { margin: 0; }
+.proof__big { margin: 0; font: 700 clamp(44px, 9vw, 128px)/.96 var(--display); letter-spacing: -.045em; color: #fff; text-wrap: balance; }
+.proof__rest { margin: clamp(18px, 2.4vw, 32px) auto 0; max-width: 34ch; font-size: clamp(17px, 1.7vw, 24px); line-height: 1.4; color: #a8a8a8; text-wrap: pretty; }
+.proof__hero figcaption { margin-top: clamp(18px, 2vw, 28px); font: 600 15px/1 var(--sans); color: var(--carolina); }
