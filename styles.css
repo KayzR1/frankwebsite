@@ -69,16 +69,21 @@ section[id], #waitlist, input { scroll-margin-top: 84px; }
 
 /* ---------- the day: one phone carries you through frank's week while the sky changes ---------- */
 
+
 /* the sky fades into the next section with a plain gradient on top of it. (A CSS mask on this tall layer
    is what Safari cut off with a hard line: it rasterizes masked layers in tiles.) */
 
 /* lvh: Safari's page runs under its floating toolbar, so the sky must cover the tallest the viewport gets, or its bottom edge shows */
+
 
         /* Monday dawn */
         /* Monday afternoon */
         /* Monday dusk */
                        /* Monday night */
         /* Sunday golden hour */
+
+
+
 
 /* the hero's background video (Series-style): full-bleed behind the first screen, darker on the left where the headline sits.
    It runs --fade past the bottom of the first screen and fades out there, into the week's blue: so the first screen is all video, with no
@@ -140,10 +145,56 @@ h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.
   .stick__btn { width: 100%; max-width: 420px; background: #fff; color: var(--navy); }
   .show-stick .stick { transform: none; pointer-events: auto; }
 }
-
+.chapter__when { font: 700 clamp(72px, 9vw, 140px)/.85 var(--display); letter-spacing: -0.05em; color: rgb(123 175 212 / .6); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+.chapter__when span { display: block; margin-bottom: 14px; font: 500 14px/1 var(--mono); letter-spacing: .02em; color: #e5e5e5; }
+.chapter__when small { font-size: .38em; letter-spacing: -0.02em; margin-left: .12em; }
 .chapter h2 { font-size: clamp(36px, 4.4vw, 64px); }
 .chapter > p:not(.chapter__when):not(.chapter__lead):not(.chapter__tag):not(.agree):not(.cta-note) { font-size: clamp(17px, 1.4vw, 20px); color: #e5e5e5; max-width: 44ch; }
 
+/* the phone stays pinned in the middle of the screen while the chapters scroll past */
+
+/* the phone stays out of the hero. Once the video has left the screen, scrolling lifts it into place, Apple-style: it rises, grows to full size and fades in,
+   tied to the scroll (scroll back up and it goes back down). site.js sets --reveal (the phone) and --list (the time list, a beat later), 0 to 1 */
+
+
+
+
+/* where you are in frank's week; tap to jump */
+
+
+
+
+
+/* the phone: your iMessage thread with frank, drawn like the real Messages app */
+.phone { --screen: #000; --me: #0870e0; --them: #262628; --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, sans-serif;
+         width: min(clamp(300px, 26vw, 380px), calc((100svh - 96px) * 9 / 19.5)); aspect-ratio: 9 / 19.5; border-radius: 52px; padding: 9px;
+         background: linear-gradient(150deg, #424242, #161616 45%, #2f2f2f); box-shadow: 0 40px 90px -20px rgb(0 0 0 / .7), inset 0 0 0 1.5px rgb(255 255 255 / .1); }
+.phone__screen { position: relative; height: 100%; border-radius: 44px; overflow: hidden; display: flex; flex-direction: column; background: var(--screen) url(media/chat-background.svg) center / cover no-repeat; font-family: var(--sys); color: #fff; }
+.phone__screen::before { content: ""; position: absolute; top: 11px; left: 50%; width: 96px; height: 28px; margin-left: -48px; border-radius: 20px; background: #000; z-index: 3; box-shadow: inset 0 0 0 1px #111; }
+.phone__status { display: flex; justify-content: space-between; align-items: center; padding: 17px 26px 0 34px; height: 46px; font: 600 15px/1 var(--sys); font-variant-numeric: tabular-nums; }
+.phone__icons { display: flex; align-items: center; gap: 5px; }
+.phone__icons svg { fill: #fff; color: #fff; }
+.phone__nav { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding: 6px 12px 8px; }
+.phone__back, .phone__video { display: inline-flex; align-items: center; justify-content: center; height: 36px; border-radius: 18px; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .08); margin-top: 8px; }
+.phone__back { justify-self: start; gap: 6px; padding: 0 6px 0 12px; }
+.phone__back b { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #fff; color: #000; font: 700 12px/20px var(--sys); text-align: center; }
+.phone__video { justify-self: end; width: 36px; }
+.phone__who { display: flex; flex-direction: column; align-items: center; }
+.avatar { width: 54px; height: 54px; border-radius: 50%; display: block; }
+.phone__name { display: inline-flex; align-items: center; gap: 4px; margin-top: -6px; padding: 4px 9px 4px 11px; border-radius: 14px; background: rgb(40 40 44 / .92);
+               border: 1px solid rgb(255 255 255 / .1); font: 600 12px/1 var(--sys); color: #fff; position: relative; }
+.phone__name svg { color: rgb(255 255 255 / .55); }
+/* the thread starts at the top like a real one; once it fills, earlier days slide up out of view */
+.phone__msgs { position: relative; flex: 1; min-height: 0; overflow: hidden; padding: 0 14px; }
+.phone__track { transition: transform .8s var(--ease); }
+.phone__input { display: flex; align-items: center; gap: 8px; padding: 6px 10px 16px; }
+.phone__plus { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .08); }
+.phone__field { flex: 1; display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 12px 0 14px; border-radius: 17px;
+                border: 1px solid rgb(255 255 255 / .14); font: 400 14px/1 var(--sys); color: rgb(255 255 255 / .6); }
+.phone__field svg { color: rgb(255 255 255 / .55); }
+.grp { display: flex; flex-direction: column; gap: 3px; }
+.stamp { align-self: center; margin: 14px 0 6px; font: 400 11px/1 var(--sys); color: rgb(235 235 245 / .6); }
+.stamp b { font-weight: 600; }
 .msg { position: relative; max-width: 78%; padding: 7px 12px 8px; border-radius: 18px; font: 400 13.5px/1.3 var(--sys); white-space: pre-line; overflow-wrap: break-word; color: #fff; }
 .msg b { font-weight: inherit; color: inherit; }
 .msg--me { align-self: flex-end; background: var(--me); }
@@ -156,18 +207,34 @@ h1 { font: 700 clamp(46px, 6.4vw, 100px)/.95 var(--display); letter-spacing: -0.
 .msg--me:not(:has(+ .msg--me))::after { right: -26px; border-bottom-left-radius: 10px; }
 .msg--frank:not(:has(+ .msg--frank))::before { left: -7px; background: var(--them); border-bottom-right-radius: 16px 14px; }
 .msg--frank:not(:has(+ .msg--frank))::after { left: -26px; border-bottom-right-radius: 10px; }
-
+/* over the chat background the tail can't be carved with a black cover, so the phone clips its own shape */
+.phone .msg::after { display: none; }
+.phone .msg::before { border-radius: 0; }
+.phone .msg--me::before { right: -6px; clip-path: path("M13 0C13 9 15 15 20 18C14 19 8 17 4 13L3 0Z"); }
+.phone .msg--frank::before { left: -6px; clip-path: path("M7 0C7 9 5 15 0 18C6 19 12 17 16 13L17 0Z"); }
+/* tapback: you hearted Frank's message (mine are blue, pinned to the top-right of a received bubble) */
+.msg--tap { margin-top: 14px; }
+.tap { position: absolute; top: -11px; right: -9px; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+       background: var(--me); color: #fff; box-shadow: 0 0 0 2.5px var(--screen); }
+.tap svg { display: block; }
 /* typing bubble: Frank's answer bubble shows three dots until the text lands */
 .msg.typing { display: flex; align-items: center; gap: 4px; width: 56px; height: 34px; padding: 0 14px; }
 .typing i { width: 8px; height: 8px; border-radius: 50%; background: rgb(235 235 245 / .55); animation: typing 1.2s ease-in-out infinite; }
 .typing i:nth-child(2) { animation-delay: .18s; }
 .typing i:nth-child(3) { animation-delay: .36s; }
 @keyframes typing { 0%, 60%, 100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
-
+.receipt { align-self: flex-end; margin: 2px 2px 0; font: 600 11px/1.2 var(--sys); color: rgb(235 235 245 / .6); }
 /* with the script, a day's messages arrive once its chapter is reached, one after another */
+
+
+
+
+
+
 
 @keyframes arrive { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 /* on phones each chapter carries its own day of the thread; on wide screens the phone does */
+
 
 /* ---------- section scaffold ---------- */
 section { padding-block: clamp(80px, 10vw, 140px); }
@@ -370,6 +437,7 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 /* iPhone Safari paints a solid strip of the page colour behind its floating address bar, so the sky meets it in a hard line.
    On touch screens the bottom of the sky fades into that same navy, so the strip has nothing to cut against. */
 
+
 /* ---------- tablet and phone ---------- */
 @media (max-width: 860px) {
   .deal__plans { grid-template-columns: minmax(0, 1fr); gap: 18px; }
@@ -400,7 +468,7 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
   /* phones: no phone under the hero either: each chapter from 2:00 pm on carries its own day of the thread */
   
   .chapter:not(.chapter--hero) { order: 2; min-height: 0; padding-block: 56px; align-content: start; }
-  
+  .phone { width: min(300px, 80vw); }
   
   
   
@@ -544,9 +612,74 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
                       -webkit-mask-image: linear-gradient(#000 62%, transparent 96%); mask-image: linear-gradient(#000 62%, transparent 96%); }
 }
 
-   
 
- 
+/* ---------- a week with Frank (Tomo-style): the screen pins, the phone holds still, the words fade from one moment to the next ----------
+   site.js marks the moment in view with .is-on (the words, its line in the list, its texts on the phone). --beat is how much scrolling
+   each moment gets. The marks are the targets for #ch-0 to #ch-4, one in the middle of each moment's stretch */
+.story { --n: 5; --beat: 75svh; position: relative; z-index: 1; padding: 0; }
+.js .story { height: calc(100svh + var(--n) * var(--beat)); }
+.story__mark { --i: 0; position: absolute; left: 0; width: 1px; height: 1px; top: calc(var(--i) * var(--beat) + var(--beat) * .5 + 84px); pointer-events: none; }
+.story__mark:nth-child(2) { --i: 1; } .story__mark:nth-child(3) { --i: 2; } .story__mark:nth-child(4) { --i: 3; } .story__mark:nth-child(5) { --i: 4; }
+html:not(.js) .story__mark { display: none; }
+.story__stage { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; }
+html:not(.js) .story__stage { position: static; height: auto; padding-block: 100px; }
+.story__grid { display: grid; grid-template-columns: fit-content(620px) auto; justify-content: center; column-gap: clamp(56px, 8vw, 150px); align-items: center; padding-top: 48px; }
+.story__copy { display: grid; gap: clamp(28px, 5vh, 56px); max-width: 620px; }
+.story__beats { display: grid; gap: 56px; }
+.story__beat { display: grid; align-content: start; gap: 16px; }
+.story .chapter__when { font-size: min(clamp(64px, 8vw, 128px), 15vh); margin-bottom: 4px; }
+.story__beat h2 { font-size: min(clamp(36px, 4.2vw, 60px), 8vh); }
+.story__sub { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; color: #d4d4d4; max-width: 40ch; }
+/* with the script the moments sit on top of each other; only the one in view shows */
+.js .story__beats { gap: 0; }
+.js .story__beat { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(16px);
+                   transition: opacity .35s var(--ease), transform .5s var(--ease), visibility 0s linear .5s; }
+.js .story__beat.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .55s var(--ease) .15s, transform .7s var(--ease) .15s; }
+/* where you are in the week: a dash and a name per moment, the current one longer and white; tap to jump */
+.story__index { display: grid; justify-items: start; gap: 2px; }
+.story__index a { display: inline-flex; align-items: center; gap: 12px; padding: 6px 0; text-decoration: none; color: rgb(255 255 255 / .5);
+                  font: 500 15px/1.2 var(--sans); transition: color .3s; }
+.story__index a::before { content: ""; width: 12px; height: 1.5px; background: currentColor; transition: width .4s var(--ease), background-color .3s; }
+.story__index span { order: 2; font: 500 12px/1 var(--mono); color: rgb(255 255 255 / .38); }
+.story__index a:hover { color: #fff; }
+.story__index a.is-on { color: #fff; }
+.story__index a.is-on::before { width: 32px; background: var(--carolina); }
+html:not(.js) .story__index { display: none; }
+/* the phone shows one moment's texts at a time, sitting on the input bar like a real thread; the new ones arrive one after another */
+.story .phone__msgs { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 14px 6px; }
+.js .story .phone__msgs { justify-content: flex-end; } /* a long thread overflows at the top, like a real one */
+/* the thread builds up through the week: earlier days stay above, the current day's texts arrive, later days aren't there yet */
+.js .story .grp { display: none; }
+.js .story .grp.is-past, .js .story .grp.is-on, .js .story .grp--before { display: flex; }
+.js .story .phone__msgs { -webkit-mask-image: linear-gradient(transparent, #000 34px); mask-image: linear-gradient(transparent, #000 34px); }
+.js .story .grp.is-on > * { animation: arrive .5s var(--ease) both; }
+.js .story .grp.is-on > :nth-child(2) { animation-delay: .25s; }
+.js .story .grp.is-on > :nth-child(3) { animation-delay: .9s; }
+.js .story .grp.is-on > :nth-child(4) { animation-delay: 1.5s; }
+.js .story .grp.is-on > :nth-child(5) { animation-delay: 2.1s; }
+.js .story .grp.is-on > :nth-child(6) { animation-delay: 2.7s; }
+.js .story .grp.is-on > :nth-child(7) { animation-delay: 3.1s; }
+@media (max-width: 860px) {
+  .story { --beat: 70svh; }
+  /* phones: the words on top, the phone under them, both pinned; no list (the words say where you are) */
+  .story__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); justify-items: center; align-items: start;
+                 row-gap: 18px; height: 100svh; padding: 76px 0 12px; }
+  html:not(.js) .story__grid { height: auto; }
+  .story__copy { width: 100%; max-width: none; }
+  .story__index { display: none; }
+  .story .chapter__when { font: 500 13px/1 var(--mono); letter-spacing: .02em; color: var(--carolina); margin: 0; }
+  .story .chapter__when span { display: inline; margin: 0 .5em 0 0; font: inherit; color: #e5e5e5; }
+  .story .chapter__when small { font-size: 1em; margin-left: .25em; }
+  .story__beat { gap: 10px; }
+  .story__beat h2 { font-size: clamp(27px, 7.6vw, 36px); }
+  .story__sub { font-size: 15.5px; }
+  /* the phone keeps its real size and is scaled to the room under the words (site.js sets --k), so nothing inside it gets cramped */
+  .story .phone { width: 300px; transform: scale(var(--k, 1)); transform-origin: 50% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .story__beat, .js .story__beat.is-on { transition: none; transform: none; }
+  .js .story .grp.is-on > * { animation: none; }
+}
 
 /* ---------- buttons: white, with the green Messages icon ---------- */
 .btn--light { background: #fff; color: #000; }
@@ -566,6 +699,7 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
 .reach dd span { display: block; margin-top: 6px; }
 .reach dd b { font: 500 .92em var(--mono); color: #fff; }
 @media (max-width: 700px) { .reach__list > div { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+
 
 /* ---------- phones (Series-style): the clip fills the first screen, the headline sits at the top, the button at the bottom.
    The header shows only "f." and a two-line menu button; the menu (site.js) is a full-screen black panel with About and Text Frank.
@@ -621,7 +755,37 @@ h3 { font: 600 20px/1.3 var(--sans); text-wrap: balance; color: #fff; }
   .hero .chapter--hero h1 { font-size: clamp(32px, 9.4vw, 40px); }
 }
 
+/* ---------- desktop week section: fill the room. Bigger words, a wider copy column, and a frosted notification card beside the phone so the black
+   isn't a void. Phones keep their own layout above ---------- */
+@media (min-width: 861px) {
+  .story__grid { grid-template-columns: fit-content(560px) auto; column-gap: clamp(48px, 6vw, 120px); }
+  .story__copy { max-width: 560px; }
+  .story .chapter__when { font-size: min(clamp(72px, 9.5vw, 150px), 16vh); }
+  .story__beat h2 { font-size: min(clamp(40px, 4.5vw, 66px), 9vh); }
+  .story__sub { font-size: clamp(18px, 1.5vw, 23px); max-width: 44ch; }
+  .story__index a { font-size: 17px; }
+}
 
-/* ---------- one line on what Frank does, between the hero and "Or just text it": a quiet supporting line, not a second headline ---------- */
-.pitch { padding: clamp(40px, 6vw, 80px) 0 0; }
-.pitch__line { max-width: 34ch; margin-inline: auto; text-align: center; font: 500 clamp(19px, 1.9vw, 26px)/1.4 var(--sans); letter-spacing: -0.01em; text-wrap: balance; color: rgb(255 255 255 / .72); }
+/* ---------- desktop week section: a frosted notification card floats beside the phone and overlaps its edge; site.js adds .notes ---------- */
+.notes { display: none; }
+/* the card only shows where there's room for it beside the words (1100px and wider); the words step in to leave it a lane */
+@media (min-width: 1100px) {
+  .story__grid { grid-template-columns: fit-content(clamp(380px, 36vw, 540px)) auto; column-gap: 284px; }
+  .story__beat h2 { font-size: min(clamp(40px, 4vw, 70px), 9vh); }
+  .story .phone { position: relative; }
+  .js .notes { display: grid; position: absolute; z-index: 2; top: 24%; right: calc(100% - 34px); width: 292px; pointer-events: none; }
+  .notes::before { content: ""; grid-area: 1 / 1; border-radius: 24px; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .08);
+                   transform: translate(-12px, 16px) scale(.94); transform-origin: 50% 100%; }
+  .note { grid-area: 1 / 1; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 11px; padding: 14px 16px 15px; border-radius: 24px;
+          font-family: var(--sys); color: #fff; background: rgb(44 44 48 / .78); border: 1px solid rgb(255 255 255 / .13);
+          -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
+          box-shadow: 0 28px 60px -22px rgb(0 0 0 / .85), inset 0 1px 0 rgb(255 255 255 / .1);
+          opacity: 0; transform: translate(-16px, 10px) scale(.97); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+  .note.is-on { opacity: 1; transform: none; transition-delay: .15s; }
+  .note__icon { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 1px rgb(255 255 255 / .14); }
+  .note__top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; line-height: 1.2; color: rgb(255 255 255 / .55); }
+  .note__top b { font-weight: 600; color: rgb(255 255 255 / .92); font-size: 13px; letter-spacing: .01em; }
+  .note__title { margin-top: 3px; font-weight: 600; font-size: 14px; line-height: 1.3; }
+  .note__text { margin-top: 1px; font-size: 13.5px; line-height: 1.35; color: rgb(255 255 255 / .8); }
+}
+@media (prefers-reduced-motion: reduce) { .note { transition: none; transform: none; } }
