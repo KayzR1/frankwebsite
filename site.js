@@ -32,7 +32,7 @@
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => {
           const n = d && Number.isInteger(d.count) ? d.count : 0;
-          if (n >= 20) { countEl.textContent = n; countEl.hidden = false; } // the real number, shown once it is worth showing
+          if (n > 0) { countEl.textContent = n; countEl.hidden = false; } // the real number, as it is
         })
         .catch(() => {});
     }
