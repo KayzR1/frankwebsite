@@ -80,6 +80,7 @@
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { root.classList.add('love--still'); return; }
   gl.useProgram(prog);
+  root.classList.add('love--live');                                              // the canvas takes over drawing the word
   const loc = (n) => gl.getAttribLocation(prog, n), uni = (n) => gl.getUniformLocation(prog, n);
   const A = { p: loc('p'), uv: loc('uv'), n: loc('n'), cell: loc('cell') };
 
