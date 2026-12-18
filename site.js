@@ -35,26 +35,6 @@
       const clock = story.querySelector('.phone__clock');
       const times = beats.map((b) => (b.querySelector('.chapter__when')?.childNodes[1]?.textContent || '').trim());
       const n = beats.length;
-      // a notification card floats beside the phone (desktop; CSS hides it on phones): what Frank texts at each moment, the current one fades in
-      const NOTES = [
-        ['7:00 AM', 'Morning brief', 'ENGL 150 Reading response 6 is due at 5:00 PM. First class is 9:05.'],
-        ['2:00 PM', 'Due in 3 hours', 'Reading response 6 [ENGL 150] is due at 5:00 PM.'],
-        ['6:45 PM', 'Missing work', 'Reading response 6 was due Oct 19. Canvas marked it missing.'],
-        ['9:12 PM', 'ECON 210', "You're at 87.4%. An 86 on the final keeps your B+."],
-        ['Sunday', 'Your week ahead', '3 things due. ECON 210 moved from 86.2% to 87.4%.'],
-      ];
-      const phoneEl = story.querySelector('.phone');
-      const noteEls = NOTES.slice(0, beats.length).map(([when, title, text]) => {
-        const el = document.createElement('div'); el.className = 'note';
-        const icon = document.createElement('img'); icon.className = 'note__icon'; icon.src = 'favicon.svg'; icon.alt = ''; icon.width = 36; icon.height = 36;
-        const body = document.createElement('div'); body.className = 'note__body';
-        const top = document.createElement('p'); top.className = 'note__top';
-        const app = document.createElement('b'); app.textContent = 'Frank'; const t = document.createElement('span'); t.textContent = when; top.append(app, t);
-        const h = document.createElement('p'); h.className = 'note__title'; h.textContent = title;
-        const x = document.createElement('p'); x.className = 'note__text'; x.textContent = text;
-        body.append(top, h, x); el.append(icon, body); return el;
-      });
-      if (phoneEl) { const wrap = document.createElement('div'); wrap.className = 'notes'; wrap.setAttribute('aria-hidden', 'true'); wrap.append(...noteEls); phoneEl.append(wrap); }
       let current = -1;
       const show = (c) => {
         if (c === current) return;
@@ -62,7 +42,6 @@
         story.dataset.c = String(c);
         beats.forEach((b, i) => { b.classList.toggle('is-on', i === c); b.setAttribute('aria-hidden', String(i !== c)); });
         links.forEach((a, i) => a.classList.toggle('is-on', i === c));
-        noteEls.forEach((el, i) => el.classList.toggle('is-on', i === c));
         groups.forEach((g) => { const i = Number(g.dataset.g); g.classList.toggle('is-on', i === c); g.classList.toggle('is-past', i < c); });
         if (clock && times[c]) clock.textContent = times[c];
       };
