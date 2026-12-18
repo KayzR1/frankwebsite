@@ -25,6 +25,18 @@
   count('view');
 
   document.addEventListener('DOMContentLoaded', () => {
+    // live count of connected students for the proof headline; any failure leaves the headline without a number
+    const countEl = document.querySelector('[data-count]');
+    if (countEl) {
+      fetch('https://app.justtextfrank.com/e/count', { credentials: 'omit' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          const n = d && Number.isInteger(d.count) ? d.count : 0;
+          if (n >= 20) { countEl.textContent = n; countEl.hidden = false; } // the real number, shown once it is worth showing
+        })
+        .catch(() => {});
+    }
+
     // ---- a week with Frank (Tomo-style): the section pins for one screen while you scroll through it. How far you are through it picks the moment:
     // its words fade in on the left, its line in the list lights up, and the phone (which holds still) shows that moment's texts ----
     const story = document.querySelector('.story');
