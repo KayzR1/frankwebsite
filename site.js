@@ -1,4 +1,5 @@
-// frank: small helpers. Loaded in <head>; everything waits for the DOM.
+// frank: the week-with-frank scroll, plus small helpers. Loaded in <head>; everything waits for the DOM.
+// Without this file the page still reads top to bottom: the whole week's thread shows on the phone.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
@@ -24,6 +25,52 @@
   count('view');
 
   document.addEventListener('DOMContentLoaded', () => {
+    // ---- a week with Frank (Tomo-style): the section pins for one screen while you scroll through it. How far you are through it picks the moment:
+    // its words fade in on the left, its line in the list lights up, and the phone (which holds still) shows that moment's texts ----
+    const story = document.querySelector('.story');
+    if (story) {
+      const beats = [...story.querySelectorAll('.story__beat')];
+      const links = [...story.querySelectorAll('.story__index a')];
+      const groups = [...story.querySelectorAll('.grp[data-g]')];
+      const clock = story.querySelector('.phone__clock');
+      const times = beats.map((b) => (b.querySelector('.chapter__when')?.childNodes[1]?.textContent || '').trim());
+      const n = beats.length;
+      let current = -1;
+      const show = (c) => {
+        if (c === current) return;
+        current = c;
+        story.dataset.c = String(c);
+        beats.forEach((b, i) => { b.classList.toggle('is-on', i === c); b.setAttribute('aria-hidden', String(i !== c)); });
+        links.forEach((a, i) => a.classList.toggle('is-on', i === c));
+        groups.forEach((g) => { const i = Number(g.dataset.g); g.classList.toggle('is-on', i === c); g.classList.toggle('is-past', i < c); });
+        if (clock && times[c]) clock.textContent = times[c];
+      };
+      const pick = () => {
+        const range = story.offsetHeight - innerHeight; // the scrolling the section is pinned for
+        const into = scrollY - (story.getBoundingClientRect().top + scrollY);
+        const p = range > 0 ? Math.max(0, Math.min(0.9999, into / range)) : 0;
+        show(Math.floor(p * n));
+      };
+      // phones: scale the phone to fit the room under the words (its own size stays, so its texts don't get cramped)
+      const phone = story.querySelector('.phone');
+      const stageEl = story.querySelector('.story__stage');
+      const narrow = matchMedia('(max-width: 860px)');
+      const fit = () => {
+        if (!phone || !stageEl) return;
+        if (!narrow.matches) return phone.style.removeProperty('--k');
+        phone.style.setProperty('--k', '1');
+        const room = stageEl.getBoundingClientRect().bottom - phone.getBoundingClientRect().top - 10;
+        phone.style.setProperty('--k', Math.max(0.5, Math.min(1, room / phone.offsetHeight)).toFixed(3));
+      };
+      addEventListener('resize', fit, { passive: true });
+      fit();
+      let queued = false;
+      const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; pick(); }); } };
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll, { passive: true });
+      pick();
+    }
+
     // ---- phones: the header's About and Join become a two-line menu button. It opens a full-screen panel (Tomo-style): Get started with the
     // Messages icon and About, big, at the top; Terms, Privacy and Instagram, small, at the bottom ----
     const bar = document.querySelector('.top__bar');
